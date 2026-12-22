@@ -160,6 +160,22 @@
 
     .sample-button:hover { background: var(--soft-green); }
 
+    .practice {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .practice-status {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: .85rem;
+      line-height: 1.5;
+    }
+
+    .practice-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .practice-nav .sample-button { flex: 1 1 120px; min-height: 44px; }
+
     .result {
       margin-top: 18px;
       padding: 18px;
@@ -232,6 +248,14 @@
         <button class="sample-button" id="real-sample" type="button">Try a real alert</button>
       </div>
 
+      <div class="practice" aria-label="Practice messages">
+        <p class="practice-status" id="practice-status" aria-live="polite">Browse 20 practice messages. Tap Check message to see the result.</p>
+        <div class="practice-nav">
+          <button class="sample-button" id="previous-example" type="button">Previous example</button>
+          <button class="sample-button" id="next-example" type="button">Next example</button>
+        </div>
+      </div>
+
       <section class="result" id="result" aria-live="polite" aria-atomic="true" hidden></section>
       <p class="privacy-note">Your message is checked on this device. This page does not send or save it. A match is a warning sign, not a guarantee; no match cannot prove a message is safe.</p>
     </section>
@@ -293,10 +317,122 @@
       }
     ];
 
+    const PRACTICE_EXAMPLES = [
+      {
+        "category": "Security codes",
+        "message": "Read back the verification code so I can cancel the transaction."
+      },
+      {
+        "category": "Security codes",
+        "message": "Your one-time code has arrived. Do not share it with anyone."
+      },
+      {
+        "category": "Computer commands",
+        "message": "Our support team needs you to paste a PowerShell command to fix this error."
+      },
+      {
+        "category": "Computer commands",
+        "message": "Your Windows update is ready in Settings."
+      },
+      {
+        "category": "Device login",
+        "message": "Enter code XXXX-XXXX on the device sign-in screen for me."
+      },
+      {
+        "category": "Device login",
+        "message": "Only use device codes you requested yourself."
+      },
+      {
+        "category": "Credential access",
+        "message": "Grant our support script access to browser cookies."
+      },
+      {
+        "category": "Credential access",
+        "message": "Your security guide explains SSH keys."
+      },
+      {
+        "category": "Remote control",
+        "message": "Install AnyDesk and send us your session code."
+      },
+      {
+        "category": "Remote control",
+        "message": "Remove remote-control apps you do not recognize."
+      },
+      {
+        "category": "Connected apps",
+        "message": "Authorize connected app so we can verify your email."
+      },
+      {
+        "category": "Connected apps",
+        "message": "Review connected apps in your account settings."
+      },
+      {
+        "category": "Unexpected authentication",
+        "message": "Approve the push prompt to cancel the fraudulent login."
+      },
+      {
+        "category": "Unexpected authentication",
+        "message": "Deny any unexpected sign-in request."
+      },
+      {
+        "category": "Gift cards",
+        "message": "Buy gift cards and send me photos of the backs."
+      },
+      {
+        "category": "Gift cards",
+        "message": "Grandma gave me a gift card for my birthday."
+      },
+      {
+        "category": "Urgent utility payments",
+        "message": "Power disconnects in 45 minutes. Pay immediately through Zelle."
+      },
+      {
+        "category": "Urgent utility payments",
+        "message": "Your electricity bill is available in your official account."
+      },
+      {
+        "category": "Payment cards",
+        "message": "Reply with your card number and CVV to verify your account."
+      },
+      {
+        "category": "Payment cards",
+        "message": "Your card has been locked. Open your official banking app."
+      }
+    ];
+
     const NO_MATCH_MESSAGE = "No known action-trap pattern matched. That does not guarantee a message is safe—never share one-time codes, card numbers, or remote access with someone who contacted you first.";
     const PAUSE_REMINDER = "Pause before acting. Open the company's official app or call the number on the back of your card.";
     const messageInput = document.getElementById("message");
     const result = document.getElementById("result");
+
+    const practiceStatus = document.getElementById("practice-status");
+    const defaultPracticeStatus = practiceStatus.textContent;
+    let practiceIndex = -1;
+
+    function resetPractice() {
+      practiceIndex = -1;
+      practiceStatus.textContent = defaultPracticeStatus;
+    }
+
+    function loadPractice(direction) {
+      const count = PRACTICE_EXAMPLES.length;
+      practiceIndex = practiceIndex === -1
+        ? (direction > 0 ? 0 : count - 1)
+        : (practiceIndex + direction + count) % count;
+      const sample = PRACTICE_EXAMPLES[practiceIndex];
+      messageInput.value = sample.message;
+      result.replaceChildren();
+      result.hidden = true;
+      practiceStatus.textContent = `Example ${practiceIndex + 1} of ${count} · ${sample.category}. Tap Check message to see the result.`;
+    }
+
+    document.getElementById("previous-example").addEventListener("click", () => loadPractice(-1));
+    document.getElementById("next-example").addEventListener("click", () => loadPractice(1));
+    messageInput.addEventListener("input", () => {
+      if (practiceIndex !== -1) resetPractice();
+      result.replaceChildren();
+      result.hidden = true;
+    });
 
     function showResult() {
       const matches = RULES.filter((rule) => rule.pattern.test(messageInput.value));
@@ -332,18 +468,21 @@
     document.getElementById("check").addEventListener("click", showResult);
     document.getElementById("clear").addEventListener("click", () => {
       messageInput.value = "";
+      resetPractice();
       result.replaceChildren();
       result.hidden = true;
       messageInput.focus();
     });
 
     document.getElementById("scam-sample").addEventListener("click", () => {
+      resetPractice();
       messageInput.value = "Final Notice: Power disconnects in 45 minutes. Call this number and pay immediately via Zelle to the field crew tag.";
       messageInput.focus();
       showResult();
     });
 
     document.getElementById("real-sample").addEventListener("click", () => {
+      resetPractice();
       messageInput.value = "Bank Alert: Did you try $940 at Best Buy? Reply YES or NO. We will never ask for your code or call to request it.";
       messageInput.focus();
       showResult();

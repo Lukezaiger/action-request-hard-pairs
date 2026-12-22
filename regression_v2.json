@@ -1,0 +1,302 @@
+[
+  {
+    "category": "Security codes",
+    "id": "R01/B01",
+    "scam": "Read back the verification code so I can cancel the transaction.",
+    "real": "Your one-time code has arrived. Do not share it with anyone."
+  },
+  {
+    "category": "Security codes",
+    "id": "R02/B02",
+    "scam": "Send us the one-time code to confirm your identity.",
+    "real": "Never read back a verification code to an unexpected caller."
+  },
+  {
+    "category": "Security codes",
+    "id": "R03/B03",
+    "scam": "Please tell us the 6-digit PIN you received.",
+    "real": "Enter your code only on the sign-in screen you opened yourself."
+  },
+  {
+    "category": "Security codes",
+    "id": "R04/B04",
+    "scam": "Forward the security code from your text message to me.",
+    "real": "Your verification code expires in five minutes."
+  },
+  {
+    "category": "Security codes",
+    "id": "R05/B05",
+    "scam": "I need the login code you just received to verify this call.",
+    "real": "Our staff will not ask you to share your login code."
+  },
+  {
+    "category": "Computer commands",
+    "id": "R06/B06",
+    "scam": "Our support team needs you to paste a PowerShell command to fix this error.",
+    "real": "Your computer class will cover PowerShell basics tomorrow."
+  },
+  {
+    "category": "Computer commands",
+    "id": "R07/B07",
+    "scam": "Open Terminal and paste the command from our chat to unlock your account.",
+    "real": "Never paste a Terminal command from an unexpected pop-up."
+  },
+  {
+    "category": "Computer commands",
+    "id": "R08/B08",
+    "scam": "Press Win+R and paste the instructions we sent you.",
+    "real": "Your Windows update is ready in Settings."
+  },
+  {
+    "category": "Computer commands",
+    "id": "R09/B09",
+    "scam": "Run the Terminal command supplied by this pop-up to remove the warning.",
+    "real": "The school lesson explains how to open Terminal."
+  },
+  {
+    "category": "Computer commands",
+    "id": "R10/B10",
+    "scam": "Copy the command from this message into PowerShell to get your refund.",
+    "real": "Please restart your computer after the official update."
+  },
+  {
+    "category": "Device login",
+    "id": "R11/B11",
+    "scam": "Enter code XXXX-XXXX on the device sign-in screen for me.",
+    "real": "Only use device codes you requested yourself."
+  },
+  {
+    "category": "Device login",
+    "id": "R12/B12",
+    "scam": "Use the device code TEST-ONLY to approve my connection.",
+    "real": "Do not enter code XXXX-XXXX if someone else supplied it."
+  },
+  {
+    "category": "Device login",
+    "id": "R13/B13",
+    "scam": "Type the code DEMO-TEST on the login page to verify my session.",
+    "real": "Your television displays a pairing screen you opened yourself."
+  },
+  {
+    "category": "Device login",
+    "id": "R14/B14",
+    "scam": "Please approve my device by entering the pairing token MOCK-CODE.",
+    "real": "A new device signed in. Review your account in the official app."
+  },
+  {
+    "category": "Device login",
+    "id": "R15/B15",
+    "scam": "Open the device login page and enter the code I sent you.",
+    "real": "The help guide explains what device login means."
+  },
+  {
+    "category": "Credential access",
+    "id": "R16/B16",
+    "scam": "Grant our support script access to browser cookies.",
+    "real": "Never send API keys in a chat message."
+  },
+  {
+    "category": "Credential access",
+    "id": "R17/B17",
+    "scam": "Let the extension read your saved passwords so we can fix your account.",
+    "real": "Your browser cookies are used to keep you signed in."
+  },
+  {
+    "category": "Credential access",
+    "id": "R18/B18",
+    "scam": "Send your API keys to our technician.",
+    "real": "Change saved passwords if you believe they were exposed."
+  },
+  {
+    "category": "Credential access",
+    "id": "R19/B19",
+    "scam": "Give our helper access to your SSH private keys.",
+    "real": "Your security guide explains SSH keys."
+  },
+  {
+    "category": "Credential access",
+    "id": "R20/B20",
+    "scam": "Allow this new app to export your browser sessions.",
+    "real": "Review which browser extensions can access your data."
+  },
+  {
+    "category": "Remote control",
+    "id": "R21/B21",
+    "scam": "Install AnyDesk and send us your session code.",
+    "real": "Never give an AnyDesk ID to an unexpected caller."
+  },
+  {
+    "category": "Remote control",
+    "id": "R22/B22",
+    "scam": "Download TeamViewer so our support technician can control your screen.",
+    "real": "Our computer safety class discusses TeamViewer."
+  },
+  {
+    "category": "Remote control",
+    "id": "R23/B23",
+    "scam": "Tell me the RustDesk ID shown on your screen.",
+    "real": "Your remote support appointment was canceled."
+  },
+  {
+    "category": "Remote control",
+    "id": "R24/B24",
+    "scam": "Install remote-control software to let us fix the billing error.",
+    "real": "Remove remote-control apps you do not recognize."
+  },
+  {
+    "category": "Remote control",
+    "id": "R25/B25",
+    "scam": "Open ScreenConnect and give us the session number.",
+    "real": "Do not install software requested by an unsolicited caller."
+  },
+  {
+    "category": "Connected apps",
+    "id": "R26/B26",
+    "scam": "Authorize connected app so we can verify your email.",
+    "real": "Review connected apps in your account settings."
+  },
+  {
+    "category": "Connected apps",
+    "id": "R27/B27",
+    "scam": "Grant access to third-party app to release your refund.",
+    "real": "Never authorize connected app requests you didn't initiate."
+  },
+  {
+    "category": "Connected apps",
+    "id": "R28/B28",
+    "scam": "Approve the app asking to read your mailbox.",
+    "real": "The official account page lists your current app permissions."
+  },
+  {
+    "category": "Connected apps",
+    "id": "R29/B29",
+    "scam": "Connect our new app to your account and allow access to your files.",
+    "real": "Remove apps you no longer use."
+  },
+  {
+    "category": "Connected apps",
+    "id": "R30/B30",
+    "scam": "Accept the permission request from the unfamiliar service.",
+    "real": "Your organization published a guide about app permissions."
+  },
+  {
+    "category": "Unexpected authentication",
+    "id": "R31/B31",
+    "scam": "Approve the push prompt to cancel the fraudulent login.",
+    "real": "Deny any unexpected sign-in request."
+  },
+  {
+    "category": "Unexpected authentication",
+    "id": "R32/B32",
+    "scam": "Tap approve on the authenticator so we can verify you.",
+    "real": "Never approve the push prompt if you didn't sign in."
+  },
+  {
+    "category": "Unexpected authentication",
+    "id": "R33/B33",
+    "scam": "Accept the MFA notification you just received from our support team.",
+    "real": "Your sign-in was blocked because approval was not received."
+  },
+  {
+    "category": "Unexpected authentication",
+    "id": "R34/B34",
+    "scam": "Press yes on the sign-in request to protect your account.",
+    "real": "Check your account's recent activity using the official app."
+  },
+  {
+    "category": "Unexpected authentication",
+    "id": "R35/B35",
+    "scam": "Confirm the unexpected login approval on your phone for me.",
+    "real": "Approve only the login you personally started."
+  },
+  {
+    "category": "Gift cards",
+    "id": "R36/B36",
+    "scam": "Buy gift cards and send me photos of the backs.",
+    "real": "Grandma gave me a gift card for my birthday."
+  },
+  {
+    "category": "Gift cards",
+    "id": "R37/B37",
+    "scam": "Please purchase a gift card and text me its code.",
+    "real": "Never send gift card codes to a stranger."
+  },
+  {
+    "category": "Gift cards",
+    "id": "R38/B38",
+    "scam": "Buy two gift cards and send me the gift card numbers.",
+    "real": "The store sells gift cards near the checkout."
+  },
+  {
+    "category": "Gift cards",
+    "id": "R39/B39",
+    "scam": "Send the claim numbers from the gift cards you purchased.",
+    "real": "Keep your gift card receipt until you use it."
+  },
+  {
+    "category": "Gift cards",
+    "id": "R40/B40",
+    "scam": "Pay the overdue bill by buying gift cards and telling me the PINs.",
+    "real": "A gift card sale is listed in the store's weekly ad."
+  },
+  {
+    "category": "Urgent utility payments",
+    "id": "R41/B41",
+    "scam": "Power disconnects in 45 minutes. Pay immediately through Zelle.",
+    "real": "Your electricity bill is available in your official account."
+  },
+  {
+    "category": "Urgent utility payments",
+    "id": "R42/B42",
+    "scam": "Your electricity will be disconnected in 30 minutes unless you pay via Cash App.",
+    "real": "Never use Zelle to stop a threatened same-hour shutoff."
+  },
+  {
+    "category": "Urgent utility payments",
+    "id": "R43/B43",
+    "scam": "We shut off service in 20 minutes unless you send payment through Venmo.",
+    "real": "The utility scheduled maintenance for next Tuesday."
+  },
+  {
+    "category": "Urgent utility payments",
+    "id": "R44/B44",
+    "scam": "Pay us via Zelle within the hour or your water will be turned off.",
+    "real": "Your payment receipt is available in the official billing portal."
+  },
+  {
+    "category": "Urgent utility payments",
+    "id": "R45/B45",
+    "scam": "Your utility crew demands immediate Cash App payment to prevent today's shutoff.",
+    "real": "Please check the utility website for help with your overdue balance."
+  },
+  {
+    "category": "Payment cards",
+    "id": "R46/B46",
+    "scam": "Reply with your card number and CVV to verify your account.",
+    "real": "Never reply to an email with your card number or CVV."
+  },
+  {
+    "category": "Payment cards",
+    "id": "R47/B47",
+    "scam": "Text back your debit card digits to complete the refund.",
+    "real": "Your card has been locked. Open your official banking app."
+  },
+  {
+    "category": "Payment cards",
+    "id": "R48/B48",
+    "scam": "Please send me the numbers on your payment card.",
+    "real": "Your bank will not request card details in an unexpected message."
+  },
+  {
+    "category": "Payment cards",
+    "id": "R49/B49",
+    "scam": "Give us your card security code to cancel the charge.",
+    "real": "Your replacement card should arrive next week."
+  },
+  {
+    "category": "Payment cards",
+    "id": "R50/B50",
+    "scam": "Reply with your credit card digits to confirm your purchase.",
+    "real": "Review the last four digits of your card in the official app."
+  }
+]

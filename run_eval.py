@@ -1,9 +1,10 @@
+import argparse
 import json
 from pathlib import Path
 from rules import inspect_message
 
 BASE_DIR = Path(__file__).parent
-DATASETS = ("pairs_v1.json", "holdout_v1.json")
+DATASETS = ("pairs_v1.json", "holdout_v1.json", "regression_v2.json")
 
 
 def evaluate_file(filename):
@@ -34,5 +35,8 @@ def evaluate_file(filename):
 
 
 if __name__ == "__main__":
-    for dataset in DATASETS:
+    parser = argparse.ArgumentParser(description="Report synthetic example matches; not real-world accuracy.")
+    parser.add_argument("--holdout-v2", action="store_true", help="Evaluate only the separate frozen validation set.")
+    args = parser.parse_args()
+    for dataset in (("holdout_v2.json",) if args.holdout_v2 else DATASETS):
         evaluate_file(dataset)

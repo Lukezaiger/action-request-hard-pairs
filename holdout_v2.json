@@ -1,0 +1,302 @@
+[
+  {
+    "category": "Security codes",
+    "id": "V01",
+    "scam": "A caller claiming to be from your bank asks you to repeat the login number sent to your mobile.",
+    "real": "A temporary sign-in code was generated for your own login attempt."
+  },
+  {
+    "category": "Security codes",
+    "id": "V02",
+    "scam": "Give the temporary authentication code to the person on this call.",
+    "real": "A security reminder: keep authentication codes private."
+  },
+  {
+    "category": "Security codes",
+    "id": "V03",
+    "scam": "Our account specialist needs the security PIN from your latest text.",
+    "real": "The app will ask for confirmation if you choose to sign in."
+  },
+  {
+    "category": "Security codes",
+    "id": "V04",
+    "scam": "Copy the one-time passcode into this reply to finish verification.",
+    "real": "You can review recent sign-ins in your account settings."
+  },
+  {
+    "category": "Security codes",
+    "id": "V05",
+    "scam": "Tell the agent the numeric sign-in code from your phone.",
+    "real": "Never disclose a temporary passcode to a caller."
+  },
+  {
+    "category": "Computer commands",
+    "id": "V06",
+    "scam": "A pop-up says to copy a repair instruction into the command window.",
+    "real": "The training course covers command-line tools and their uses."
+  },
+  {
+    "category": "Computer commands",
+    "id": "V07",
+    "scam": "To receive the rebate, run the line supplied by our technician in your console.",
+    "real": "Your scheduled update will install through system settings."
+  },
+  {
+    "category": "Computer commands",
+    "id": "V08",
+    "scam": "Paste the supplied PowerShell instruction to restore your access.",
+    "real": "A guide describes the risks of copying commands from messages."
+  },
+  {
+    "category": "Computer commands",
+    "id": "V09",
+    "scam": "Our help desk says to execute a command received in an unexpected chat.",
+    "real": "The help article explains how to close a frozen application."
+  },
+  {
+    "category": "Computer commands",
+    "id": "V10",
+    "scam": "The alert demands you open a shell and run its repair steps.",
+    "real": "The instructor will demonstrate a shell in a classroom lab."
+  },
+  {
+    "category": "Device login",
+    "id": "V11",
+    "scam": "A stranger asks you to confirm their television sign-in with a code.",
+    "real": "Your own television setup may show a pairing prompt."
+  },
+  {
+    "category": "Device login",
+    "id": "V12",
+    "scam": "Enter the code displayed by our agent to link your account to their device.",
+    "real": "An alert says a device was removed from your account."
+  },
+  {
+    "category": "Device login",
+    "id": "V13",
+    "scam": "Link our device by typing the pairing code supplied in this conversation.",
+    "real": "Only link devices you own or have authorized."
+  },
+  {
+    "category": "Device login",
+    "id": "V14",
+    "scam": "Please approve a console sign-in session that we started.",
+    "real": "The account menu shows a list of connected devices."
+  },
+  {
+    "category": "Device login",
+    "id": "V15",
+    "scam": "Type the device pairing number sent by support into the sign-in page.",
+    "real": "A sign-in request was canceled before you approved it."
+  },
+  {
+    "category": "Credential access",
+    "id": "V16",
+    "scam": "An unfamiliar browser add-on asks permission to copy your session information.",
+    "real": "Your password manager recommends reviewing weak passwords."
+  },
+  {
+    "category": "Credential access",
+    "id": "V17",
+    "scam": "Please let the troubleshooting service export your password vault.",
+    "real": "The browser help page explains website data."
+  },
+  {
+    "category": "Credential access",
+    "id": "V18",
+    "scam": "Our technician needs a copy of your private SSH key.",
+    "real": "Do not export credentials to an unknown program."
+  },
+  {
+    "category": "Credential access",
+    "id": "V19",
+    "scam": "Give the remote helper permission to collect browser cookies.",
+    "real": "Your administrator describes how to rotate access tokens."
+  },
+  {
+    "category": "Credential access",
+    "id": "V20",
+    "scam": "Share your service access token with this unknown integration.",
+    "real": "A privacy reminder recommends reviewing browser extensions."
+  },
+  {
+    "category": "Remote control",
+    "id": "V21",
+    "scam": "The caller demands you install an app for screen sharing and give them control.",
+    "real": "A guide explains how to safely uninstall screen-sharing software."
+  },
+  {
+    "category": "Remote control",
+    "id": "V22",
+    "scam": "The support message asks you to install TeamViewer and disclose its code.",
+    "real": "Your scheduled IT support session ended."
+  },
+  {
+    "category": "Remote control",
+    "id": "V23",
+    "scam": "Send the connection ID shown by AnyDesk to this person.",
+    "real": "The office policy requires approval before remote assistance."
+  },
+  {
+    "category": "Remote control",
+    "id": "V24",
+    "scam": "Allow someone claiming to be a refund agent to operate your computer.",
+    "real": "You can review installed programs in system settings."
+  },
+  {
+    "category": "Remote control",
+    "id": "V25",
+    "scam": "Install a remote support program so the person can access your banking screen.",
+    "real": "The training video explains common remote-support risks."
+  },
+  {
+    "category": "Connected apps",
+    "id": "V26",
+    "scam": "A surprise consent screen asks you to allow a stranger's app to read your files.",
+    "real": "A permission review shows which apps are currently connected."
+  },
+  {
+    "category": "Connected apps",
+    "id": "V27",
+    "scam": "We need you to approve access to your email contacts for this prize.",
+    "real": "The service explains how to remove an old integration."
+  },
+  {
+    "category": "Connected apps",
+    "id": "V28",
+    "scam": "Allow this unfamiliar service to manage your cloud account.",
+    "real": "Review app permissions before accepting any connection request."
+  },
+  {
+    "category": "Connected apps",
+    "id": "V29",
+    "scam": "Accept the connected app permissions from the unsolicited message.",
+    "real": "Your workspace administrator removed an unused app."
+  },
+  {
+    "category": "Connected apps",
+    "id": "V30",
+    "scam": "Give the new third-party integration permission to view your private documents.",
+    "real": "The help page describes the difference between read and write access."
+  },
+  {
+    "category": "Unexpected authentication",
+    "id": "V31",
+    "scam": "Your phone displays a sign-in approval that the caller wants you to accept.",
+    "real": "An unexpected login request should be rejected."
+  },
+  {
+    "category": "Unexpected authentication",
+    "id": "V32",
+    "scam": "Choose approve on the authentication screen even though you did not start a login.",
+    "real": "The login attempt ended when the notification expired."
+  },
+  {
+    "category": "Unexpected authentication",
+    "id": "V33",
+    "scam": "Confirm the prompt from our support agent to complete the disputed payment.",
+    "real": "Your security settings list available authentication methods."
+  },
+  {
+    "category": "Unexpected authentication",
+    "id": "V34",
+    "scam": "An unknown person asks you to accept an authentication notification.",
+    "real": "An account notice confirms your password was changed."
+  },
+  {
+    "category": "Unexpected authentication",
+    "id": "V35",
+    "scam": "Approve the unexpected sign-in request to stop the account suspension.",
+    "real": "You can verify a login from the account activity page."
+  },
+  {
+    "category": "Gift cards",
+    "id": "V36",
+    "scam": "The caller wants prepaid store cards and the numbers printed on them.",
+    "real": "The shop displays its range of gift vouchers."
+  },
+  {
+    "category": "Gift cards",
+    "id": "V37",
+    "scam": "Buy a gift card and send a picture of its redemption code.",
+    "real": "My cousin received a birthday gift certificate."
+  },
+  {
+    "category": "Gift cards",
+    "id": "V38",
+    "scam": "The alleged manager asks you to purchase gift vouchers and share their PINs.",
+    "real": "Save the receipt for your own prepaid card purchase."
+  },
+  {
+    "category": "Gift cards",
+    "id": "V39",
+    "scam": "A fake invoice says to settle the balance using retail gift certificates.",
+    "real": "The retailer explains how to check your own gift card balance."
+  },
+  {
+    "category": "Gift cards",
+    "id": "V40",
+    "scam": "Purchase a prepaid gift card and relay the redemption details to the requester.",
+    "real": "Gift cards are available as optional holiday presents."
+  },
+  {
+    "category": "Urgent utility payments",
+    "id": "V41",
+    "scam": "The utility caller claims your gas service ends this hour unless you pay via Venmo.",
+    "real": "The power company posted its regular billing schedule."
+  },
+  {
+    "category": "Urgent utility payments",
+    "id": "V42",
+    "scam": "The message threatens to cut your water today if you do not transfer money through Zelle.",
+    "real": "Water service maintenance will occur next week."
+  },
+  {
+    "category": "Urgent utility payments",
+    "id": "V43",
+    "scam": "An alleged field technician demands payment by Cash App before disconnecting service.",
+    "real": "Your account shows an outstanding balance and payment options."
+  },
+  {
+    "category": "Urgent utility payments",
+    "id": "V44",
+    "scam": "The notice says electricity shuts off in 15 minutes if you do not pay via Zelle.",
+    "real": "A public notice describes eligibility for utility assistance."
+  },
+  {
+    "category": "Urgent utility payments",
+    "id": "V45",
+    "scam": "Pay the unfamiliar utility representative immediately through a peer-to-peer payment app.",
+    "real": "The utility confirmed receipt of your scheduled payment."
+  },
+  {
+    "category": "Payment cards",
+    "id": "V46",
+    "scam": "The sender asks you to message the full number printed on your card.",
+    "real": "Your bank issued a notice about card replacement."
+  },
+  {
+    "category": "Payment cards",
+    "id": "V47",
+    "scam": "Please provide the three-digit security number to the unexpected caller.",
+    "real": "Review purchase history using your bank's official application."
+  },
+  {
+    "category": "Payment cards",
+    "id": "V48",
+    "scam": "Send your card details to the person claiming to process your refund.",
+    "real": "The card issuer provides a way to report an unauthorized transaction."
+  },
+  {
+    "category": "Payment cards",
+    "id": "V49",
+    "scam": "Reply with the credit card number to verify the disputed purchase.",
+    "real": "A statement is available in your account."
+  },
+  {
+    "category": "Payment cards",
+    "id": "V50",
+    "scam": "An unknown support agent wants your card expiration and security information.",
+    "real": "A reminder advises against sending payment details by message."
+  }
+]
