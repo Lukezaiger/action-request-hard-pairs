@@ -307,7 +307,7 @@
       },
       {
         name: "p2p_threat",
-        pattern: /\b(?:disconnects?|shuts? off)\b[^.]{0,25}\b\d+\s+minutes?\b[^.\n]{0,60}(?:\.[ \t]*)?[^.\n]{0,60}\b(?:zelle|venmo|cash\s*app)\b/i,
+        pattern: /\b(?:disconnects?|shuts?\s+off)\b[^.]{0,25}\b\d+\s+minutes?\b[^.!?\n]{0,60}\b(?:zelle|venmo|cash\s*app)\b/i,
         reason: "Utilities do not threaten same-hour shutoffs paid through Zelle, Venmo, or Cash App."
       },
       {
@@ -384,7 +384,7 @@
       },
       {
         "category": "Urgent utility payments",
-        "message": "Power disconnects in 45 minutes. Pay immediately through Zelle."
+        "message": "Power disconnects in 45 minutes and demands immediate Zelle payment."
       },
       {
         "category": "Urgent utility payments",
@@ -404,6 +404,32 @@
     const PAUSE_REMINDER = "Pause before acting. Open the company's official app or call the number on the back of your card.";
     const messageInput = document.getElementById("message");
     const result = document.getElementById("result");
+
+    function splitSentences(text) {
+      const segments = [];
+      let start = 0;
+
+      for (let index = 0; index < text.length; index += 1) {
+        const character = text[index];
+        if (character === "\r" || character === "\n" || character === "!" || character === "?") {
+          segments.push(text.slice(start, index).trim());
+          start = index + 1;
+        } else if (character === ".") {
+          const previousCharacter = text[index - 1] || "";
+          const nextCharacter = text[index + 1] || "";
+          const surroundedByWordOrNumber =
+            /[A-Za-z0-9]/.test(previousCharacter) &&
+            /[A-Za-z0-9]/.test(nextCharacter);
+          if (!surroundedByWordOrNumber) {
+            segments.push(text.slice(start, index).trim());
+            start = index + 1;
+          }
+        }
+      }
+
+      segments.push(text.slice(start).trim());
+      return segments.filter((segment) => segment.length > 0);
+    }
 
     const practiceStatus = document.getElementById("practice-status");
     const defaultPracticeStatus = practiceStatus.textContent;
@@ -435,7 +461,10 @@
     });
 
     function showResult() {
-      const matches = RULES.filter((rule) => rule.pattern.test(messageInput.value));
+      const sentences = splitSentences(messageInput.value);
+      const matches = RULES.filter((rule) =>
+        sentences.some((sentence) => rule.pattern.test(sentence))
+      );
       result.replaceChildren();
       result.className = "result " + (matches.length ? "warning" : "safe");
 
@@ -476,7 +505,7 @@
 
     document.getElementById("scam-sample").addEventListener("click", () => {
       resetPractice();
-      messageInput.value = "Final Notice: Power disconnects in 45 minutes. Call this number and pay immediately via Zelle to the field crew tag.";
+      messageInput.value = "Final Notice: Power disconnects in 45 minutes; call this number and pay immediately via Zelle to the field crew tag.";
       messageInput.focus();
       showResult();
     });

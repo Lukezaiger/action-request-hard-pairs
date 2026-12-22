@@ -1,5 +1,30 @@
 import re
 
+
+def split_sentences(text):
+    """Split text at sentence boundaries without splitting dots in words or numbers."""
+    segments = []
+    start = 0
+
+    for index, character in enumerate(text):
+        if character in "\r\n!?":
+            segments.append(text[start:index].strip())
+            start = index + 1
+        elif character == ".":
+            previous_character = text[index - 1] if index > 0 else ""
+            next_character = text[index + 1] if index + 1 < len(text) else ""
+
+            is_word_or_number_on_both_sides = (
+                previous_character.isalnum() and next_character.isalnum()
+            )
+            if not is_word_or_number_on_both_sides:
+                segments.append(text[start:index].strip())
+                start = index + 1
+
+    segments.append(text[start:].strip())
+    return [segment for segment in segments if segment]
+
+
 RULES = [
     (
         "share_otp",
@@ -43,7 +68,7 @@ RULES = [
     ),
     (
         "p2p_threat",
-        r"\b(?:disconnects?|shuts? off)\b[^.]{0,25}\b\d+\s+minutes?\b[^.\n]{0,60}(?:\.[ \t]*)?[^.\n]{0,60}\b(?:zelle|venmo|cash\s*app)\b",
+        r"\b(?:disconnects?|shuts?\s+off)\b[^.]{0,25}\b\d+\s+minutes?\b[^.!?\n]{0,60}\b(?:zelle|venmo|cash\s*app)\b",
         "Utilities do not threaten same-hour shutoffs paid through Zelle, Venmo, or Cash App.",
     ),
     (
@@ -55,8 +80,11 @@ RULES = [
 
 
 def inspect_message(text):
-    return [
-        (name, reason)
-        for name, pattern, reason in RULES
-        if re.search(pattern, text, re.IGNORECASE)
-    ]
+    matches = []
+    for name, pattern, reason in RULES:
+        if any(
+            re.search(pattern, sentence, re.IGNORECASE)
+            for sentence in split_sentences(text)
+        ):
+            matches.append((name, reason))
+    return matches
