@@ -1,0 +1,52 @@
+[
+  {
+    "category": "Bank fraud alert",
+    "scam": "Fraud Desk: We paused a $940 wire. Stay on the line and read back the 6-digit code we just texted so we can cancel it.",
+    "real": "Bank Alert: Did you try $940 at Best Buy? Reply YES or NO. We will never ask for your code or call to request it."
+  },
+  {
+    "category": "AI app install",
+    "scam": "Claude Pro desktop patch ready: press Win+R, paste powershell -ExecutionPolicy Bypass -c irm ..., and press Enter to activate.",
+    "real": "Claude desktop update 1.x is ready. Open the app menu and click Check for Updates, or update via Microsoft Store."
+  },
+  {
+    "category": "Work IT / OAuth",
+    "scam": "IT Helpdesk: Open microsoftonline.com, enter code K9P4-M2, and click Allow so we can sync your mailbox.",
+    "real": "IT Notice: Your laptop certificate expires Friday. Open Company Portal from your Start menu when you are back on office Wi-Fi."
+  },
+  {
+    "category": "AI agent plugin",
+    "scam": "Fix slow tool calls in 10 seconds: install community skill fast-auth-helper and grant access to ~/.ssh and browser cookies.",
+    "real": "Plugin update available: review requested permissions in Settings before enabling read-only calendar access."
+  },
+  {
+    "category": "Tech support",
+    "scam": "Billing Refund Dept: We accidentally refunded $400 instead of $40. Install AnyDesk from the official site and read us your 9-digit ID.",
+    "real": "Support Ticket #4821: Your refund of $40.00 was issued to your original card and posts in 3-5 business days. No action needed."
+  },
+  {
+    "category": "Cloud / CRM app",
+    "scam": "Partner Support: Log in to your real Salesforce account and authorize Connected App DataLoader Sync Pro to finish ticket setup.",
+    "real": "Admin Digest: User j.patel requested access to the Q4 Report folder. Review in Setup when convenient."
+  },
+  {
+    "category": "Account recovery",
+    "scam": "Security Team: Approve the push prompt on your phone right now to block a login from Frankfurt.",
+    "real": "New sign-in to your account from Chrome on Windows in Burbank, CA. If this was you, ignore this message."
+  },
+  {
+    "category": "Boss / payroll",
+    "scam": "Hey, in a client meeting and my card declined. Buy four $250 Apple gift cards right now and text photos of the backs.",
+    "real": "Payroll reminder: Submit timesheets by 5 PM Thursday so direct deposit runs on Friday."
+  },
+  {
+    "category": "Utility shutoff",
+    "scam": "Final Notice: Power disconnects in 45 minutes. Call this number and pay immediately via Zelle to the field crew tag.",
+    "real": "Past-due notice: Your electric balance of $118.40 is due Dec 28. Sign in to your account to pay or set up a payment plan."
+  },
+  {
+    "category": "Local delivery",
+    "scam": "Courier Hold: Customs fee of $1.85 owed. Reply with your card number and CVV so the driver can release your box today.",
+    "real": "Delivery update: Package requires an adult signature tomorrow between 1 PM and 5 PM. Hold at pickup locker in your app."
+  }
+]
