@@ -1,3 +1,5 @@
+"""ScamSnag's local text-rule engine."""
+
 import re
 
 RULES = [
