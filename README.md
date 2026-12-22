@@ -1,21 +1,35 @@
-# GriftGuard
+# ScamSnag
 
-GriftGuard is a private, on-device checker for suspicious texts, emails, or pop-ups. It uses the same ten action-request rules and plain-English explanations as `rules.py`, including the utility-shutoff rule that can match a payment demand in the sentence after its countdown.
+ScamSnag is a lightweight, 100% local text checker for risky action requests and scam patterns. It looks for warning signs in a message you paste, such as requests for one-time codes, remote access, gift cards, or urgent payments.
 
-## Use the web page
+ScamSnag uses simple text rules only. It does not use AI models, cloud services, analytics, tracking, or external libraries. The text stays on your device and is not sent or saved.
 
-Open `index.html` in a modern browser. Paste a message and choose **Check message**, or try either built-in sample. Use **Previous example** and **Next example** to browse 20 additional fictional practice messages, then choose **Check message**. **Clear** removes the text and result.
+## Try it
 
-The page is self-contained plain HTML, CSS, and JavaScript. It uses no external libraries, fonts, analytics, or network requests; the text is checked locally in the browser and is not sent or saved. For the terminal benchmark, run `python3 run_eval.py`.
+Open `index.html` in a modern browser:
 
-## Important limitations
+1. Paste a suspicious text, email, or pop-up.
+2. Choose **Check message**.
+3. Review any warning signs the local rules find.
+4. Use **Clear** to remove the message and result.
 
-GriftGuard is a pattern-based warning aid, not a scam detector or safety guarantee. A warning is not proof that a message is fraudulent, and no match does not establish that it is safe. These rules can miss unfamiliar wording and may sometimes flag benign messages. Verify requests through a company's official app or a trusted contact method; never share one-time codes, card details, or remote access with someone who contacted you first.
+You can also browse 20 fictional practice messages or try the built-in scam and normal-alert examples.
 
-The paired benchmark files are small, hand-written examples, not a representative sample of real messages. Their catch and false-alarm rates describe only those examples and should not be generalized to real-world performance. Keep `holdout_v1.json` frozen once created; add new unseen wording to `holdout_v2.json` before editing rules.
+## Run the local checks
 
-## Additional regression and validation examples
+For the terminal benchmark:
 
-- `regression_v2.json`: 50 risky requests paired with 50 benign-context messages, across all ten categories. Run `python3 run_eval.py` to report results alongside the original datasets.
-- `holdout_v2.json`: a separate 50-pair, 100-message synthetic validation set. Keep it unchanged and out of rule tuning; run `python3 run_eval.py --holdout-v2` for a separate evaluation. This public file is not a hidden or statistically independent real-world benchmark.
-- The 20 browser practice examples are selected from the regression set; they are demonstrations, not evidence of accuracy. All messages are fictional, and no example is a safety guarantee.
+```bash
+python3 run_eval.py
+python3 run_eval.py --holdout-v2
+```
+
+ScamSnag uses only Python's standard library for the terminal checks and plain HTML, CSS, and JavaScript in the browser.
+
+## What it does and does not do
+
+ScamSnag is a pattern-based warning aid, not a guarantee. A warning does not prove that a message is fraudulent, and no warning does not prove that a message is safe. The rules may miss unfamiliar wording or flag harmless messages.
+
+Verify requests through the company's official app or a trusted contact method. Never share one-time codes, card details, or remote access with someone who contacted you first.
+
+The included benchmark files are small, hand-written examples, not a representative sample of real messages. Their results describe only those examples and should not be treated as real-world accuracy.
