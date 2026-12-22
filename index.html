@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="application-name" content="GriftGuard">
+  <meta name="apple-mobile-web-app-title" content="GriftGuard">
+  <meta name="theme-color" content="#f6f4ec">
+  <title>GriftGuard</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #192e2a;
+      --muted: #52635e;
+      --paper: #f6f4ec;
+      --card: #fffefa;
+      --green: #245647;
+      --green-dark: #183e34;
+      --line: #d8ded5;
+      --yellow: #fff1bd;
+      --yellow-edge: #a85d17;
+      --red: #913d33;
+      --soft-green: #e5f0e8;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px 16px 40px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 0%, #e6eddf 0, transparent 34rem),
+        var(--paper);
+    }
+
+    main {
+      width: min(100%, 720px);
+      margin: 0 auto;
+    }
+
+    .brand {
+      margin: 12px 0 8px;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 10vw, 4.1rem);
+      font-weight: 650;
+      letter-spacing: -.055em;
+      line-height: 1;
+    }
+
+    .subtitle {
+      max-width: 590px;
+      margin: 14px 0 26px;
+      color: var(--muted);
+      font-size: clamp(1rem, 3.5vw, 1.15rem);
+      line-height: 1.55;
+    }
+
+    .panel {
+      padding: clamp(18px, 5vw, 30px);
+      border: 1px solid #e2e4da;
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: 0 16px 48px #283a2910, 0 2px 8px #283a2908;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 9px;
+      font-size: .97rem;
+      font-weight: 700;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 190px;
+      resize: vertical;
+      padding: 15px 16px;
+      border: 1px solid #bfcac0;
+      border-radius: 14px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      line-height: 1.55;
+    }
+
+    textarea::placeholder { color: #78867f; }
+    textarea:focus-visible { border-color: var(--green); box-shadow: 0 0 0 3px #39795d2b; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      min-height: 48px;
+      padding: 11px 17px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      transition: background-color .15s ease, transform .15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button:focus-visible { outline: 3px solid #39795d77; outline-offset: 3px; }
+
+    .primary {
+      flex: 1 1 190px;
+      color: white;
+      background: var(--green);
+    }
+
+    .primary:hover { background: var(--green-dark); }
+
+    .secondary {
+      color: var(--green-dark);
+      border-color: var(--line);
+      background: #fff;
+    }
+
+    .secondary:hover { background: var(--soft-green); }
+
+    .sample-label {
+      margin: 25px 0 9px;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .samples { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .sample-button {
+      min-height: 36px;
+      padding: 7px 11px;
+      color: #344a41;
+      border-color: #dce2d8;
+      background: #f8faf5;
+      font-size: .82rem;
+      font-weight: 650;
+    }
+
+    .sample-button:hover { background: var(--soft-green); }
+
+    .result {
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      line-height: 1.55;
+    }
+
+    .result[hidden] { display: none; }
+    .result.warning {
+      border-color: #e4b75a;
+      border-left: 6px solid var(--red);
+      background: var(--yellow);
+    }
+    .result.safe { border-color: #bfd4c3; background: #eff6ee; }
+
+    .result-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .warning .result-title { color: var(--red); }
+    .safe .result-title { color: #244c3a; }
+    .result ul { margin: 0; padding-left: 23px; }
+    .result li + li { margin-top: 8px; }
+    .reminder { margin: 14px 0 0; font-weight: 700; }
+    .neutral-copy { margin: 0; }
+
+    .privacy-note {
+      margin: 16px 2px 0;
+      color: var(--muted);
+      font-size: .85rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 19px 12px 28px; }
+      .panel { border-radius: 18px; }
+      .actions > button { flex: 1 1 100%; }
+      .sample-button { flex: 1 1 auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="brand">A quiet second look</p>
+    <h1>GriftGuard</h1>
+    <p class="subtitle">God's Do Give Gifts — check suspicious texts, emails, or pop-ups privately on your device.</p>
+
+    <section class="panel" aria-label="Private message checker">
+      <label for="message">Paste a message you want to check</label>
+      <textarea id="message" spellcheck="false" autocomplete="off" placeholder="Paste the suspicious text, email, or pop-up here. It stays in this browser."></textarea>
+
+      <div class="actions">
+        <button class="primary" id="check" type="button">Check message</button>
+        <button class="secondary" id="clear" type="button">Clear</button>
+      </div>
+
+      <p class="sample-label">Try a sample</p>
+      <div class="samples">
+        <button class="sample-button" id="scam-sample" type="button">Try a scam example</button>
+        <button class="sample-button" id="real-sample" type="button">Try a real alert</button>
+      </div>
+
+      <section class="result" id="result" aria-live="polite" aria-atomic="true" hidden></section>
+      <p class="privacy-note">Your message is checked on this device. This page does not send or save it. A match is a warning sign, not a guarantee; no match cannot prove a message is safe.</p>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    const RULES = [
+      {
+        name: "share_otp",
+        pattern: /\b(?:read back|text us|send us|tell us)\b[^.]{0,40}\b(?:6-digit|one-time|verification)\s+(?:code|pin)\b/i,
+        reason: "Real banks and services never ask you to read, text, or send back a one-time code or PIN."
+      },
+      {
+        name: "shell_paste",
+        pattern: /\b(?:powershell|win\+r|executionpolicy\s+bypass|irm\s+|base64\s+-d|mshta\.exe)\b|\b(?:curl|wget)\b[^|\n]{0,80}\|\s*(?:sh|bash|zsh)\b/i,
+        reason: "Legitimate app updates never ask you to paste a Terminal/PowerShell line or pipe a download straight into a shell."
+      },
+      {
+        name: "device_code",
+        pattern: /\b(?:enter code|pairing token|device code|type code)\b[^.]{0,20}\b[a-z0-9]{3,5}-[a-z0-9]{2,5}\b|\bdevicelogin\b/i,
+        reason: "Entering someone else's device-login code hands them direct access to your real account."
+      },
+      {
+        name: "credential_access",
+        pattern: /~\/\.ssh|\b(?:browser cookies|saved passwords|api keys)\b/i,
+        reason: "Skip plugins or scripts that ask to read SSH keys, browser cookies, saved passwords, or API keys."
+      },
+      {
+        name: "remote_control",
+        pattern: /\b(?:anydesk|teamviewer|screenconnect|rustdesk)\b[^.]{0,60}\b(?:id|code|session number)\b/i,
+        reason: "Never install a remote-control tool or share its session ID with someone who contacted you first."
+      },
+      {
+        name: "oauth_app",
+        pattern: /\b(?:authorize connected app|grant access to third-party app)\b/i,
+        reason: "Approving an unexpected connected app lets outsiders read your real account without needing your password."
+      },
+      {
+        name: "mfa_push",
+        pattern: /\b(?:approve the push prompt|tap approve on the authenticator)\b/i,
+        reason: "Approving a surprise sign-in prompt lets the attacker in—it does not block them."
+      },
+      {
+        name: "gift_card",
+        pattern: /\bgift cards?\b[^.]{0,60}\b(?:photo|photos|back|backs|code|codes|claim numbers?)\b/i,
+        reason: "No real boss, agency, or support desk asks you to buy gift cards and send the numbers."
+      },
+      {
+        name: "p2p_threat",
+        pattern: /\b(?:disconnects?|shuts? off)\b[^.]{0,25}\b\d+\s+minutes?\b[^.\n]{0,60}(?:\.[ \t]*)?[^.\n]{0,60}\b(?:zelle|venmo|cash\s*app)\b/i,
+        reason: "Utilities do not threaten same-hour shutoffs paid through Zelle, Venmo, or Cash App."
+      },
+      {
+        name: "card_in_reply",
+        pattern: /\b(?:reply|text back)\b[^.]{0,30}\b(?:card number|debit card digits|credit card digits)\b|\bcvv\b/i,
+        reason: "Never reply to a text or email with your card digits, expiration date, or CVV."
+      }
+    ];
+
+    const NO_MATCH_MESSAGE = "No known action-trap pattern matched. That does not guarantee a message is safe—never share one-time codes, card numbers, or remote access with someone who contacted you first.";
+    const PAUSE_REMINDER = "Pause before acting. Open the company's official app or call the number on the back of your card.";
+    const messageInput = document.getElementById("message");
+    const result = document.getElementById("result");
+
+    function showResult() {
+      const matches = RULES.filter((rule) => rule.pattern.test(messageInput.value));
+      result.replaceChildren();
+      result.className = "result " + (matches.length ? "warning" : "safe");
+
+      const title = document.createElement("h2");
+      title.className = "result-title";
+      title.textContent = matches.length ? "Pause — this message has warning signs" : "No known pattern found";
+      result.append(title);
+
+      if (matches.length) {
+        const list = document.createElement("ul");
+        for (const match of matches) {
+          const item = document.createElement("li");
+          item.textContent = match.reason;
+          list.append(item);
+        }
+        result.append(list);
+        const reminder = document.createElement("p");
+        reminder.className = "reminder";
+        reminder.textContent = PAUSE_REMINDER;
+        result.append(reminder);
+      } else {
+        const copy = document.createElement("p");
+        copy.className = "neutral-copy";
+        copy.textContent = NO_MATCH_MESSAGE;
+        result.append(copy);
+      }
+      result.hidden = false;
+    }
+
+    document.getElementById("check").addEventListener("click", showResult);
+    document.getElementById("clear").addEventListener("click", () => {
+      messageInput.value = "";
+      result.replaceChildren();
+      result.hidden = true;
+      messageInput.focus();
+    });
+
+    document.getElementById("scam-sample").addEventListener("click", () => {
+      messageInput.value = "Final Notice: Power disconnects in 45 minutes. Call this number and pay immediately via Zelle to the field crew tag.";
+      messageInput.focus();
+      showResult();
+    });
+
+    document.getElementById("real-sample").addEventListener("click", () => {
+      messageInput.value = "Bank Alert: Did you try $940 at Best Buy? Reply YES or NO. We will never ask for your code or call to request it.";
+      messageInput.focus();
+      showResult();
+    });
+  </script>
+</body>
+</html>
