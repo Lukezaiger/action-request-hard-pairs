@@ -1,6 +1,6 @@
 # GriftGuard
 
-GriftGuard is a private, on-device checker for suspicious texts, emails, or pop-ups. It uses the same ten action-request rules and plain-English explanations as `rules.py`, including the utility-shutoff rule that can match a payment demand in the sentence after its countdown.
+GriftGuard is a private, on-device checker for suspicious texts, emails, or pop-ups. It uses the same ten action-request rules and plain-English explanations as `rules.py`, including the utility-shutoff rule that can match a payment demand in the same sentence as its countdown. Each rule is checked one sentence or line at a time; periods do not split domain names or file extensions such as `example.com` or `script.sh`.
 
 ## Use the web page
 
