@@ -19,3 +19,13 @@ The paired benchmark files are small, hand-written examples, not a representativ
 - `regression_v2.json`: 50 risky requests paired with 50 benign-context messages, across all ten categories. Run `python3 run_eval.py` to report results alongside the original datasets.
 - `holdout_v2.json`: a separate 50-pair, 100-message synthetic validation set. Keep it unchanged and out of rule tuning; run `python3 run_eval.py --holdout-v2` for a separate evaluation. This public file is not a hidden or statistically independent real-world benchmark.
 - The 20 browser practice examples are selected from the regression set; they are demonstrations, not evidence of accuracy. All messages are fictional, and no example is a safety guarantee.
+
+## License &amp; Free-Forever Guarantee
+
+ScamSnag software source code is licensed under the GNU Affero General Public License v3 or later (`AGPL-3.0-or-later`). If you modify or network-host a derivative version, you must release its complete corresponding source code under the same free license, preserve license and copyright notices, and make the source available to users of the network-hosted service.
+
+The practice messages and educational guidance are licensed under the Creative Commons Attribution-ShareAlike 4.0 International license (`CC-BY-SA-4.0`). Adaptations must give appropriate attribution and be shared under the same license.
+
+## Prior-Art Attribution
+
+ScamSnag’s detection concepts and plain-English guidance are informed by publicly available consumer guidance from the Federal Trade Commission (FTC), CISA, and the FBI’s Internet Crime Complaint Center (IC3). ScamSnag’s implementation, rules, explanations, practice pairs, and app interface are original to this project and do not represent endorsements by those agencies.

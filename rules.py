@@ -1,5 +1,7 @@
 import re
 
+# Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-BY-SA-4.0 (practice examples & educational text).
+
 
 RULES = [
     (

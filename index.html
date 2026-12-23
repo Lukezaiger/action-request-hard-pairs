@@ -1,4 +1,7 @@
 <!doctype html>
+<!--
+Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-BY-SA-4.0 (practice examples & educational text).
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -8,6 +11,9 @@
   <meta name="theme-color" content="#f6f4ec">
   <title>ScamSnag</title>
   <style>
+    /*
+    Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-BY-SA-4.0 (practice examples & educational text).
+    */
     :root {
       color-scheme: light;
       --ink: #192e2a;
@@ -219,6 +225,14 @@
       line-height: 1.5;
     }
 
+    .footer-notice {
+      margin: 22px 2px 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: .78rem;
+      line-height: 1.5;
+    }
+
     @media (max-width: 480px) {
       body { padding: 19px 12px 28px; }
       .panel { border-radius: 18px; }
@@ -264,9 +278,13 @@
       <section class="result" id="result" aria-live="polite" aria-atomic="true" hidden></section>
       <p class="privacy-note">Your message is checked on this device. This page does not send or save it. A match is a warning sign, not a guarantee; no match cannot prove a message is safe.</p>
     </section>
+    <footer class="footer-notice">ScamSnag — Free &amp; Open Source Forever (AGPL-3.0 / CC BY-SA 4.0). Runs 100% on your device.</footer>
   </main>
 
   <script>
+    /*
+    Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-BY-SA-4.0 (practice examples & educational text).
+    */
     "use strict";
 
     const RULES = [
