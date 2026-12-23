@@ -1,16 +1,16 @@
-# GriftGuard
+# ScamSnag
 
-GriftGuard is a private, on-device checker for suspicious texts, emails, or pop-ups. It uses the same ten action-request rules and plain-English explanations as `rules.py`, including the utility-shutoff rule that can match a payment demand in the sentence after its countdown.
+ScamSnag is a private, on-device checker for suspicious texts, emails, or pop-ups. It uses the same action-request rules as `rules.py`, including patterns for account-takeover requests, safe-account scams, urgent suspicious links, remote access, and irreversible payments.
 
 ## Use the web page
 
-Open `index.html` in a modern browser. Paste a message and choose **Check message**, or try either built-in sample. Use **Previous example** and **Next example** to browse 20 additional fictional practice messages, then choose **Check message**. **Clear** removes the text and result.
+Open `index.html` in a modern browser. Paste or use **Paste** to read text from the clipboard, then choose **Check message** or try either built-in sample. Use **Previous example** and **Next example** to browse 20 fictional practice messages in scam/legitimate pairs, then choose **Check message**. **Clear** removes the text and result; the input is also cleared when the page is left.
 
-The page is self-contained plain HTML, CSS, and JavaScript. It uses no external libraries, fonts, analytics, or network requests; the text is checked locally in the browser and is not sent or saved. For the terminal benchmark, run `python3 run_eval.py`.
+The page is self-contained plain HTML, CSS, and JavaScript. It uses no external libraries, fonts, analytics, accounts, network requests, or data storage; the text is checked locally in the browser and is not sent or saved. Clipboard access requires browser permission and may not be available when opening a local file; keyboard paste remains available. For the terminal benchmark, run `python3 run_eval.py`.
 
 ## Important limitations
 
-GriftGuard is a pattern-based warning aid, not a scam detector or safety guarantee. A warning is not proof that a message is fraudulent, and no match does not establish that it is safe. These rules can miss unfamiliar wording and may sometimes flag benign messages. Verify requests through a company's official app or a trusted contact method; never share one-time codes, card details, or remote access with someone who contacted you first.
+ScamSnag is a pattern-based warning aid, not a scam detector or safety guarantee. A warning is not proof that a message is fraudulent, and no match does not establish that it is safe. These rules can miss unfamiliar wording and may sometimes flag benign messages. Verify requests through a company's official app or a trusted contact method; never share one-time codes, card details, or remote access with someone who contacted you first.
 
 The paired benchmark files are small, hand-written examples, not a representative sample of real messages. Their catch and false-alarm rates describe only those examples and should not be generalized to real-world performance. Keep `holdout_v1.json` frozen once created; add new unseen wording to `holdout_v2.json` before editing rules.
 
