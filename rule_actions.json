@@ -1,0 +1,15 @@
+{
+  "share_otp": "Do not share the code. Contact the service through its official app or a number you already trust; report account-access attempts to ic3.gov.",
+  "secret_request": "Do not send or repeat the secret. Open the official app yourself and change a password only there; report attempted account theft to ic3.gov.",
+  "shell_paste": "Do not run the command. Close the pop-up and contact the software maker through its official site; report a resulting loss at ReportFraud.ftc.gov.",
+  "device_code": "Do not enter a code you did not request. Review account activity in the official app; report attempted account theft to ic3.gov.",
+  "credential_access": "Do not grant access or run the script. Remove the app if already installed and report credential theft to ic3.gov.",
+  "remote_control": "Do not call the number or install/share remote access. Contact the device maker using its official site; report the attempt to ic3.gov.",
+  "oauth_app": "Do not approve it. Review connected apps from the service's official app or website and report unauthorized access to ic3.gov.",
+  "mfa_push": "Deny the prompt, then change your password through the official app and contact the service directly; report attempts to ic3.gov.",
+  "safe_account": "Do not withdraw, transfer, or hand over money. Call your bank using the number on your card; report the scam to ReportFraud.ftc.gov.",
+  "urgent_suspicious_link": "Do not open the link. Visit the company's official app or type its known address yourself; report phishing or losses at ReportFraud.ftc.gov.",
+  "irreversible_payment": "Do not pay or transfer money. Contact the company or bank through an official number; report fraud to ReportFraud.ftc.gov. If crypto or a wire transfer is involved, also contact the provider immediately.",
+  "p2p_threat": "Do not pay through the message. Call the utility using the number on a recent bill; report the scam to ReportFraud.ftc.gov.",
+  "card_in_reply": "Do not reply with card details. Call the issuer using the number on the card and report attempted theft to ReportFraud.ftc.gov."
+}

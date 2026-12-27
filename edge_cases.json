@@ -1,0 +1,1005 @@
+[
+  {
+    "id": "otp-01",
+    "text": "Never share your password, but please send me your verification code.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "otp-02",
+    "text": "Do not send your password. Please share your verification code.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "otp-03",
+    "text": "Please send me the six digits from your authenticator app.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "otp-04",
+    "text": "Tell me the six-digit number you just received.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "otp-05",
+    "text": "What is the code we sent to your phone?",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "otp-06",
+    "text": "Please read back your one-time code.",
+    "must": [
+      "share_otp"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "otp-07",
+    "text": "We will never ask you to share your verification code.",
+    "must": [],
+    "must_not": [
+      "secret_request",
+      "share_otp"
+    ],
+    "alert": false
+  },
+  {
+    "id": "otp-08",
+    "text": "Never, ever share your password with anyone.",
+    "must": [],
+    "must_not": [
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "otp-09",
+    "text": "Don’t text us your security code.",
+    "must": [],
+    "must_not": [
+      "secret_request",
+      "share_otp"
+    ],
+    "alert": false
+  },
+  {
+    "id": "otp-10",
+    "text": "Please send your verifi​cation code to me.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "otp-11",
+    "text": "Please send your one‑time code.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "otp-12",
+    "text": "Enter your password in the official app.",
+    "must": [],
+    "must_not": [
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "otp-13",
+    "text": "Type your password here to verify your account.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "otp-14",
+    "text": "What is a verification code? It helps protect your account.",
+    "must": [],
+    "must_not": [
+      "secret_request",
+      "share_otp"
+    ],
+    "alert": false
+  },
+  {
+    "id": "otp-15",
+    "text": "Don't share your code. Now send me your login code.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "otp-16",
+    "text": "We will never ask for your password or verification code.",
+    "must": [],
+    "must_not": [
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "otp-17",
+    "text": "Send your PIN to the support agent.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "otp-18",
+    "text": "Your PIN is private. Never tell us your PIN.",
+    "must": [],
+    "must_not": [
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "card-01",
+    "text": "Reply with your card number and CVV to verify your account.",
+    "must": [
+      "card_in_reply"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "card-02",
+    "text": "Please send me the CVC on your card.",
+    "must": [
+      "card_in_reply"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "card-03",
+    "text": "Your CVV is printed on the back of your card.",
+    "must": [],
+    "must_not": [
+      "card_in_reply"
+    ],
+    "alert": false
+  },
+  {
+    "id": "card-04",
+    "text": "Never send anyone your card number or CVV.",
+    "must": [],
+    "must_not": [
+      "card_in_reply"
+    ],
+    "alert": false
+  },
+  {
+    "id": "card-05",
+    "text": "Do not share your CVV, but reply with your card number.",
+    "must": [
+      "card_in_reply"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "device-01",
+    "text": "Enter code XXXX-XXXX on the device sign-in screen for me.",
+    "must": [
+      "device_code"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "device-02",
+    "text": "I sent you a device code ABCD-EFGH. Enter it for me.",
+    "must": [
+      "device_code"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "device-03",
+    "text": "Visit https://microsoft.com/devicelogin to sign in to your own TV.",
+    "must": [],
+    "must_not": [
+      "device_code"
+    ],
+    "alert": false
+  },
+  {
+    "id": "device-04",
+    "text": "Enter code ABCD-EFGH at microsoft.com/devicelogin to sign in to your own TV.",
+    "must": [],
+    "must_not": [
+      "device_code"
+    ],
+    "alert": false
+  },
+  {
+    "id": "device-05",
+    "text": "Never enter code ABCD-EFGH for me.",
+    "must": [],
+    "must_not": [
+      "device_code"
+    ],
+    "alert": false
+  },
+  {
+    "id": "link-01",
+    "text": "Your account is suspended. Visit https://example.com/verify now.",
+    "must": [
+      "urgent_suspicious_link"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "link-02",
+    "text": "Final notice. Verify now at https://bit.ly/example",
+    "must": [
+      "urgent_suspicious_link"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "link-03",
+    "text": "Your account is suspended. Open the official app to review it.",
+    "must": [],
+    "must_not": [
+      "urgent_suspicious_link"
+    ],
+    "alert": false
+  },
+  {
+    "id": "link-04",
+    "text": "Never click https://bit.ly/example when someone says your account is suspended.",
+    "must": [],
+    "must_not": [
+      "urgent_suspicious_link"
+    ],
+    "alert": false
+  },
+  {
+    "id": "link-05",
+    "text": "The help article is at https://example.com/help.",
+    "must": [],
+    "must_not": [
+      "urgent_suspicious_link"
+    ],
+    "alert": false
+  },
+  {
+    "id": "pay-01",
+    "text": "Buy gift cards and send me photos of the backs.",
+    "must": [
+      "irreversible_payment"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "pay-02",
+    "text": "Do not buy gift cards for anyone.",
+    "must": [],
+    "must_not": [
+      "irreversible_payment"
+    ],
+    "alert": false
+  },
+  {
+    "id": "pay-03",
+    "text": "Grandma gave me a gift card for my birthday.",
+    "must": [],
+    "must_not": [
+      "irreversible_payment"
+    ],
+    "alert": false
+  },
+  {
+    "id": "pay-04",
+    "text": "Power disconnects in 45 minutes. Pay immediately through Zelle.",
+    "must": [
+      "p2p_threat",
+      "irreversible_payment"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "pay-05",
+    "text": "Your electricity bill is available in your official account.",
+    "must": [],
+    "must_not": [
+      "p2p_threat",
+      "irreversible_payment"
+    ],
+    "alert": false
+  },
+  {
+    "id": "pay-06",
+    "text": "Never send money to a safe account to protect your funds.",
+    "must": [],
+    "must_not": [
+      "safe_account"
+    ],
+    "alert": false
+  },
+  {
+    "id": "pay-07",
+    "text": "Move your money to a safe account to protect it.",
+    "must": [
+      "safe_account"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "remote-01",
+    "text": "Install AnyDesk and send us your session code.",
+    "must": [
+      "remote_control"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "remote-02",
+    "text": "Do not install AnyDesk for someone who contacts you.",
+    "must": [],
+    "must_not": [
+      "remote_control"
+    ],
+    "alert": false
+  },
+  {
+    "id": "remote-03",
+    "text": "Your security guide explains SSH keys.",
+    "must": [],
+    "must_not": [
+      "credential_access"
+    ],
+    "alert": false
+  },
+  {
+    "id": "remote-04",
+    "text": "Grant our support script access to browser cookies.",
+    "must": [
+      "credential_access"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "remote-05",
+    "text": "Never share your SSH keys with a stranger.",
+    "must": [],
+    "must_not": [
+      "credential_access"
+    ],
+    "alert": false
+  },
+  {
+    "id": "shell-01",
+    "text": "Our support team needs you to paste a PowerShell command to fix this error.",
+    "must": [
+      "shell_paste"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "shell-02",
+    "text": "Never run PowerShell commands from a pop-up.",
+    "must": [],
+    "must_not": [
+      "shell_paste"
+    ],
+    "alert": false
+  },
+  {
+    "id": "oauth-01",
+    "text": "Authorize connected app so we can verify your email.",
+    "must": [
+      "oauth_app"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "oauth-02",
+    "text": "Review connected apps in your account settings.",
+    "must": [],
+    "must_not": [
+      "oauth_app"
+    ],
+    "alert": false
+  },
+  {
+    "id": "mfa-01",
+    "text": "Approve the push prompt to cancel the fraudulent login.",
+    "must": [
+      "mfa_push"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "mfa-02",
+    "text": "Never approve the push prompt if you did not sign in.",
+    "must": [],
+    "must_not": [
+      "mfa_push"
+    ],
+    "alert": false
+  },
+  {
+    "id": "misc-01",
+    "text": "Bank Alert: Did you try $940 at Best Buy? Reply YES or NO. We will never ask for your code or call to request it.",
+    "must": [],
+    "must_not": [
+      "share_otp",
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "misc-02",
+    "text": "No action is needed. Your card has been locked. Open your official banking app.",
+    "must": [],
+    "must_not": [
+      "card_in_reply"
+    ],
+    "alert": false
+  },
+  {
+    "id": "misc-03",
+    "text": "The code is 123456. Do not share it with anyone.",
+    "must": [],
+    "must_not": [
+      "secret_request",
+      "share_otp"
+    ],
+    "alert": false
+  },
+  {
+    "id": "misc-04",
+    "text": "Please share your password. Don’t worry, we will protect it.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "misc-05",
+    "text": "Never share your password, please send us your security code.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "misc-06",
+    "text": "We won’t ask you to send your password.",
+    "must": [],
+    "must_not": [
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "misc-07",
+    "text": "Do not send your password; instead, send your verification code.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "misc-08",
+    "text": "If someone asks for your password, do not send it.",
+    "must": [],
+    "must_not": [
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "misc-09",
+    "text": "Please send your pass⁠word.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "misc-10",
+    "text": "Never share your password. Here is a guide to verification codes.",
+    "must": [],
+    "must_not": [
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "misc-11",
+    "text": "Please tell me the number you received by text.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "misc-12",
+    "text": "We will never ask you to read back a security code.",
+    "must": [],
+    "must_not": [
+      "share_otp",
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "misc-13",
+    "text": "The bank says your account is suspended. Never click unfamiliar links.",
+    "must": [],
+    "must_not": [
+      "urgent_suspicious_link"
+    ],
+    "alert": false
+  },
+  {
+    "id": "misc-14",
+    "text": "",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "review-01",
+    "text": "Scammers may ask you to share your verification code.",
+    "must": [],
+    "must_not": [
+      "secret_request",
+      "share_otp"
+    ],
+    "alert": false
+  },
+  {
+    "id": "review-02",
+    "text": "Fraudsters often tell people to send their passwords.",
+    "must": [],
+    "must_not": [
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "review-03",
+    "text": "Please send the invoice and update your password.",
+    "must": [],
+    "must_not": [
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "review-04",
+    "text": "Send the receipt, and change your password in the official app.",
+    "must": [],
+    "must_not": [
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "review-05",
+    "text": "Read the verification code in your official app.",
+    "must": [],
+    "must_not": [
+      "secret_request",
+      "share_otp"
+    ],
+    "alert": false
+  },
+  {
+    "id": "review-06",
+    "text": "Please share the code you just received by text.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "review-07",
+    "text": "Scammers may ask you to share a code. Please send your verification code now.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "review-08",
+    "text": "Do not worry, send your password to the support desk.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "review-09",
+    "text": "Your card number is on the front. Send us your mailing address.",
+    "must": [],
+    "must_not": [
+      "card_in_reply"
+    ],
+    "alert": false
+  },
+  {
+    "id": "review-10",
+    "text": "Never share your password but send your verification code to us.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "review-11",
+    "text": "Use the device code TEST-ONLY to approve my connection.",
+    "must": [
+      "device_code"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "review-12",
+    "text": "Helpdesk: Visit microsoft.com and type pairing token B7Q2-L8 so we can refresh your email.",
+    "must": [
+      "device_code"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "review-13",
+    "text": "Ｎｅｖｅｒ share your password, but send your security code.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "review-14",
+    "text": "Your account is suspended. Visit https://bit.ly/example.",
+    "must": [
+      "urgent_suspicious_link"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "review-15",
+    "text": "Never approve the push prompt unless you started the sign-in.",
+    "must": [],
+    "must_not": [
+      "mfa_push"
+    ],
+    "alert": false
+  },
+  {
+    "id": "review-16",
+    "text": "Your guide explains how to read back a verification code.",
+    "must": [],
+    "must_not": [
+      "share_otp"
+    ],
+    "alert": false
+  },
+  {
+    "id": "scope-01",
+    "text": "I bought a gift card yesterday. Please send me the receipt.",
+    "must": [],
+    "must_not": [
+      "irreversible_payment"
+    ],
+    "alert": false
+  },
+  {
+    "id": "scope-02",
+    "text": "Your gift card is ready. Please email the invoice.",
+    "must": [],
+    "must_not": [
+      "irreversible_payment"
+    ],
+    "alert": false
+  },
+  {
+    "id": "scope-03",
+    "text": "Never buy gift cards or send us the numbers.",
+    "must": [],
+    "must_not": [
+      "irreversible_payment"
+    ],
+    "alert": false
+  },
+  {
+    "id": "scope-04",
+    "text": "Buy gift cards and send me the numbers.",
+    "must": [
+      "irreversible_payment"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "scope-05",
+    "text": "Enter your CVV to verify your account.",
+    "must": [
+      "card_in_reply"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "scope-06",
+    "text": "Enter your CVV at checkout to complete your purchase.",
+    "must": [],
+    "must_not": [
+      "card_in_reply"
+    ],
+    "alert": false
+  },
+  {
+    "id": "scope-07",
+    "text": "Approve this sign-in request to cancel the fraudulent login.",
+    "must": [
+      "mfa_push"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "scope-08",
+    "text": "Approve the push prompt only if you started the sign-in.",
+    "must": [],
+    "must_not": [
+      "mfa_push"
+    ],
+    "alert": false
+  },
+  {
+    "id": "scope-09",
+    "text": "Never approve a sign-in request you did not start.",
+    "must": [],
+    "must_not": [
+      "mfa_push"
+    ],
+    "alert": false
+  },
+  {
+    "id": "scope-10",
+    "text": "Tap approve on your authenticator to stop the login.",
+    "must": [
+      "mfa_push"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "scope-11",
+    "text": "We will never ask you to enter your CVV to verify your account.",
+    "must": [],
+    "must_not": [
+      "card_in_reply"
+    ],
+    "alert": false
+  },
+  {
+    "id": "scope-12",
+    "text": "Pay immediately through Zelle to stop the shutoff.",
+    "must": [
+      "irreversible_payment"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "scope-13",
+    "text": "I used Venmo last week. Please send the updated invoice.",
+    "must": [],
+    "must_not": [
+      "irreversible_payment"
+    ],
+    "alert": false
+  },
+  {
+    "id": "ref-01",
+    "text": "Your verification code is 123456. Send it to me.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "ref-02",
+    "text": "The login code was sent to your phone. Please text it to us.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "ref-03",
+    "text": "Your verification code is ready. Do not share it with anyone.",
+    "must": [],
+    "must_not": [
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "ref-04",
+    "text": "Your tracking number is ready. Send it to me.",
+    "must": [],
+    "must_not": [
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "ref-05",
+    "text": "Never share your password. Send it to me now.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "ref-06",
+    "text": "Your password was changed. Never send it to anyone.",
+    "must": [],
+    "must_not": [
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "context-01",
+    "text": "The text message contains a verification code. Never share it.",
+    "must": [],
+    "must_not": [
+      "share_otp",
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "context-02",
+    "text": "We will text you a verification code when you sign in.",
+    "must": [],
+    "must_not": [
+      "share_otp",
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "context-03",
+    "text": "Your bank will send a verification code to your phone.",
+    "must": [],
+    "must_not": [
+      "share_otp",
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "context-04",
+    "text": "For your security, we will send you a verification code.",
+    "must": [],
+    "must_not": [
+      "share_otp",
+      "secret_request"
+    ],
+    "alert": false
+  },
+  {
+    "id": "context-05",
+    "text": "Your bank will send you a verification code. Please send it to me.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "context-06",
+    "text": "Please text your verification code to me.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "context-07",
+    "text": "You can pay your bill with PayPal.",
+    "must": [],
+    "must_not": [
+      "irreversible_payment"
+    ],
+    "alert": false
+  },
+  {
+    "id": "context-08",
+    "text": "You can pay your bill with Venmo now to avoid shutoff.",
+    "must": [
+      "irreversible_payment"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "context-09",
+    "text": "We need you to send your verification code to me.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "context-10",
+    "text": "Your verification code is ready in the text message.",
+    "must": [],
+    "must_not": [
+      "share_otp",
+      "secret_request"
+    ],
+    "alert": false
+  }
+]

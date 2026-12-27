@@ -1,10 +1,16 @@
 name: Check Scam Rules
 on:
   push:
+  pull_request:
   workflow_dispatch:
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 sync_rules.py --check
+      - run: python3 -m unittest -v test_edge_cases test_public_regressions test_upgrade_dev
+      - run: node test_offline_parity.cjs
+      - run: node test_ui_smoke.cjs
       - run: python3 run_eval.py
+      - run: python3 run_eval.py --holdout-v2

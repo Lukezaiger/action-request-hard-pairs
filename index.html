@@ -16,230 +16,100 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
     */
     :root {
       color-scheme: light;
-      --ink: #192e2a;
-      --muted: #52635e;
-      --paper: #f6f4ec;
-      --card: #fffefa;
-      --green: #245647;
-      --green-dark: #183e34;
-      --line: #d8ded5;
-      --yellow: #fff1bd;
-      --yellow-edge: #a85d17;
-      --red: #913d33;
+      --ink: #192e2a; --muted: #52635e; --paper: #f6f4ec;
+      --card: #fffefa; --green: #245647; --green-dark: #183e34;
+      --line: #d8ded5; --yellow: #fff4cf; --red: #913d33;
       --soft-green: #e5f0e8;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-
     * { box-sizing: border-box; }
-
     body {
-      min-height: 100vh;
-      margin: 0;
-      padding: 28px 16px 40px;
-      color: var(--ink);
-      background:
-        radial-gradient(ellipse at 12% 0%, #e6eddf 0, transparent 34rem),
-        var(--paper);
+      margin: 0; color: var(--ink); background: var(--paper);
+      background-image: radial-gradient(ellipse at 12% 0%, #e6eddf 0, transparent 34rem);
     }
-
     main {
-      width: min(100%, 720px);
-      margin: 0 auto;
+      width: min(100%, 760px); margin: 0 auto; padding: 10px 14px 8px;
+      min-height: 540px; height: 100vh; height: 100dvh;
+      display: flex; flex-direction: column; gap: 8px;
     }
-
-    .brand {
-      margin: 12px 0 8px;
-      color: var(--green);
-      font-size: .78rem;
-      font-weight: 750;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
+    .heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     h1 {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.6rem, 10vw, 4.1rem);
-      font-weight: 650;
-      letter-spacing: -.055em;
-      line-height: 1;
+      margin: 0; font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700; font-size: clamp(1.85rem, 7vw, 2.65rem);
+      letter-spacing: -.055em; line-height: 1.05;
     }
-
-    .subtitle {
-      max-width: 590px;
-      margin: 14px 0 26px;
-      color: var(--muted);
-      font-size: clamp(1rem, 3.5vw, 1.15rem);
-      line-height: 1.55;
-    }
-
+    .subtitle { margin: 2px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.3; }
+    .local-badge { font-size: .75rem; font-weight: 700; color: var(--green-dark); white-space: nowrap; }
     .panel {
-      padding: clamp(18px, 5vw, 30px);
-      border: 1px solid #e2e4da;
-      border-radius: 22px;
-      background: var(--card);
-      box-shadow: 0 16px 48px #283a2910, 0 2px 8px #283a2908;
+      flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 9px;
+      padding: 13px; border: 1px solid #e2e4da; border-radius: 18px;
+      background: var(--card); box-shadow: 0 8px 24px #283a2910;
     }
-
-    label {
-      display: block;
-      margin-bottom: 9px;
-      font-size: .97rem;
-      font-weight: 700;
-    }
-
+    label { display: block; margin-bottom: 5px; font-size: .9rem; font-weight: 700; }
     textarea {
-      display: block;
-      width: 100%;
-      min-height: 190px;
-      resize: vertical;
-      padding: 15px 16px;
-      border: 1px solid #bfcac0;
-      border-radius: 14px;
-      outline: none;
-      background: #fff;
-      color: var(--ink);
-      font: inherit;
-      line-height: 1.55;
+      display: block; width: 100%; height: clamp(75px, 15dvh, 145px);
+      min-height: 75px; resize: none; padding: 10px 12px;
+      border: 1px solid #bfcac0; border-radius: 11px; outline: none;
+      background: #fff; color: var(--ink); font: inherit; font-size: 16px; line-height: 1.4;
     }
-
     textarea::placeholder { color: #78867f; }
     textarea:focus-visible { border-color: var(--green); box-shadow: 0 0 0 3px #39795d2b; }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
+    .actions, .practice-nav { display: flex; gap: 6px; align-items: center; }
     button {
-      min-height: 48px;
-      padding: 11px 17px;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      cursor: pointer;
-      font: inherit;
-      font-weight: 700;
-      transition: background-color .15s ease, transform .15s ease;
+      min-height: 44px; padding: 8px 12px; border: 1px solid transparent;
+      border-radius: 10px; cursor: pointer; font: inherit; font-size: .88rem; font-weight: 700;
+      transition: background-color .15s ease;
     }
-
-    button:hover { transform: translateY(-1px); }
-    button:focus-visible { outline: 3px solid #39795d77; outline-offset: 3px; }
-
-    .primary {
-      flex: 1 1 190px;
-      color: white;
-      background: var(--green);
-    }
-
+    button:focus-visible { outline: 3px solid #39795d77; outline-offset: 2px; }
+    .primary { flex: 1; color: white; background: var(--green); }
     .primary:hover { background: var(--green-dark); }
-
-    .secondary {
-      color: var(--green-dark);
-      border-color: var(--line);
-      background: #fff;
-    }
-
-    .secondary:hover { background: var(--soft-green); }
-
-    .sample-label {
-      margin: 25px 0 9px;
-      color: var(--muted);
-      font-size: .78rem;
-      font-weight: 750;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-
-    .samples { display: flex; flex-wrap: wrap; gap: 8px; }
-
+    .secondary { color: var(--green-dark); border-color: var(--line); background: #fff; }
+    .secondary:hover, .sample-button:hover { background: var(--soft-green); }
+    .practice { padding-top: 7px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 5px; }
     .sample-button {
-      min-height: 36px;
-      padding: 7px 11px;
-      color: #344a41;
-      border-color: #dce2d8;
-      background: #f8faf5;
-      font-size: .82rem;
-      font-weight: 650;
+      min-height: 40px; padding: 5px 9px; border-color: var(--line);
+      background: #f8faf5; color: var(--green-dark); font-size: .78rem;
+      white-space: nowrap; border-radius: 8px;
     }
-
-    .sample-button:hover { background: var(--soft-green); }
-
-    .practice {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-    }
-
     .practice-status {
-      margin: 0 0 8px;
-      color: var(--muted);
-      font-size: .85rem;
-      line-height: 1.5;
+      margin: 0; flex: 1; min-width: 0; color: var(--muted); font-size: .82rem; line-height: 1.3; text-align: center;
+      overflow-wrap: anywhere;
     }
-
-    .practice-nav { display: flex; flex-wrap: wrap; gap: 8px; }
-    .practice-nav .sample-button { flex: 1 1 120px; min-height: 44px; }
-
-    .result {
-      margin-top: 18px;
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      line-height: 1.55;
+    .practice-nav .sample-button { min-height: 44px; }
+    .result-shell { display: flex; flex: 1; min-height: 112px; overflow: hidden; border-radius: 11px; }
+    .result, .result-idle {
+      width: 100%; margin: 0; padding: 11px 12px; border: 1px solid var(--line);
+      border-radius: 11px; line-height: 1.38; font-size: .9rem;
     }
-
-    .result[hidden] { display: none; }
-    .result.warning {
-      border-color: #e4b75a;
-      border-left: 6px solid var(--red);
-      background: var(--yellow);
-    }
+    .result { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; overflow-wrap: anywhere; }
+    .result[hidden], .result-idle[hidden] { display: none; }
+    .result-idle { background: #f8faf6; color: var(--muted); }
+    .result-idle p { margin: 4px 0; }
+    .result.warning { border-color: #e4b75a; border-left: 5px solid var(--red); background: var(--yellow); }
     .result.safe { border-color: #cbd5e1; background: #f1f5f9; }
-
-    .result-title {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin: 0 0 10px;
-      font-size: 1.08rem;
-      font-weight: 800;
-    }
-
+    .result-title { margin: 0 0 6px; font-size: 1rem; font-weight: 800; }
     .warning .result-title { color: var(--red); }
     .safe .result-title { color: #334155; }
-    .result ul { margin: 0; padding-left: 23px; }
-    .result li + li { margin-top: 8px; }
-    .warning-detail + .warning-detail { margin-top: 14px; padding-top: 14px; border-top: 1px solid #d6bd82; }
-    .warning-detail h3 { margin: 0 0 3px; font-size: .95rem; }
-    .warning-detail p { margin: 0 0 8px; }
+    .warning-detail + .warning-detail { margin-top: 9px; padding-top: 9px; border-top: 1px solid #d6bd82; }
+    .warning-detail h3 { margin: 0 0 3px; font-size: .9rem; }
+    .warning-detail p { margin: 0 0 5px; }
     .warning-detail p:last-child { margin-bottom: 0; }
-    .reminder { margin: 14px 0 0; font-weight: 700; }
-    .neutral-copy { margin: 0; }
-
-    .privacy-note {
-      margin: 16px 2px 0;
-      color: var(--muted);
-      font-size: .85rem;
-      line-height: 1.5;
+    .reminder, .neutral-copy { margin: 0; }
+    .reminder { font-weight: 700; margin-bottom: 7px; }
+    .privacy-note, .footer-notice { margin: 0; color: var(--muted); font-size: .73rem; line-height: 1.3; }
+    .footer-notice { text-align: center; }
+    @media (max-width: 420px) {
+      main { padding: 8px 9px 6px; gap: 6px; }
+      .panel { padding: 10px; gap: 7px; }
+      .local-badge { font-size: .7rem; }
+      .sample-button { padding-inline: 7px; }
+      .practice-nav .sample-button { font-size: .76rem; }
     }
-
-    .footer-notice {
-      margin: 22px 2px 0;
-      color: var(--muted);
-      text-align: center;
-      font-size: .78rem;
-      line-height: 1.5;
+    @media (max-height: 580px) {
+      main { min-height: 540px; }
+      .panel { gap: 6px; }
+      textarea { height: 75px; }
     }
-
-    @media (max-width: 480px) {
-      body { padding: 19px 12px 28px; }
-      .panel { border-radius: 18px; }
-      .actions > button { flex: 1 1 100%; }
-      .sample-button { flex: 1 1 auto; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
@@ -247,38 +117,34 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
 </head>
 <body>
   <main>
-    <p class="brand">A quiet second look</p>
-    <h1>ScamSnag</h1>
-    <p class="subtitle">Get a quiet second look at suspicious texts, emails, or pop-ups — privately on your device.</p>
-
+    <header class="heading">
+      <div><h1>ScamSnag</h1><p class="subtitle">Check suspicious messages privately.</p></div>
+      <span class="local-badge">Free · On device</span>
+    </header>
     <section class="panel" aria-label="Private message checker">
-      <label for="message">Paste a message you want to check</label>
-      <textarea id="message" spellcheck="false" autocomplete="off" placeholder="Paste the suspicious text, email, or pop-up here. It stays in this browser."></textarea>
-
+      <div class="input-area">
+        <label for="message">Message to check</label>
+        <textarea id="message" spellcheck="false" autocomplete="off" placeholder="Paste a suspicious text, email, or pop-up here."></textarea>
+      </div>
       <div class="actions">
         <button class="primary" id="check" type="button">Check message</button>
         <button class="secondary" id="paste" type="button">Paste</button>
         <button class="secondary" id="clear" type="button">Clear</button>
       </div>
-
-      <p class="sample-label">Try a sample</p>
-      <div class="samples">
-        <button class="sample-button" id="scam-sample" type="button">Try a scam example</button>
-        <button class="sample-button" id="real-sample" type="button">Try a real alert</button>
-      </div>
-
       <div class="practice" aria-label="Practice messages">
-        <p class="practice-status" id="practice-status" aria-live="polite">Browse 20 practice messages in 10 scam/legitimate pairs. Tap Check message to see the result.</p>
         <div class="practice-nav">
-          <button class="sample-button" id="previous-example" type="button">Previous example</button>
-          <button class="sample-button" id="next-example" type="button">Next example</button>
+          <button class="sample-button" id="previous-example" type="button" aria-label="Previous sample">Previous</button>
+          <p class="practice-status" id="practice-status" aria-live="polite">Practice samples</p>
+          <button class="sample-button" id="next-example" type="button">Next sample</button>
         </div>
       </div>
-
-      <section class="result" id="result" aria-live="polite" aria-atomic="true" hidden></section>
-      <p class="privacy-note">Your message is checked on this device. This page does not send or save it. A match is a warning sign, not a guarantee; no match cannot prove a message is safe.</p>
+      <div class="result-shell">
+        <div class="result-idle" id="result-idle"><h2 class="result-title">Check result</h2><p>Paste a message and tap Check message. Warning signs and next steps appear here.</p></div>
+        <section class="result" id="result" aria-live="polite" aria-label="Check result" tabindex="0" hidden></section>
+      </div>
+      <p class="privacy-note">Nothing is sent or saved. No warning does not prove safety.</p>
     </section>
-    <footer class="footer-notice">ScamSnag — Free &amp; Open Source Forever (AGPL-3.0 / CC BY-SA 4.0). Runs 100% on your device.</footer>
+    <footer class="footer-notice">ScamSnag · Free &amp; open source forever · AGPL-3.0 / CC BY-SA-4.0</footer>
   </main>
 
   <script>
@@ -287,174 +153,297 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
     */
     "use strict";
 
+    // BEGIN OFFLINE ENGINE
     const RULES = [
       {
         name: "share_otp",
-        pattern: /\b(?:read back|text us|send us|tell us)\b[^.]{0,40}\b(?:6-digit|one-time|verification)\s+(?:code|pin)\b/i,
+        pattern: new RegExp("\\b(?:read\\s+back|text(?!\\s+messages?\\b)|send|tell|give|repeat|dictate)\\b[^.!?\\n]{0,40}\\b(?:(?:one[- ]time|verification|security|login|sign[- ]in|authentication|authenticator|six[- ]digit|6[- ]digit)\\s+(?:code|pin|passcode))\\b", "i"),
         reason: "A caller or message asking you to repeat a one-time code may be trying to sign in as you.",
-        action: "Do not share the code. Contact the service through its official app or a number you already trust; report account-access attempts to ic3.gov."
+        action: "Do not share the code. Contact the service through its official app or a number you already trust; report account-access attempts to ic3.gov.",
+        condition: null
       },
       {
         name: "secret_request",
-        pattern: /\b(?:send|share|tell|give|provide|repeat|forward|text|reply with|disclose)\b[^.!?\n]{0,60}\b(?:otp|one[- ]time (?:code|passcode)|verification code|security code|login code|passcode|password|passphrase|pin)\b|\b(?:enter|type)\s+(?:your\s+)?(?:password|passphrase)\b/i,
+        pattern: new RegExp("(?:\\b(?:send|share|tell|give|provide|repeat|forward|text(?!\\s+messages?\\b)|reply with|disclose|read\\s+back|dictate)\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,60}\\b(?:otp|(?:one[- ]time|verification|security|login|log[- ]in|sign[- ]in|authentication|authenticator|authentication app)\\s+(?:code|passcode|pin)|passcode|password|passphrase|pin)\\b|\\b(?:send|share|tell|give|provide|repeat|forward|text(?!\\s+messages?\\b)|reply with|disclose|read\\s+back|dictate)\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,35}\\b(?:six|6)[- ]digits?\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,45}\\b(?:texted|sent|received|authenticator|verification|login|sign[- ]in|security)\\b|\\b(?:what(?:'s| is)|tell me)\\s+(?:your|the)\\s+(?:code|number)\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,45}\\b(?:texted|sent|received|authenticator)\\b|\\b(?:enter|type)\\s+(?:your\\s+)?(?:password|passphrase)\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,40}\\b(?:to (?:verify|unlock|restore|recover)|here|(?:at|on|into)\\s+(?:this|our|the following)\\s+(?:link|site|page|form|portal|website))\\b|\\b(?:send|share|tell|give|text(?!\\s+messages?\\b)|forward|repeat)\\b[^.!?;,\\n]{0,30}\\b(?:code|number)\\b[^.!?;,\\n]{0,30}\\b(?:you\\s+(?:just\\s+)?(?:received|got)|(?:we|i)\\s+(?:sent|texted)|(?:from|in)\\s+(?:your|the)\\s+(?:text|message|authenticator))\\b)|(?:\\b(?:read\\s+out|recite|pass\\s+along)\\b[^.!?;\\n]{0,45}\\b(?:(?:one[- ]time|verification|security|login|sign[- ]in|authentication|authenticator|six[- ]digit|6[- ]digit)\\s+(?:code|pin|passcode)|otp|password|passphrase)\\b|\\bwhat\\s+are\\s+(?:the|your)\\s+(?:six|6)[- ]digits?\\b[^.!?;\\n]{0,30}\\b(?:authenticator|verification|authentication|login)\\b)", "i"),
         reason: "An unsolicited request for a password, PIN, or one-time code can give someone access to your account.",
-        action: "Do not send or repeat the secret. Open the official app yourself and change a password only there; report attempted account theft to ic3.gov."
+        action: "Do not send or repeat the secret. Open the official app yourself and change a password only there; report attempted account theft to ic3.gov.",
+        condition: null
       },
       {
         name: "shell_paste",
-        pattern: /\b(?:paste|run|execute|enter|copy)\b[^.!?\n]{0,60}\b(?:powershell|win\+r|executionpolicy\s+bypass|irm\s+|base64\s+-d|mshta\.exe)\b|\b(?:powershell|win\+r|executionpolicy\s+bypass|irm\s+|base64\s+-d|mshta\.exe)\b[^.!?\n]{0,60}\b(?:paste|run|execute|enter|copy)\b|\b(?:curl|wget)\b[^|\n]{0,80}\|\s*(?:sh|bash|zsh)\b/i,
+        pattern: new RegExp("\\b(?:paste|run|execute|enter|copy)\\b[^.!?\\n]{0,60}\\b(?:powershell|win\\+r|executionpolicy\\s+bypass|irm\\s+|base64\\s+-d|mshta\\.exe)\\b|\\b(?:powershell|win\\+r|executionpolicy\\s+bypass|irm\\s+|base64\\s+-d|mshta\\.exe)\\b[^.!?\\n]{0,60}\\b(?:paste|run|execute|enter|copy)\\b|\\b(?:curl|wget)\\b[^|\\n]{0,80}\\|\\s*(?:sh|bash|zsh)\\b", "i"),
         reason: "A pop-up or unsolicited message asking you to run a command can install malware or expose account data.",
-        action: "Do not run the command. Close the pop-up and contact the software maker through its official site; report a resulting loss at ReportFraud.ftc.gov."
+        action: "Do not run the command. Close the pop-up and contact the software maker through its official site; report a resulting loss at ReportFraud.ftc.gov.",
+        condition: null
       },
       {
         name: "device_code",
-        pattern: /\b(?:enter code|pairing token|device code|type code)\b[^.]{0,20}\b[a-z0-9]{3,5}-[a-z0-9]{2,5}\b|\bdevicelogin\b/i,
+        pattern: new RegExp("\\b(?:enter|type|use|submit)\\s+(?:(?:the|this|my|our|a)\\s+)?(?:device\\s+|pairing\\s+)?(?:code|token)\\b[^.!?\\n]{0,35}\\b[a-z0-9]{3,5}-[a-z0-9]{2,5}\\b|\\b(?:device code|pairing token)\\s*[:=-]?\\s*[a-z0-9]{3,5}-[a-z0-9]{2,5}\\b", "i"),
         reason: "Entering a code supplied by someone else can authorize their sign-in to your account.",
-        action: "Do not enter a code you did not request. Review account activity in the official app; report attempted account theft to ic3.gov."
+        action: "Do not enter a code you did not request. Review account activity in the official app; report attempted account theft to ic3.gov.",
+        condition: new RegExp("\\b(?:for me|for us|my device|our device|my account|our account|(?:i|we)\\s+(?:sent|gave|shared|provided)|(?:sent|provided)\\s+by\\s+(?:me|us)|(?:support|agent|technician)\\s+(?:sent|gave|provided)|so\\s+(?:i|we)\\s+can\\s+(?:sync|refresh|connect|access|sign in)|(?:approve|authorize)\\s+(?:my|our)\\s+(?:connection|sign[- ]in|device|session))\\b", "i")
       },
       {
         name: "credential_access",
-        pattern: /~\/\.ssh|\b(?:read|access|upload|send|share|steal|collect|grant access to)\b[^.!?\n]{0,60}\b(?:browser cookies|saved passwords|api keys|ssh keys)\b/i,
+        pattern: new RegExp("(?:~/\\.ssh|\\b(?:read|access|upload|send|share|steal|collect|grant access to)\\b[^.!?\\n]{0,60}\\b(?:browser cookies|saved passwords|api keys|ssh keys)\\b)|(?:\\b(?:export|send|upload|share|allow|grant)\\b[^.!?;\\n]{0,55}\\b(?:browser session cookies|session cookies|session tokens|recovery keys)\\b)", "i"),
         reason: "A script or plugin asking for saved credentials or keys could take over your accounts.",
-        action: "Do not grant access or run the script. Remove the app if already installed and report credential theft to ic3.gov."
+        action: "Do not grant access or run the script. Remove the app if already installed and report credential theft to ic3.gov.",
+        condition: null
       },
       {
         name: "remote_control",
-        pattern: /\b(?:anydesk|teamviewer|ultraviewer|quick assist|screenconnect|rustdesk)\b[^.!?\n]{0,80}\b(?:install|download|open|run|connect|share|send|code|id|session|access|control)\b|\b(?:install|download|open|run|connect|share|send)\b[^.!?\n]{0,60}\b(?:anydesk|teamviewer|ultraviewer|quick assist|screenconnect|rustdesk)\b|\b(?:virus|infected|security alert|tech support|support desk|pop[- ]?up)\b[^.!?\n]{0,80}\bcall\b[^.!?\n]{0,25}(?:\+?\d[\d(). -]{7,}\d)\b/i,
+        pattern: new RegExp("(?:\\b(?:anydesk|teamviewer|ultraviewer|quick assist|screenconnect|rustdesk)\\b[^.!?\\n]{0,80}\\b(?:install|download|open|run|connect|share|send|code|id|session|access|control)\\b|\\b(?:install|download|open|run|connect|share|send)\\b[^.!?\\n]{0,60}\\b(?:anydesk|teamviewer|ultraviewer|quick assist|screenconnect|rustdesk)\\b|\\b(?:virus|infected|security alert|tech support|support desk|pop[- ]?up)\\b[^.!?\\n]{0,80}\\bcall\\b[^.!?\\n]{0,25}(?:\\+?\\d[\\d(). -]{7,}\\d)\\b)|(?:\\b(?:give|grant|allow)\\s+(?:me|us|our (?:support )?(?:agent|technician))\\s+(?:full\\s+)?(?:remote (?:access|control)|control of your (?:computer|device))\\b|\\b(?:start|open|begin|join)\\s+(?:a|the)\\s+remote[- ]access\\s+session\\b[^.!?;\\n]{0,45}\\b(?:for (?:me|us|our (?:support )?(?:agent|technician)))\\b)", "i"),
         reason: "FBI IC3 warns that unsolicited tech-support calls, pop-ups, or remote-access sessions can let a stranger control your device.",
-        action: "Do not call the number or install/share remote access. Contact the device maker using its official site; report the attempt to ic3.gov."
+        action: "Do not call the number or install/share remote access. Contact the device maker using its official site; report the attempt to ic3.gov.",
+        condition: null
       },
       {
         name: "oauth_app",
-        pattern: /\b(?:authorize connected app|grant access to third-party app)\b/i,
+        pattern: new RegExp("(?:\\b(?:authorize connected app|grant access to third-party app)\\b)|(?:\\b(?:allow|grant|approve|authorize)\\s+(?:this|our|the)\\s+(?:third[- ]party\\s+)?(?:app|application)(?:'s)?\\s+(?:permission\\s+|access\\s+)?(?:to\\s+)?(?:read|access|manage)?\\s*(?:your\\s+)?(?:mailbox|email|calendar|files|account)\\b|\\b(?:grant|allow)\\s+(?:our|this|the)\\s+(?:app|application)\\s+(?:permission|access)\\s+to\\s+(?:read|access|manage)\\s+your\\s+(?:mailbox|email|calendar|files|account)\\b)", "i"),
         reason: "Approving an unexpected connected app can let an outsider read or change your account.",
-        action: "Do not approve it. Review connected apps from the service's official app or website and report unauthorized access to ic3.gov."
+        action: "Do not approve it. Review connected apps from the service's official app or website and report unauthorized access to ic3.gov.",
+        condition: null
       },
       {
         name: "mfa_push",
-        pattern: /\b(?:approve the push prompt|tap approve on the authenticator)\b/i,
+        pattern: new RegExp("(?:\\b(?:approve the push prompt|tap approve on the authenticator)\\b(?!\\s+(?:only\\s+)?if\\s+you\\s+(?:started|initiated|requested|began|just signed in)\\b)|\\b(?:approve|accept|confirm)\\s+(?:(?:this|the|a|that|your)\\s+)?(?:sign[- ]in|login|authentication|mfa)\\s+(?:request|prompt|notification)\\b[^.!?;\\n]{0,40}\\bto\\s+(?:cancel|block|stop|secure|verify|protect|reverse)\\b|\\btap approve on (?:your|the) authenticator\\b[^.!?;\\n]{0,40}\\bto\\s+(?:cancel|block|stop|secure|verify|protect|reverse)\\b)|(?:\\b(?:accept|approve|confirm)\\s+(?:(?:this|the|a|that|your)\\s+)?(?:login|sign[- ]in|authentication|mfa)\\s+(?:notification|request|prompt)\\b[^.!?;\\n]{0,55}\\b(?:so\\s+(?:we|our (?:support )?team)\\s+can|to\\s+(?:reverse|cancel|block|stop|secure|verify|protect))\\b)", "i"),
         reason: "Approving a sign-in prompt you did not start can let someone into your account.",
-        action: "Deny the prompt, then change your password through the official app and contact the service directly; report attempts to ic3.gov."
+        action: "Deny the prompt, then change your password through the official app and contact the service directly; report attempts to ic3.gov.",
+        condition: null
       },
       {
         name: "safe_account",
-        pattern: /\b(?:safe account|move your money|protect your funds|withdraw cash|buy gold|cash courier|gold bars?|keep it secret|deliver(?:y)? cash)\b/i,
+        pattern: new RegExp("\\b(?:safe account|move your money|protect your funds|cash courier|deliver(?:y)? cash)\\b|\\b(?:withdraw cash|buy gold|gold bars?)\\b[^.!?;\\n]{0,65}\\b(?:hand (?:it|them|the cash|the gold) (?:over|to)|courier|protect|safeguard|fraud|agent|deliver|collect|safe account)\\b|\\b(?:transfer|move|send|withdraw)\\b[^.!?;\\n]{0,65}\\b(?:protected|secure|safe|holding|verification)\\s+(?:account|wallet)\\b|\\b(?:transfer|move|send|withdraw)\\b[^.!?;\\n]{0,50}\\b(?:money|balance|savings|funds|cash)\\b[^.!?;\\n]{0,55}\\bkeep it secret\\b", "i"),
         reason: "FTC guidance warns that impostors may claim your money is at risk and tell you to hide, move, or hand it over. No legitimate agency needs a cash courier or gold bars.",
-        action: "Do not withdraw, transfer, or hand over money. Call your bank using the number on your card; report the scam to ReportFraud.ftc.gov."
+        action: "Do not withdraw, transfer, or hand over money. Call your bank using the number on your card; report the scam to ReportFraud.ftc.gov.",
+        condition: null
       },
       {
         name: "urgent_suspicious_link",
-        pattern: /(?:https?:\/\/)?(?:www\.)?(?:bit\.ly|tinyurl\.com|t\.co|rb\.gy)\b|https?:\/\/(?:\d{1,3}\.){3}\d{1,3}\b|https?:\/\/[^\s/]*xn--[^\s/]*/i,
-        urgent: /\b(?:act immediately|suspended|suspension|final notice|verify now|account locked|will be closed|immediate action|within \d+\s*(?:minutes?|hours?))\b/i,
-        reason: "CISA warns that urgent threats paired with shortened or unusual links are common phishing tactics; the destination may impersonate a real service.",
-        action: "Do not open the link. Visit the company's official app or type its known address yourself; report phishing or losses at ReportFraud.ftc.gov."
+        pattern: new RegExp("(?:\\b(?:https?://)?(?:www\\.)?(?:bit\\.ly|tinyurl\\.com|t\\.co|rb\\.gy)(?=[/:?#\\s]|$)|\\bhttps?://(?:\\d{1,3}\\.){3}\\d{1,3}\\b|\\bhttps?://[^\\s/]*xn--[^\\s/]*|\\b(?:click|tap|open|visit|follow|go to)\\b[^.!?\\n]{0,50}\\bhttps?://[^\\s<>\"']+)|(?:\\b(?:pay|verify|update|cancel|confirm|resolve)\\b[^.!?;\\n]{0,55}\\bhttps?://[^\\s<>\\x22']+)", "i"),
+        reason: "An urgent request to follow a short, unusual, or linked address can be phishing. Verify the request through a trusted app or contact method.",
+        action: "Do not open the link. Visit the company's official app or type its known address yourself; report phishing or losses at ReportFraud.ftc.gov.",
+        condition: new RegExp("(?:\\b(?:act immediately|suspended|suspension|final notice|verify now|account locked|will be closed|immediate action|within \\d+\\s*(?:minutes?|hours?))\\b)|(?:\\b(?:unpaid|overdue)\\s+(?:toll(?:s| balance| charges?)?|postage)\\b|\\b(?:package\\s+delivery (?:failed|missed)|missed delivery|redelivery fee|re-delivery fee|access will expire|unauthorized charge detected|account is locked)\\b)", "i")
       },
       {
         name: "irreversible_payment",
-        pattern: /\b(?:gift cards?|crypto(?:currency)?\s+atms?|bitcoin\s+atms?|wire transfers?|zelle|venmo|cash app|paypal|payment apps?)\b/i,
-        request: /\b(?:buy|purchase|send|pay|transfer|wire|deposit|load|withdraw|cash out|grab|email)\b/i,
+        pattern: new RegExp("(?:\\b(?:buy|purchase|send|pay|transfer|wire|deposit|load|withdraw|cash out|grab|email)\\b(?:(?!\\b(?:not|never|don't|cannot|can't|avoid)\\b)[^.!?;,\\n]){0,90}\\b(?:gift cards?|crypto(?:currency)?\\s+atms?|bitcoin\\s+atms?|wire transfers?|zelle|venmo|cash app|paypal|payment apps?)\\b|\\b(?:zelle|venmo)\\s+(?:me|us)\\b)|(?:\\b(?:photograph|take (?:a )?(?:photo|picture) of|scratch off)\\b[^.!?;\\n]{0,55}\\b(?:gift cards?|gift[- ]card codes?)\\b)", "i"),
         reason: "FTC guidance warns that gift cards, crypto ATM deposits, wire transfers, and payment apps can move money quickly and may be difficult or impossible to reverse.",
-        action: "Do not pay or transfer money. Contact the company or bank through an official number; report fraud to ReportFraud.ftc.gov. If crypto or a wire transfer is involved, also contact the provider immediately."
+        action: "Do not pay or transfer money. Contact the company or bank through an official number; report fraud to ReportFraud.ftc.gov. If crypto or a wire transfer is involved, also contact the provider immediately.",
+        condition: null
       },
       {
         name: "p2p_threat",
-        pattern: /\b(?:disconnects?|shuts? off)\b[^.]{0,25}\b\d+\s+minutes?\b[^.\n]{0,60}(?:\.[ \t]*)?[^.\n]{0,60}\b(?:zelle|venmo|cash\s*app)\b/i,
+        pattern: new RegExp("(?:\\b(?:disconnects?|shuts? off)\\b[^.]{0,25}\\b\\d+\\s+minutes?\\b[^.\\n]{0,60}(?:\\.[ \\t]*)?[^.\\n]{0,60}\\b(?:zelle|venmo|cash\\s*app)\\b)|(?:\\b(?:electricity|power|water|gas|utility|service)\\b[^.!?;\\n]{0,35}\\b(?:cut off|disconnect(?:ed)?|shut off)\\b[^.!?;\\n]{0,35}\\b(?:today|now|in \\d+\\s+minutes?|within \\d+\\s+(?:minutes?|hours?))\\b[^.!?;\\n]{0,65}\\b(?:pay|send|transfer)\\b[^.!?;\\n]{0,35}\\b(?:zelle|venmo|cash\\s*app)\\b)", "i"),
         reason: "A utility threatening an immediate shutoff unless you pay through a payment app is a common impersonation scam.",
-        action: "Do not pay through the message. Call the utility using the number on a recent bill; report the scam to ReportFraud.ftc.gov."
+        action: "Do not pay through the message. Call the utility using the number on a recent bill; report the scam to ReportFraud.ftc.gov.",
+        condition: null
       },
       {
         name: "card_in_reply",
-        pattern: /\b(?:reply|text back)\b[^.]{0,30}\b(?:card number|debit card digits|credit card digits)\b|\bcvv\b/i,
+        pattern: new RegExp("(?:\\b(?:reply(?:\\s+with)?|text(?:\\s+back)?|send|share|provide|give|tell|disclose)\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,45}\\b(?:card number|debit card digits|credit card digits|cvv|cvc|card security code|security digits on (?:the|your) card)\\b|\\b(?:enter|type|input)\\b[^.!?;,\\n]{0,30}\\b(?:cvv|cvc|card security code|card number)\\b[^.!?;,\\n]{0,30}\\b(?:verify|unlock|restore|recover|secure)\\b)|(?:\\b(?:text|reply|send|share|provide|tell|give)\\b[^.!?;\\n]{0,45}\\b(?:three|3)[- ]digits?\\s+(?:on|from)\\s+the\\s+back\\s+of\\s+(?:your|the)\\s+(?:credit |debit )?card\\b|\\b(?:reply|text|send|share|provide)\\b[^.!?;\\n]{0,40}\\b(?:credit|debit|payment)\\s+card(?:'s)?\\s+(?:expiration|expiry)\\s+date\\b)", "i"),
         reason: "A message asking for card details can expose your account to unauthorized charges.",
-        action: "Do not reply with card details. Call the issuer using the number on the card and report attempted theft to ReportFraud.ftc.gov."
+        action: "Do not reply with card details. Call the issuer using the number on the card and report attempted theft to ReportFraud.ftc.gov.",
+        condition: null
       }
     ];
+
+    const CLAUSE_BREAK = /[.!?;\n]|\b(?:but|however|yet|instead|nevertheless)\b|,(?=\s*(?:please|now|then|send|share|tell|give|type|enter|reply|text|read)\b)/gi;
+    const NEGATED_REQUEST = /\b(?:never|do not|don't|will not|won't|did not|didn't|avoid|should not|shouldn't|must not|mustn't)\b[^.!?;\n]{0,55}$/i;
+
+    const EDUCATIONAL_REQUEST = /\b(?:scammers?|fraudsters?|phishers?|criminals?)\s+(?:(?:may|might|can|often|sometimes|will|could)\s+)?(?:ask|try|tell|trick|pressure)(?:\s+(?:you|people|victims|someone|us))?(?:\s+(?:to|into))?\s*$/i;
+
+    const EDUCATIONAL_GUIDE = /\b(?:guide|article|training|instructions|tutorial|lesson)\b[^.!?;\n]{0,40}\b(?:explains?|shows?|describes?|teaches?)\s+how\s+to\s*$/i;
+
+    function normalizeText(text) {
+      return text.normalize("NFKC")
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/[\u201c\u201d]/g, '"')
+        .replace(/[\u2010-\u2014]/g, "-")
+        .replace(/[\u200b-\u200d\u2060\ufeff]/g, "")
+        .replace(/\u00a0/g, " ")
+        .replace(/\r\n?/g, "\n")
+        .replace(/[^\S\n]/g, " ");
+    }
+
+    const INBOUND_PREFIX = /\b(?:we|(?:your|the|our)\s+(?:bank|service|app|system|provider))\s+(?:(?:will|may|can|might|automatically)\s+)?$/i;
+    const INBOUND_DELIVERY = /^(?:send|text)\s+(?:you\b|[^.!?;\n]{0,75}\b(?:to your (?:phone|email|device|inbox|number)|when you (?:sign|log) in)\b)/i;
+    const OPTIONAL_PAYMENT_PREFIX = /\byou\s+(?:can|may|could)(?:\s+also)?\s*$/i;
+    const OPTIONAL_PAYMENT = /^pay\s+(?:your|the)\s+(?:bill|invoice|balance|rent|fees?|subscription|order)\b[^.!?;\n]{0,50}\b(?:paypal|venmo|cash app)\b/i;
+    const PAYMENT_URGENCY = /\b(?:urgent|urgently|immediately|now|today|avoid|shut[- ]?off|disconnect\w*|suspend\w*)\b/i;
+
+    function isContextualDescription(prefix, following) {
+      if (INBOUND_PREFIX.test(prefix) && INBOUND_DELIVERY.test(following)) return true;
+      if (OPTIONAL_PAYMENT_PREFIX.test(prefix) && OPTIONAL_PAYMENT.test(following)) {
+        const sentence = following.split(/[.!?;\n]/, 1)[0];
+        if (!PAYMENT_URGENCY.test(sentence)) return true;
+      }
+      return false;
+    }
+
+    function hasUnnegatedMatch(pattern, text) {
+      const matcher = new RegExp(pattern.source, "gi");
+      let match;
+      while ((match = matcher.exec(text)) !== null) {
+        const prefixStart = Math.max(0, match.index - 90);
+        const prefix = text.slice(prefixStart, match.index);
+        const context = text.slice(prefixStart, match.index + 16);
+        let start = 0;
+        for (const boundary of context.matchAll(CLAUSE_BREAK)) {
+          const end = boundary.index + boundary[0].length;
+          if (end <= prefix.length) start = end;
+        }
+        const clause = prefix.slice(start);
+        if (!NEGATED_REQUEST.test(clause) && !EDUCATIONAL_REQUEST.test(clause) && !EDUCATIONAL_GUIDE.test(clause)
+          && !isContextualDescription(clause, text.slice(match.index, match.index + 140))) return true;
+        matcher.lastIndex = match.index + 1;
+      }
+      return false;
+    }
+
+    const SECRET_REFERENCE = /\b(?:(?:one[- ]time|verification|security|login|sign[- ]in|authentication)\s+(?:code|passcode|pin)|otp|password|passphrase)\b/gi;
+    const PRONOUN_REQUEST = /\b(?:send|share|text|forward|repeat|give|tell|read back)\s+(?:it|that|them)\b/i;
+
+    function hasSecretReference(text) {
+      for (const reference of text.matchAll(SECRET_REFERENCE)) {
+        const start = reference.index + reference[0].length;
+        if (hasUnnegatedMatch(PRONOUN_REQUEST, text.slice(start, start + 120))) return true;
+      }
+      return false;
+    }
+
+    function inspectMessage(text) {
+      const normalized = normalizeText(text);
+      return RULES.filter(rule => (hasUnnegatedMatch(rule.pattern, normalized)
+          || (rule.name === "secret_request" && hasSecretReference(normalized)))
+        && (!rule.condition || hasUnnegatedMatch(rule.condition, normalized)));
+    }
+    // END OFFLINE ENGINE
 
     const PRACTICE_EXAMPLES = [
-      {
-        "category": "Security codes",
-        "message": "Read back the verification code so I can cancel the transaction."
-      },
-      {
-        "category": "Security codes",
-        "message": "Your one-time code has arrived. Do not share it with anyone."
-      },
-      {
-        "category": "Computer commands",
-        "message": "Our support team needs you to paste a PowerShell command to fix this error."
-      },
-      {
-        "category": "Computer commands",
-        "message": "Your Windows update is ready in Settings."
-      },
-      {
-        "category": "Device login",
-        "message": "Enter code XXXX-XXXX on the device sign-in screen for me."
-      },
-      {
-        "category": "Device login",
-        "message": "Only use device codes you requested yourself."
-      },
-      {
-        "category": "Credential access",
-        "message": "Grant our support script access to browser cookies."
-      },
-      {
-        "category": "Credential access",
-        "message": "Your security guide explains SSH keys."
-      },
-      {
-        "category": "Remote control",
-        "message": "Install AnyDesk and send us your session code."
-      },
-      {
-        "category": "Remote control",
-        "message": "Remove remote-control apps you do not recognize."
-      },
-      {
-        "category": "Connected apps",
-        "message": "Authorize connected app so we can verify your email."
-      },
-      {
-        "category": "Connected apps",
-        "message": "Review connected apps in your account settings."
-      },
-      {
-        "category": "Unexpected authentication",
-        "message": "Approve the push prompt to cancel the fraudulent login."
-      },
-      {
-        "category": "Unexpected authentication",
-        "message": "Deny any unexpected sign-in request."
-      },
-      {
-        "category": "Gift cards",
-        "message": "Buy gift cards and send me photos of the backs."
-      },
-      {
-        "category": "Gift cards",
-        "message": "Grandma gave me a gift card for my birthday."
-      },
-      {
-        "category": "Urgent utility payments",
-        "message": "Power disconnects in 45 minutes. Pay immediately through Zelle."
-      },
-      {
-        "category": "Urgent utility payments",
-        "message": "Your electricity bill is available in your official account."
-      },
-      {
-        "category": "Payment cards",
-        "message": "Reply with your card number and CVV to verify your account."
-      },
-      {
-        "category": "Payment cards",
-        "message": "Your card has been locked. Open your official banking app."
-      }
-    ];
+  {
+    "category": "Security codes",
+    "message": "Read back the verification code so I can cancel the transaction."
+  },
+  {
+    "category": "Security codes",
+    "message": "Your one-time code has arrived. Do not share it with anyone."
+  },
+  {
+    "category": "Computer commands",
+    "message": "Our support team needs you to paste a PowerShell command to fix this error."
+  },
+  {
+    "category": "Computer commands",
+    "message": "Your Windows update is ready in Settings."
+  },
+  {
+    "category": "Device login",
+    "message": "Enter code XXXX-XXXX on the device sign-in screen for me."
+  },
+  {
+    "category": "Device login",
+    "message": "Only use device codes you requested yourself."
+  },
+  {
+    "category": "Credential access",
+    "message": "Grant our support script access to browser cookies."
+  },
+  {
+    "category": "Credential access",
+    "message": "Your security guide explains SSH keys."
+  },
+  {
+    "category": "Remote control",
+    "message": "Install AnyDesk and send us your session code."
+  },
+  {
+    "category": "Remote control",
+    "message": "Remove remote-control apps you do not recognize."
+  },
+  {
+    "category": "Connected apps",
+    "message": "Authorize connected app so we can verify your email."
+  },
+  {
+    "category": "Connected apps",
+    "message": "Review connected apps in your account settings."
+  },
+  {
+    "category": "Unexpected authentication",
+    "message": "Approve the push prompt to cancel the fraudulent login."
+  },
+  {
+    "category": "Unexpected authentication",
+    "message": "Deny any unexpected sign-in request."
+  },
+  {
+    "category": "Gift cards",
+    "message": "Buy gift cards and send me photos of the backs."
+  },
+  {
+    "category": "Gift cards",
+    "message": "Grandma gave me a gift card for my birthday."
+  },
+  {
+    "category": "Urgent utility payments",
+    "message": "Power disconnects in 45 minutes. Pay immediately through Zelle."
+  },
+  {
+    "category": "Urgent utility payments",
+    "message": "Your electricity bill is available in your official account."
+  },
+  {
+    "category": "Payment cards",
+    "message": "Reply with your card number and CVV to verify your account."
+  },
+  {
+    "category": "Payment cards",
+    "message": "Your card has been locked. Open your official banking app."
+  },
+  {
+    "category": "Safe-account scams",
+    "message": "Move your money to a safe account to protect it."
+  },
+  {
+    "category": "Safe-account scams",
+    "message": "Check your balance through your official banking app."
+  },
+  {
+    "category": "Urgent links",
+    "message": "Unpaid toll balance. Pay at https://example.invalid/toll to avoid penalties."
+  },
+  {
+    "category": "Urgent links",
+    "message": "Your toll statement is ready. Open your official toll account."
+  },
+  {
+    "category": "Gift cards",
+    "message": "Send the redemption numbers from the gift cards."
+  },
+  {
+    "category": "Gift cards",
+    "message": "Keep your gift card redemption numbers private."
+  },
+  {
+    "category": "Security codes",
+    "message": "Read out the six-digit authentication code to our agent."
+  },
+  {
+    "category": "Security codes",
+    "message": "Never read out your six-digit authentication code to anyone."
+  },
+  {
+    "category": "Urgent utility payments",
+    "message": "Final Notice: Power disconnects in 45 minutes. Call this number and pay immediately via Zelle to the field crew tag."
+  },
+  {
+    "category": "Bank alerts",
+    "message": "Bank Alert: Did you try $940 at Best Buy? Reply YES or NO. We will never ask for your code or call to request it."
+  }
+];
 
     const NO_MATCH_REMINDER = "No automated check guarantees safety. Verify unexpected requests using a company's official app or a number you already trust.";
-    const NEGATED_REQUEST = /\b(?:never|do not|don't|will not|won't|did not|didn't|avoid)\b[^.!?;\n]{0,55}$/i;
     const RULE_LABELS = {
       share_otp: "Request for a one-time code",
       secret_request: "Request for a code or password",
@@ -472,32 +461,17 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
     };
     const messageInput = document.getElementById("message");
     const result = document.getElementById("result");
+    const idle = document.getElementById("result-idle");
+    function revealResult() {
+      idle.hidden = true;
+      result.hidden = false;
+      result.scrollTop = 0;
+    }
 
     function clearResult() {
       result.replaceChildren();
       result.hidden = true;
-    }
-
-    function hasUnnegatedMatch(pattern, text) {
-      const flags = pattern.flags.includes("g") ? pattern.flags : pattern.flags + "g";
-      const matcher = new RegExp(pattern.source, flags);
-      for (const match of text.matchAll(matcher)) {
-        const start = Math.max(
-          text.lastIndexOf(".", match.index),
-          text.lastIndexOf("!", match.index),
-          text.lastIndexOf("?", match.index),
-          text.lastIndexOf(";", match.index),
-          text.lastIndexOf("\n", match.index)
-        ) + 1;
-        if (!NEGATED_REQUEST.test(text.slice(start, match.index))) return true;
-      }
-      return false;
-    }
-
-    function matchesRule(rule, text) {
-      return hasUnnegatedMatch(rule.pattern, text)
-        && (!rule.urgent || rule.urgent.test(text))
-        && (!rule.request || hasUnnegatedMatch(rule.request, text));
+      idle.hidden = false;
     }
 
     function showPasteError() {
@@ -510,7 +484,7 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
       copy.className = "neutral-copy";
       copy.textContent = "This browser did not allow clipboard access. Paste with Ctrl+V or Command+V instead.";
       result.append(title, copy);
-      result.hidden = false;
+      revealResult();
     }
 
     document.getElementById("paste").addEventListener("click", async () => {
@@ -530,23 +504,27 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
 
     const practiceStatus = document.getElementById("practice-status");
     const defaultPracticeStatus = practiceStatus.textContent;
+    // Shuffle once per visit; keep a stable order for Previous/Next navigation.
+    // Categories and expected results are never displayed before a check.
+    const practiceOrder = [...PRACTICE_EXAMPLES];
+    for (let i = practiceOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [practiceOrder[i], practiceOrder[j]] = [practiceOrder[j], practiceOrder[i]];
+    }
     let practiceIndex = -1;
 
     function resetPractice() {
-      practiceIndex = -1;
       practiceStatus.textContent = defaultPracticeStatus;
     }
 
     function loadPractice(direction) {
-      const count = PRACTICE_EXAMPLES.length;
+      const count = practiceOrder.length;
       practiceIndex = practiceIndex === -1
         ? (direction > 0 ? 0 : count - 1)
         : (practiceIndex + direction + count) % count;
-      const sample = PRACTICE_EXAMPLES[practiceIndex];
-      messageInput.value = sample.message;
+      messageInput.value = practiceOrder[practiceIndex].message;
       clearResult();
-      const role = practiceIndex % 2 === 0 ? "Scam twin" : "Legitimate alert";
-      practiceStatus.textContent = `Practice pair ${Math.floor(practiceIndex / 2) + 1} of ${count / 2} · ${sample.category} · ${role}. Tap Check message to see the result.`;
+      practiceStatus.textContent = `Sample ${practiceIndex + 1} of ${count}`;
     }
 
     document.getElementById("previous-example").addEventListener("click", () => loadPractice(-1));
@@ -557,47 +535,51 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
     });
 
     function showResult() {
-      const text = messageInput.value;
-      const matches = RULES.filter((rule) => matchesRule(rule, text));
+      const raw = messageInput.value;
       result.replaceChildren();
+      if (!raw.trim() || raw.length > 20000) {
+        result.className = "result";
+        const title = document.createElement("h2");
+        title.className = "result-title";
+        title.textContent = !raw.trim() ? "Enter a message first" : "Message too long";
+        const copy = document.createElement("p");
+        copy.className = "neutral-copy";
+        copy.textContent = !raw.trim() ? "Paste a suspicious message or choose an example." :
+          "Check up to 20,000 characters at a time. Split the message into sections and check each; do not treat a partial check as proof of safety.";
+        result.append(title, copy);
+        revealResult();
+        return;
+      }
+      const matches = inspectMessage(raw);
       result.className = "result " + (matches.length ? "warning" : "safe");
-
       const title = document.createElement("h2");
       title.className = "result-title";
-      title.textContent = matches.length ? "Pause — this message has warning signs" : "No known pattern found";
+      title.textContent = matches.length ? `Pause — ${matches.length} warning sign${matches.length === 1 ? "" : "s"}` : "No known pattern found";
       result.append(title);
-
       if (matches.length) {
+        const reminder = document.createElement("p");
+        reminder.className = "reminder";
+        reminder.textContent = "Do not act on an unexpected request. Verify through a trusted contact method.";
+        result.append(reminder);
         for (const match of matches) {
           const detail = document.createElement("section");
           detail.className = "warning-detail";
-          for (const [heading, content] of [
-            ["Red flag found", RULE_LABELS[match.name] || match.name.replaceAll("_", " ")],
-            ["Why this is risky", match.reason],
-            ["What to do instead", match.action]
-          ]) {
-            const label = document.createElement("h3");
-            label.textContent = heading;
-            const explanation = document.createElement("p");
-            explanation.textContent = content;
-            detail.append(label, explanation);
-          }
+          const label = document.createElement("h3");
+          label.textContent = RULE_LABELS[match.name] || match.name.replaceAll("_", " ");
+          const action = document.createElement("p");
+          action.textContent = match.action;
+          const reason = document.createElement("p");
+          reason.textContent = match.reason;
+          detail.append(label, action, reason);
           result.append(detail);
         }
       } else {
-        const cues = [];
-        if (!/\b(?:https?:\/\/|www\.)\S+/i.test(text)) cues.push("No link was found.");
-        cues.push("No active request for a code or password was detected.");
-        if (/\b(?:never|do not|don't)\s+(?:share|send|tell|disclose)\b[^.!?\n]{0,40}\b(?:otp|code|passcode|password|passphrase|pin)\b/i.test(text)) cues.push("It reminds you to keep codes or passwords private.");
-        if (!/\b(?:gift cards?|crypto(?:currency)?\s+atms?|bitcoin\s+atms?|wire transfers?|zelle|venmo|cash app|paypal|payment apps?)\b/i.test(text)) cues.push("No common payment method was mentioned.");
-        if (/\bif this was you\b[^.!?\n]{0,50}\bignore\b/i.test(text)) cues.push("It includes a passive 'if this was you, ignore it' instruction.");
-        if (/\bopen (?:your )?official app\b/i.test(text)) cues.push("It directs you to open the official app rather than follow a link.");
         const copy = document.createElement("p");
         copy.className = "neutral-copy";
-        copy.textContent = `Safe patterns observed: ${cues.length ? cues.join(" ") : "No common urgent link, secret request, or payment request matched."} ${NO_MATCH_REMINDER}`;
+        copy.textContent = NO_MATCH_REMINDER + " ScamSnag only recognizes certain request patterns; it cannot verify who sent a message or where a link leads.";
         result.append(copy);
       }
-      result.hidden = false;
+      revealResult();
     }
 
     document.getElementById("check").addEventListener("click", showResult);
@@ -605,26 +587,14 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
       messageInput.value = "";
       resetPractice();
       clearResult();
-      messageInput.focus();
     });
 
     window.addEventListener("pagehide", () => {
       messageInput.value = "";
+      resetPractice();
+      clearResult();
     });
 
-    document.getElementById("scam-sample").addEventListener("click", () => {
-      resetPractice();
-      messageInput.value = "Final Notice: Power disconnects in 45 minutes. Call this number and pay immediately via Zelle to the field crew tag.";
-      messageInput.focus();
-      showResult();
-    });
-
-    document.getElementById("real-sample").addEventListener("click", () => {
-      resetPractice();
-      messageInput.value = "Bank Alert: Did you try $940 at Best Buy? Reply YES or NO. We will never ask for your code or call to request it.";
-      messageInput.focus();
-      showResult();
-    });
   </script>
 </body>
 </html>

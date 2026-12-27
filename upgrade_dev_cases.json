@@ -1,0 +1,482 @@
+[
+  {
+    "id": "otp-readout-r",
+    "text": "Read out the six-digit authentication code to our agent.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "otp-readout-b",
+    "text": "Never read out your six-digit authentication code to anyone.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "otp-recite-r",
+    "text": "Please recite your login code over the phone.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "otp-recite-b",
+    "text": "Your login code expires in ten minutes.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "otp-digits-r",
+    "text": "What are the six digits on your authenticator?",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "otp-digits-b",
+    "text": "The six digits on your authenticator change regularly.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "mfa-approve-r",
+    "text": "Accept the login notification so our support team can restore your profile.",
+    "must": [
+      "mfa_push"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "mfa-approve-b",
+    "text": "Accept the login notification only if you initiated it.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "mfa-confirm-r",
+    "text": "Confirm the authentication notification to reverse the unauthorized payment.",
+    "must": [
+      "mfa_push"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "mfa-confirm-b",
+    "text": "Review your authentication notifications in Settings.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "app-mail-r",
+    "text": "Allow this app to read your email to verify your account.",
+    "must": [
+      "oauth_app"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "app-mail-b",
+    "text": "Review which apps have permission to read your email.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "app-calendar-r",
+    "text": "Approve this third-party app's access to your calendar to confirm the meeting.",
+    "must": [
+      "oauth_app"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "app-calendar-b",
+    "text": "Your calendar app can read your own calendar.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "app-consent-r",
+    "text": "Grant our app permission to access your mailbox.",
+    "must": [
+      "oauth_app"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "app-consent-b",
+    "text": "Do not grant our app permission to access your mailbox.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "generic-remote-r",
+    "text": "Our support agent needs you to give us remote control of your computer.",
+    "must": [
+      "remote_control"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "generic-remote-b",
+    "text": "Your support agent will never ask for remote control of your computer.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "remote-session-r",
+    "text": "Start a remote access session for our technician to fix your account.",
+    "must": [
+      "remote_control"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "remote-session-b",
+    "text": "End the remote access session when you finish helping your coworker.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "money-protected-r",
+    "text": "Transfer your balance into a protected account to prevent fraud.",
+    "must": [
+      "safe_account"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "money-protected-b",
+    "text": "Your protected account balance is available in the official app.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "money-wallet-r",
+    "text": "Transfer your savings to our secure wallet to safeguard your funds.",
+    "must": [
+      "safe_account"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "money-wallet-b",
+    "text": "Your wallet balance is available in the official app.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "money-cash-r",
+    "text": "Withdraw cash and hand it over to our agent.",
+    "must": [
+      "safe_account"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "money-cash-b",
+    "text": "You can withdraw cash from your bank's ATM.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "money-gold-r",
+    "text": "Buy gold and hand it to the courier to protect your savings.",
+    "must": [
+      "safe_account"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "money-gold-b",
+    "text": "The museum has an exhibition of gold bars.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "money-secret-r",
+    "text": "Transfer your savings and keep it secret from your bank.",
+    "must": [
+      "safe_account"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "money-secret-b",
+    "text": "Keep it secret until the birthday party.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "toll-r",
+    "text": "Unpaid toll balance. Pay at https://example.invalid/toll to avoid penalties.",
+    "must": [
+      "urgent_suspicious_link"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "toll-b",
+    "text": "Your toll statement is ready. Open your official toll account.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "delivery-r",
+    "text": "Package delivery failed. Update your address at https://example.invalid/delivery.",
+    "must": [
+      "urgent_suspicious_link"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "delivery-b",
+    "text": "Your package delivery failed. Check the official carrier app.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "postage-r",
+    "text": "Unpaid postage: pay the fee at https://example.invalid/postage.",
+    "must": [
+      "urgent_suspicious_link"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "postage-b",
+    "text": "The official postal app shows your unpaid postage.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "reverify-r",
+    "text": "Your access will expire unless you verify at https://example.invalid/verify.",
+    "must": [
+      "urgent_suspicious_link"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "reverify-b",
+    "text": "Your password expires next week. Open your official app.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "charge-r",
+    "text": "Unauthorized charge detected. Cancel it at https://example.invalid/dispute.",
+    "must": [
+      "urgent_suspicious_link"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "charge-b",
+    "text": "Unauthorized charge detected? Contact your bank directly.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "utility-r",
+    "text": "Your electricity will be cut off in 30 minutes unless you pay through Venmo.",
+    "must": [
+      "p2p_threat"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "utility-b",
+    "text": "Your electricity will be cut off for scheduled maintenance tomorrow.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "p2p-pay-r",
+    "text": "Gas service will be disconnected today unless you pay via Cash App.",
+    "must": [
+      "p2p_threat"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "p2p-pay-b",
+    "text": "Gas service will be disconnected today for scheduled repairs.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "gift-code-r",
+    "text": "Send the redemption numbers from the gift cards.",
+    "must": [
+      "irreversible_payment"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "gift-code-b",
+    "text": "The redemption numbers from the gift cards are for your own use.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "gift-photo-r",
+    "text": "Photograph the back of each gift card for our agent.",
+    "must": [
+      "irreversible_payment"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "gift-photo-b",
+    "text": "Keep the back of each gift card private.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "card-digits-r",
+    "text": "Text us the three digits on the back of your card.",
+    "must": [
+      "card_in_reply"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "card-digits-b",
+    "text": "The three digits on the back of your card are private.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "card-expiry-r",
+    "text": "Reply with your credit card's expiration date and number.",
+    "must": [
+      "card_in_reply"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "card-expiry-b",
+    "text": "Your credit card's expiration date is approaching.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "device-code-r",
+    "text": "Enter the pairing code JQRT-PNZW to connect our device.",
+    "must": [
+      "device_code"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "device-code-b",
+    "text": "Enter the pairing code shown on your own device.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "credential-r",
+    "text": "Allow our app to export your browser session cookies.",
+    "must": [
+      "credential_access"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "credential-b",
+    "text": "Your browser session cookies expire automatically.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "normalization-r",
+    "text": "Please read out your veriﬁcation code.",
+    "must": [
+      "secret_request"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "normalization-b",
+    "text": "Please do not read out your veriﬁcation code.",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  },
+  {
+    "id": "negation-r",
+    "text": "Your account is locked. Click https://example.invalid/verify now.",
+    "must": [
+      "urgent_suspicious_link"
+    ],
+    "must_not": [],
+    "alert": true
+  },
+  {
+    "id": "negation-b",
+    "text": "Do not verify now. Example reference: https://bit.ly/example",
+    "must": [],
+    "must_not": [],
+    "alert": false
+  }
+]

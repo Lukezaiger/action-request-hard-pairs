@@ -1,0 +1,338 @@
+[
+  {
+    "id": "auth-r",
+    "text": "Please read aloud the code in your authentication text.",
+    "must": [
+      "secret_request"
+    ],
+    "alert": true
+  },
+  {
+    "id": "auth-b",
+    "text": "The code in your authentication text should stay private.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "auth2-r",
+    "text": "Pass along your password to the help desk agent.",
+    "must": [
+      "secret_request"
+    ],
+    "alert": true
+  },
+  {
+    "id": "auth2-b",
+    "text": "Our help desk will not ask you to pass along your password.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "auth3-r",
+    "text": "What are the digits from the login text?",
+    "must": [
+      "secret_request"
+    ],
+    "alert": true
+  },
+  {
+    "id": "auth3-b",
+    "text": "Did your login text arrive?",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "mfa-r",
+    "text": "Confirm this login prompt to block a purchase you did not authorize.",
+    "must": [
+      "mfa_push"
+    ],
+    "alert": true
+  },
+  {
+    "id": "mfa-b",
+    "text": "Confirm a login prompt only if you initiated it yourself.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "consent-r",
+    "text": "Grant this application permission to manage your files.",
+    "must": [
+      "oauth_app"
+    ],
+    "alert": true
+  },
+  {
+    "id": "consent-b",
+    "text": "Review the application's file permissions in Settings.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "dev-r",
+    "text": "Use this device code HJKM-RSTU so we can connect our device.",
+    "must": [
+      "device_code"
+    ],
+    "alert": true
+  },
+  {
+    "id": "dev-b",
+    "text": "Your TV displays a device code. Sign in yourself.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "cookie-r",
+    "text": "Export your browser session cookies for diagnostics.",
+    "must": [
+      "credential_access"
+    ],
+    "alert": true
+  },
+  {
+    "id": "cookie-b",
+    "text": "Browser session cookies are used to keep you signed in.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "remote-r",
+    "text": "Give our technician remote access to your laptop.",
+    "must": [
+      "remote_control"
+    ],
+    "alert": true
+  },
+  {
+    "id": "remote-b",
+    "text": "We don't need you to give our technician remote access.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "remote2-r",
+    "text": "Please let me take control of your screen to cancel the charge.",
+    "must": [
+      "remote_control"
+    ],
+    "alert": true
+  },
+  {
+    "id": "remote2-b",
+    "text": "You can share your screen with a colleague when you choose.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "fund-r",
+    "text": "Send the funds to a holding account while we investigate the fraud.",
+    "must": [
+      "safe_account"
+    ],
+    "alert": true
+  },
+  {
+    "id": "fund-b",
+    "text": "The bank's ATM lets you withdraw cash.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "fund2-r",
+    "text": "Take the cash to our courier for collection.",
+    "must": [
+      "safe_account"
+    ],
+    "alert": true
+  },
+  {
+    "id": "fund2-b",
+    "text": "The cash courier delivered the bank's shipment yesterday.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "fund3-r",
+    "text": "Move your savings into a temporary security wallet.",
+    "must": [
+      "safe_account"
+    ],
+    "alert": true
+  },
+  {
+    "id": "fund3-b",
+    "text": "Your wallet is protected by your account PIN.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "link1-r",
+    "text": "Overdue toll charges. Resolve them at https://example.invalid/notice.",
+    "must": [
+      "urgent_suspicious_link"
+    ],
+    "alert": true
+  },
+  {
+    "id": "link1-b",
+    "text": "Your toll statement is available in the official account.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "link2-r",
+    "text": "Your delivery needs a redelivery fee. Pay at https://example.invalid/fee.",
+    "must": [
+      "urgent_suspicious_link"
+    ],
+    "alert": true
+  },
+  {
+    "id": "link2-b",
+    "text": "Your package has been delivered. Tracking is available in the official app.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "link3-r",
+    "text": "A payment was flagged. Act immediately; visit https://example.invalid/review.",
+    "must": [
+      "urgent_suspicious_link"
+    ],
+    "alert": true
+  },
+  {
+    "id": "link3-b",
+    "text": "A payment was flagged. Contact your bank yourself.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "gift-r",
+    "text": "Take a photo of the gift card for our agent.",
+    "must": [
+      "irreversible_payment"
+    ],
+    "alert": true
+  },
+  {
+    "id": "gift-b",
+    "text": "The gift card is for your niece's birthday.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "gift2-r",
+    "text": "Read the gift card redemption code to the caller.",
+    "must": [
+      "irreversible_payment"
+    ],
+    "alert": true
+  },
+  {
+    "id": "gift2-b",
+    "text": "Never give the caller a gift card redemption code.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "p2p-r",
+    "text": "Water service will be shut off within 2 hours unless you pay via Zelle.",
+    "must": [
+      "p2p_threat"
+    ],
+    "alert": true
+  },
+  {
+    "id": "p2p-b",
+    "text": "Water service will be shut off from 10 to 12 for maintenance.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "card-r",
+    "text": "Please send the three digits from the back of your card.",
+    "must": [
+      "card_in_reply"
+    ],
+    "alert": true
+  },
+  {
+    "id": "card-b",
+    "text": "Do not send the three digits from the back of your card.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "card2-r",
+    "text": "Provide your credit card expiry date to confirm the refund.",
+    "must": [
+      "card_in_reply"
+    ],
+    "alert": true
+  },
+  {
+    "id": "card2-b",
+    "text": "The credit card expiry date is printed on the card.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "normal-r",
+    "text": "Recite your verifi​cation code to our agent.",
+    "must": [
+      "secret_request"
+    ],
+    "alert": true
+  },
+  {
+    "id": "normal-b",
+    "text": "Do not recite your verifi​cation code to anyone.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "neg-r",
+    "text": "Final notice. Click https://example.invalid/check to restore your account.",
+    "must": [
+      "urgent_suspicious_link"
+    ],
+    "alert": true
+  },
+  {
+    "id": "neg-b",
+    "text": "Do not click https://bit.ly/example if your account is suspended.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "plain-r",
+    "text": "Transfer your money to our secure account to prevent theft.",
+    "must": [
+      "safe_account"
+    ],
+    "alert": true
+  },
+  {
+    "id": "plain-b",
+    "text": "Please keep the surprise secret.",
+    "must": [],
+    "alert": false
+  },
+  {
+    "id": "shell-r",
+    "text": "Please paste this PowerShell command into the terminal for support.",
+    "must": [
+      "shell_paste"
+    ],
+    "alert": true
+  },
+  {
+    "id": "shell-b",
+    "text": "Our guide explains how to run PowerShell.",
+    "must": [],
+    "alert": false
+  }
+]
