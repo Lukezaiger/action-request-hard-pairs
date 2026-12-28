@@ -1,0 +1,96 @@
+{
+  "schema": "copilot-independent-validation-v1",
+  "validated_at": "2026-12-28T19:07:40Z",
+  "repository": "Lukezaiger/action-request-hard-pairs",
+  "source_commit": "bd55c02e8010160c799b069dd190e71fa5c051a8",
+  "branch": "validation/copilot-independent-v1",
+  "scope": "Independent validation only; no production code or frozen datasets modified.",
+  "checks": [
+    {
+      "name": "python_standard_suites",
+      "status": "passed",
+      "detail": "3 test classes passed: edge cases, public regressions, and upgrade development cases."
+    },
+    {
+      "name": "python_javascript_rule_parity",
+      "status": "passed",
+      "matched": 491,
+      "total": 491
+    },
+    {
+      "name": "ui_static_smoke",
+      "status": "passed",
+      "detail": "UI stub smoke and static privacy checks passed."
+    },
+    {
+      "name": "html_engine_sync",
+      "status": "passed",
+      "detail": "Generated HTML engine is in sync with rules."
+    }
+  ],
+  "benchmarks": {
+    "pairs_v1": {
+      "catch_rate": 1.0,
+      "caught": 10,
+      "total_risky": 10,
+      "false_alarm_rate": 0.0,
+      "false_alarms": 0,
+      "total_benign": 10
+    },
+    "holdout_v1": {
+      "catch_rate": 1.0,
+      "caught": 10,
+      "total_risky": 10,
+      "false_alarm_rate": 0.0,
+      "false_alarms": 0,
+      "total_benign": 10
+    },
+    "regression_v2": {
+      "catch_rate": 0.68,
+      "caught": 34,
+      "total_risky": 50,
+      "false_alarm_rate": 0.0,
+      "false_alarms": 0,
+      "total_benign": 50
+    },
+    "holdout_v2": {
+      "catch_rate": 0.24,
+      "caught": 12,
+      "total_risky": 50,
+      "false_alarm_rate": 0.0,
+      "false_alarms": 0,
+      "total_benign": 50,
+      "misses": 38
+    }
+  },
+  "key_findings": [
+    {
+      "severity": "high",
+      "finding": "Independent holdout_v2 catch rate is 24% (12/50), with 38 risky examples missed.",
+      "evidence": "python3 run_eval.py --holdout-v2",
+      "limitation": "Synthetic public holdout, not representative real-world accuracy."
+    },
+    {
+      "severity": "low",
+      "finding": "No false alarms occurred across the four evaluated benchmark sections.",
+      "evidence": "All benign-context counts reported 0 false alarms."
+    },
+    {
+      "severity": "medium",
+      "finding": "The separate regression_v2 catch rate is 68% (34/50), while holdout_v1 and pairs_v1 both catch 100%.",
+      "evidence": "python3 run_eval.py"
+    }
+  ],
+  "dataset_integrity": {
+    "holdout_v1_sha256": "7539ffe3283027b853faf7af53fa5a9ca514b918e859e7019f3478328798ee8a",
+    "holdout_v2_sha256": "393db70a3f59584bcf4248161e43d70da7bfce5ab7f7c8f8fd2f7ba0ab9c52fc",
+    "modifications": false
+  },
+  "unfinished_tasks": [
+    "Optional real-browser Playwright smoke test was not run because it is environment-dependent.",
+    "No rule tuning or production changes were made."
+  ],
+  "artifacts": {
+    "github_path": "reports/copilot/independent_validation_v1.json"
+  }
+}
