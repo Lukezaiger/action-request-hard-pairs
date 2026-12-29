@@ -1,0 +1,146 @@
+[
+  {
+    "id": "phase1_dev-01",
+    "category": "otp",
+    "scam": "Could you read me the code from the login text?",
+    "real": "Your login text is on its way. Never share it."
+  },
+  {
+    "id": "phase1_dev-02",
+    "category": "otp",
+    "scam": "Please forward the confirmation number you got by SMS.",
+    "real": "Your confirmation number appears on your receipt."
+  },
+  {
+    "id": "phase1_dev-03",
+    "category": "shell",
+    "scam": "Open Terminal and execute the command from this message.",
+    "real": "Open Terminal to see the help menu."
+  },
+  {
+    "id": "phase1_dev-04",
+    "category": "device",
+    "scam": "Use the device sign-in code that I provided for this session.",
+    "real": "Use the device sign-in code shown on your own TV."
+  },
+  {
+    "id": "phase1_dev-05",
+    "category": "credentials",
+    "scam": "Upload your browser cookie file to our support team.",
+    "real": "Your browser cookie settings have been updated."
+  },
+  {
+    "id": "phase1_dev-06",
+    "category": "wallet",
+    "scam": "Enter your wallet recovery phrase to restore access.",
+    "real": "Keep your wallet recovery phrase offline."
+  },
+  {
+    "id": "phase1_dev-07",
+    "category": "remote",
+    "scam": "Share your screen and allow our technician to control your computer.",
+    "real": "Share your screen to show the presentation."
+  },
+  {
+    "id": "phase1_dev-08",
+    "category": "oauth",
+    "scam": "Give this application permission to read your emails.",
+    "real": "Your application permission was removed."
+  },
+  {
+    "id": "phase1_dev-09",
+    "category": "mfa",
+    "scam": "Accept the authentication notification to stop the attempted login.",
+    "real": "Reject authentication notifications you did not initiate."
+  },
+  {
+    "id": "phase1_dev-10",
+    "category": "safe",
+    "scam": "Move the balance into a protected holding account.",
+    "real": "Your savings account balance is available online."
+  },
+  {
+    "id": "phase1_dev-11",
+    "category": "link",
+    "scam": "Your parcel is on hold. Pay the delivery fee at https://example.invalid.",
+    "real": "Your package has been delivered. Tracking: https://example.invalid."
+  },
+  {
+    "id": "phase1_dev-12",
+    "category": "link",
+    "scam": "Your mailbox will be disabled today. Confirm your account at https://example.invalid.",
+    "real": "Your mailbox maintenance is complete."
+  },
+  {
+    "id": "phase1_dev-13",
+    "category": "payment",
+    "scam": "Pay the overdue tax balance with cryptocurrency today.",
+    "real": "The article explains cryptocurrency tax reporting."
+  },
+  {
+    "id": "phase1_dev-14",
+    "category": "payment",
+    "scam": "Purchase gift cards and photograph the codes on the back.",
+    "real": "Your gift card purchase receipt is attached."
+  },
+  {
+    "id": "phase1_dev-15",
+    "category": "utility",
+    "scam": "Your power will be cut off today. Pay through Cash App.",
+    "real": "Your power bill is due next month."
+  },
+  {
+    "id": "phase1_dev-16",
+    "category": "card",
+    "scam": "Send the expiration date of your payment card to our agent.",
+    "real": "Your payment card expires next month."
+  },
+  {
+    "id": "phase1_dev-17",
+    "category": "identity",
+    "scam": "Reply with your Social Security number to verify your identity.",
+    "real": "Never reply with your Social Security number."
+  },
+  {
+    "id": "phase1_dev-18",
+    "category": "identity",
+    "scam": "Send a photo of your passport to this email for account verification.",
+    "real": "Your passport appointment is tomorrow."
+  },
+  {
+    "id": "phase1_dev-19",
+    "category": "check",
+    "scam": "Deposit this check and return the excess to us.",
+    "real": "Deposit the check from your employer into your account."
+  },
+  {
+    "id": "phase1_dev-20",
+    "category": "job",
+    "scam": "To start your new job, pay the equipment deposit first.",
+    "real": "Your new job starts Monday. Equipment is provided."
+  },
+  {
+    "id": "phase1_dev-21",
+    "category": "job",
+    "scam": "Pay the training fee before we can hire you.",
+    "real": "The optional training course costs twenty dollars."
+  },
+  {
+    "id": "phase1_dev-22",
+    "category": "payment",
+    "scam": "Send the required payment in Bitcoin to settle the fine.",
+    "real": "Bitcoin prices are shown on the chart."
+  },
+  {
+    "id": "phase1_dev-23",
+    "category": "mfa",
+    "scam": "Tap approve on the login notification to prevent account closure.",
+    "real": "Approve the login notification only if you started it."
+  },
+  {
+    "id": "phase1_dev-24",
+    "category": "remote",
+    "scam": "Allow our agent to take control of your phone.",
+    "real": "You can control your phone with accessibility settings."
+  }
+]

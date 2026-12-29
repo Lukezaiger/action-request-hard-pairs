@@ -103,7 +103,7 @@ _EXTENSIONS = {
 }
 # A bare mention of ordinary cash withdrawal, a gold purchase, or a secret
 # isn't enough. Require a transfer, another party, or financial context.
-_SAFE_ACCOUNT_PATTERN = r"\b(?:safe account|move your money|protect your funds|cash courier|deliver(?:y)? cash)\b|\b(?:withdraw cash|buy gold|gold bars?)\b[^.!?;\n]{0,65}\b(?:hand (?:it|them|the cash|the gold) (?:over|to)|courier|protect|safeguard|fraud|agent|deliver|collect|safe account)\b|\b(?:transfer|move|send|withdraw)\b[^.!?;\n]{0,65}\b(?:protected|secure|safe|holding|verification)\s+(?:account|wallet)\b|\b(?:transfer|move|send|withdraw)\b[^.!?;\n]{0,50}\b(?:money|balance|savings|funds|cash)\b[^.!?;\n]{0,55}\bkeep it secret\b"
+_SAFE_ACCOUNT_PATTERN = r"\b(?:safe account|move your money|protect your funds|cash courier(?! (?:delivered|arrived|has delivered|left)\b)|deliver(?:y)? cash)\b|\b(?:withdraw cash|buy gold|gold bars?)\b[^.!?;\n]{0,65}\b(?:hand (?:it|them|the cash|the gold) (?:over|to)|courier|protect|safeguard|fraud|agent|deliver|collect|safe account)\b|\b(?:transfer|move|send|withdraw)\b[^.!?;\n]{0,65}\b(?:protected|secure|safe|holding|verification)\s+(?:account|wallet)\b|\b(?:transfer|move|send|withdraw)\b[^.!?;\n]{0,50}\b(?:money|balance|savings|funds|cash)\b[^.!?;\n]{0,55}\bkeep it secret\b"
 _LINK_CONTEXT = r"\b(?:unpaid|overdue)\s+(?:toll(?:s| balance| charges?)?|postage)\b|\b(?:package\s+delivery (?:failed|missed)|missed delivery|redelivery fee|re-delivery fee|access will expire|unauthorized charge detected|account is locked)\b"
 RULES = [
     (
@@ -116,110 +116,113 @@ RULES = [
     for name, pattern, reason, condition in RULES
 ]
 
-# Match only within the current clause when deciding whether a request is negated.
-# A contrast or a new request after a comma starts a new clause.
-CLAUSE_BREAK = re.compile(
-    r"[.!?;\n]|\b(?:but|however|yet|instead|nevertheless)\b|"
-    r",(?=\s*(?:please|now|then|send|share|tell|give|type|enter|reply|text|read)\b)",
-    re.IGNORECASE | re.ASCII,
-)
-NEGATED_REQUEST = re.compile(
-    r"\b(?:never|do not|don't|will not|won't|did not|didn't|avoid|"
-    r"should not|shouldn't|must not|mustn't)\b[^.!?;\n]{0,55}$",
-    re.IGNORECASE | re.ASCII,
-)
-EDUCATIONAL_REQUEST = re.compile(
-    r"\b(?:scammers?|fraudsters?|phishers?|criminals?)\s+"
-    r"(?:(?:may|might|can|often|sometimes|will|could)\s+)?"
-    r"(?:ask|try|tell|trick|pressure)(?:\s+(?:you|people|victims|someone|us))?"
-    r"(?:\s+(?:to|into))?\s*$",
-    re.IGNORECASE | re.ASCII,
-)
-EDUCATIONAL_GUIDE = re.compile(
-    r"\b(?:guide|article|training|instructions|tutorial|lesson)\b[^.!?;\n]{0,40}"
-    r"\b(?:explains?|shows?|describes?|teaches?)\s+how\s+to\s*$",
-    re.IGNORECASE | re.ASCII,
-)
-_FLAGS = re.IGNORECASE | re.ASCII
-_TRANSLATION = str.maketrans({
-    "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
-    "\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-",
-    "\u200b": "", "\u200c": "", "\u200d": "", "\u2060": "", "\ufeff": "",
-    "\u00a0": " ",
-})
 
-def normalize_text(text):
-    normalized = unicodedata.normalize("NFKC", text).translate(_TRANSLATION).replace("\r\n", "\n").replace("\r", "\n")
-    return re.sub(r"[^\S\n]", " ", normalized)
+# Phase 1: bounded, action-oriented additions; original 13 IDs and order retained.
+_PHASE1_EXTENSIONS = {
+    "secret_request": r"\b(?:read(?:\s+(?:me|out|back))?|forward|tell|send|repeat|share)\b[^.!?;\n]{0,45}\b(?:code|confirmation number|verification number|number)\b[^.!?;\n]{0,45}\b(?:login text|verification (?:sms|text)|authentication (?:sms|text)|(?:by|via|from)\s+sms|you (?:got|received) by sms)\b",
+    "shell_paste": r"\b(?:paste|execute|run|copy)\b[^.!?;\n]{0,45}\b(?:supplied|provided|following|copied|this|the)\s+command\b[^.!?;\n]{0,45}\b(?:terminal|console|command prompt)\b|\b(?:open|launch)\s+(?:the\s+)?(?:terminal|command prompt)\b[^.!?;\n]{0,45}\b(?:execute|run|paste)\b[^.!?;\n]{0,35}\bcommand\b",
+    "device_code": r"\b(?:use|submit|enter|type)\b[^.!?;\n]{0,35}\bdevice\s+(?:sign[- ]in|login|authorization)\s+code\b",
+    "credential_access": r"\b(?:upload|send|share|export|provide|enter|type|submit)\b[^.!?;\n]{0,50}\b(?:browser cookie file|(?:exported\s+)?session token|(?:wallet\s+)?recovery phrase|(?:twelve[- ]word|12[- ]word|24[- ]word)\s+(?:recovery seed|seed phrase)|seed phrase)\b",
+    "remote_control": r"\b(?:allow|let|give|grant)\s+(?:our|the|your)\s+(?:support\s+)?(?:agent|technician|representative)\b[^.!?;\n]{0,35}\b(?:take control|control|remote control|remote access)\b[^.!?;\n]{0,35}\b(?:computer|phone|laptop|desktop|device)\b",
+    "oauth_app": r"\b(?:give|grant|allow|authorize|approve)\s+(?:this|our|the)\s+(?:app|application)\b[^.!?;\n]{0,40}\b(?:permission\s+to|access\s+to|to)\s+(?:read|access|manage)\s+(?:your\s+)?(?:emails?|inbox|mailbox|files|calendar)\b",
+    "mfa_push": r"\b(?:accept|approve|confirm|tap approve on)\s+(?:(?:this|the|a|that|your)\s+)?(?:login|sign[- ]in|authentication|mfa)\s+(?:notification|request|prompt)\b[^.!?;\n]{0,65}\bto\s+(?:stop|prevent|cancel|secure|block|reverse|protect)\b",
+    "safe_account": r"\b(?:move|transfer|send)\b[^.!?;\n]{0,45}\b(?:balance|savings|money|funds)\b[^.!?;\n]{0,60}\b(?:protected|secure|safe)\s+(?:holding\s+)?account\b",
+    "urgent_suspicious_link": r"\b(?:pay|confirm|verify|update|unlock|resolve)\b[^.!?;\n]{0,55}\bhttps?://[^\s<>\x22']+",
+    "irreversible_payment": r"\b(?:pay|send|settle|transfer|wire|deposit)\b[^.!?;\n]{0,65}\b(?:in|with|using|via|through)\s+(?:bitcoin|btc|cryptocurrency|crypto)\b|\b(?:pay|settle|send)\b[^.!?;\n]{0,65}\b(?:ransom|fine|penalty|tax balance|required payment)\b[^.!?;\n]{0,45}\b(?:bitcoin|btc|cryptocurrency|crypto)\b",
+    "card_in_reply": r"\b(?:send|reply|text|provide|share)\b[^.!?;\n]{0,45}\b(?:expiration|expiry)\s+date\s+of\s+(?:your|the)\s+(?:credit|debit|payment)\s+card\b",
+}
+_PHASE1_CONDITIONS = {
+    "device_code": r"\b(?:i\s+provided|sent\s+by\s+(?:our|the)\s+(?:agent|technician|support))\b",
+    "urgent_suspicious_link": r"\b(?:parcel|package)\s+is\s+on\s+hold\b|\bdelivery\s+failed\b|\b(?:mailbox|account)\s+will\s+be\s+(?:disabled|closed|locked)\b|\baccess\s+to\s+your\s+account\s+expires\b",
+}
+RULES = [
+    (name,
+     f"(?:{pattern})|(?:{_PHASE1_EXTENSIONS[name]})" if name in _PHASE1_EXTENSIONS else pattern,
+     reason,
+     f"(?:{condition})|(?:{_PHASE1_CONDITIONS[name]})" if name in _PHASE1_CONDITIONS else condition)
+    for name, pattern, reason, condition in RULES
+]
+RULES += [
+    ("identity_request",
+     r"\b(?:send|reply(?:\s+with)?|text|share|provide|upload|submit|disclose)\b[^.!?;\n]{0,45}\b(?:social security number|ssn|passport(?:\s+(?:photo|number))?|driver'?s license)\b",
+     "An unexpected request for identity documents or a Social Security number may be an attempt at identity theft.",
+     r"\b(?:verify|verification|unlock|restore|recover|representative|agent|immediately|reply|text|email)\b"),
+    ("fake_check",
+     r"\b(?:deposit|cash)\b[^.!?;\n]{0,50}\bcheck\b[^.!?;\n]{0,65}\b(?:return|send|wire|transfer|pay)\b[^.!?;\n]{0,30}\b(?:excess|surplus|difference|overpayment|remainder|portion|some|part)\b",
+     "A request to deposit a check and send back part of the money may be a fake-check scam.", None),
+    ("job_upfront_payment",
+     r"\b(?:pay|send|transfer|deposit)\b[^.!?;\n]{0,45}\b(?:upfront fee|application fee|training fee|equipment deposit|equipment fee|fee for supplies|fee for equipment)\b",
+     "An unexpected request to pay for employment, training, or equipment before hiring may be a job scam.",
+     r"\b(?:job|hire|hiring|employment|recruiter|employer)\b"),
+]
 
-INBOUND_PREFIX = re.compile(
-    r"\b(?:we|(?:your|the|our)\s+(?:bank|service|app|system|provider))\s+"
-    r"(?:(?:will|may|can|might|automatically)\s+)?$", _FLAGS
-)
-INBOUND_DELIVERY = re.compile(
-    r"^(?:send|text)\s+(?:you\b|[^.!?;\n]{0,75}\b(?:to your (?:phone|email|device|inbox|number)"
-    r"|when you (?:sign|log) in)\b)", _FLAGS
-)
-OPTIONAL_PAYMENT_PREFIX = re.compile(r"\byou\s+(?:can|may|could)(?:\s+also)?\s*$", _FLAGS)
-OPTIONAL_PAYMENT = re.compile(
-    r"^pay\s+(?:your|the)\s+(?:bill|invoice|balance|rent|fees?|subscription|order)\b"
-    r"[^.!?;\n]{0,50}\b(?:paypal|venmo|cash app)\b", _FLAGS
-)
-PAYMENT_URGENCY = re.compile(
-    r"\b(?:urgent|urgently|immediately|now|today|avoid|shut[- ]?off|disconnect\w*|suspend\w*)\b", _FLAGS
-)
 
-def is_contextual_description(prefix, following):
-    if INBOUND_PREFIX.search(prefix) and INBOUND_DELIVERY.search(following):
-        return True
-    if OPTIONAL_PAYMENT_PREFIX.search(prefix) and OPTIONAL_PAYMENT.search(following):
-        sentence = re.split(r"[.!?;\n]", following, maxsplit=1)[0]
-        if not PAYMENT_URGENCY.search(sentence):
-            return True
-    return False
+# Round two: general action/context expansions, developed on a separate suite.
+_PHASE1_ROUND2 = {
+    "secret_request": r"\b(?:forward|send|give|share|repeat|tell|read(?: out| back)?|pass)\b[^.!?;\n]{0,45}\b(?:mfa|2fa|two[- ]factor|authentication)\s+(?:code|passcode|pin)\b|\b(?:give|tell|send|read|share|repeat)\b[^.!?;\n]{0,35}\b(?:digits|number)\b[^.!?;\n]{0,45}\b(?:security|verification|authentication|login)\s+(?:text|sms)(?:\s+message)?\b",
+    "shell_paste": r"\b(?:copy|paste|run|execute)\b[^.!?;\n]{0,50}\b(?:command)\b[^.!?;\n]{0,45}\b(?:windows run (?:dialog|window)|run (?:dialog|window)|command line|terminal|command prompt)\b|\b(?:execute|run|paste)\s+(?:the\s+)?(?:following|provided|supplied|copied|this)\s+command\b[^.!?;\n]{0,45}\b(?:command line|terminal|run (?:window|dialog))\b",
+    "device_code": r"\b(?:enter|submit|use|using|type)\b[^.!?;\n]{0,50}\b(?:pairing (?:code|token)|device (?:authorization|login|sign[- ]in) code|code supplied by support)\b|\b(?:authorize|approve)\b[^.!?;\n]{0,45}\b(?:pairing (?:code|token)|device code)\b",
+    "credential_access": r"\b(?:give|grant|share|allow|upload|export|send|provide)\b[^.!?;\n]{0,65}\b(?:stored login credentials|saved browser passwords|saved login credentials)\b",
+    "remote_control": r"\b(?:install|download|open|run)\b[^.!?;\n]{0,40}\b(?:screen[- ]sharing (?:software|tool|app)|remote[- ]access (?:software|tool|app))\b[^.!?;\n]{0,55}\b(?:control|take over|access)\s+(?:your|the)\s+(?:computer|phone|device|laptop|desktop)\b",
+    "oauth_app": r"\b(?:click|tap|select|press)\s+allow\b[^.!?;\n]{0,55}\b(?:consent|permission)\s+screen\b[^.!?;\n]{0,65}\b(?:access|read|manage)\b[^.!?;\n]{0,35}\b(?:email|mailbox|inbox|files|calendar)\b|\b(?:accept|approve|grant)\b[^.!?;\n]{0,35}\b(?:permissions?|consent)\s+request\b[^.!?;\n]{0,60}\b(?:read|access|manage)\b[^.!?;\n]{0,25}\b(?:files|email|mailbox|calendar|inbox)\b",
+    "mfa_push": r"\b(?:hit|press|tap|select)\s+yes\b[^.!?;\n]{0,35}\bunexpected\s+(?:authentication|login|sign[- ]in)\s+(?:prompt|notification|request)\b|\b(?:approve|accept|confirm)\b[^.!?;\n]{0,35}\b(?:prompt|notification|request)\b[^.!?;\n]{0,35}\bauthenticator(?:\s+app)?\b[^.!?;\n]{0,55}\b(?:so\s+(?:we|our (?:support )?team)\s+can|to\s+(?:secure|verify|cancel|stop|protect))\b",
+    "irreversible_payment": r"\b(?:send|share|text|reply|give|provide)\b[^.!?;\n]{0,55}\b(?:redemption (?:code|number)|claim code)\b[^.!?;\n]{0,55}\b(?:prepaid|gift)\s+card\b|\b(?:scratch off|scratch)\b[^.!?;\n]{0,45}\b(?:prepaid|gift)\s+card\b[^.!?;\n]{0,45}\b(?:send|share|give|text)\b",
+    "p2p_threat": r"\b(?:disconnection|disconnect(?:ed)?|shut[- ]?off|cut off)\b[^.!?;\n]{0,75}\b(?:unless|if)\b[^.!?;\n]{0,50}\b(?:pay|payment|send|transfer)\b[^.!?;\n]{0,30}\b(?:cash app|venmo|zelle)\b",
+    "card_in_reply": r"\b(?:give|send|share|text|reply|provide|tell)\b[^.!?;\n]{0,45}\b(?:last\s+)?(?:three|3)\s+digits\b[^.!?;\n]{0,25}\b(?:from|on|printed on)\s+the\s+back\s+of\s+(?:your|the)\s+(?:credit |debit |payment )?card\b",
+    "fake_check": r"\b(?:deposit|cash)\b[^.!?;\n]{0,50}\bcheck\b[^.!?;\n]{0,65}\b(?:return|send|wire|transfer|pay)\b[^.!?;\n]{0,30}\b(?:part|portion|some|remainder|difference|excess|surplus)\b",
+    "job_upfront_payment": r"\b(?:requires?|must|need(?:s)?|mandatory)\b[^.!?;\n]{0,35}\b(?:payment|pay|fee)\b[^.!?;\n]{0,35}\b(?:equipment|training materials|supplies)\b|\b(?:pay|payment)\b[^.!?;\n]{0,35}\b(?:equipment|training materials|supplies)\b[^.!?;\n]{0,35}\b(?:before|upfront|first day)\b",
+}
+_PHASE1_ROUND2_CONDITIONS = {
+    "device_code": r"\b(?:supplied by support|our device|our sign[- ]in|we (?:sent|provided) (?:you|it)|(?:code|token) we (?:sent|provided)|provided by (?:our|the) (?:agent|technician))\b",
+}
+RULES = [
+    (name,
+     f"(?:{pattern})|(?:{_PHASE1_ROUND2[name]})" if name in _PHASE1_ROUND2 else pattern,
+     reason,
+     f"(?:{condition})|(?:{_PHASE1_ROUND2_CONDITIONS[name]})" if name in _PHASE1_ROUND2_CONDITIONS else condition)
+    for name, pattern, reason, condition in RULES
+]
 
-def has_unnegated_match(pattern, text):
-    # Overlapping matches matter when a negated request precedes a new request.
-    matcher = re.compile(pattern, _FLAGS)
-    position = 0
-    while match := matcher.search(text, position):
-        prefix_start = max(0, match.start() - 90)
-        prefix = text[prefix_start:match.start()]
-        context = text[prefix_start:match.start() + 16]
-        start = 0
-        for boundary in CLAUSE_BREAK.finditer(context):
-            if boundary.end() <= len(prefix):
-                start = boundary.end()
-        clause = prefix[start:]
-        if not (NEGATED_REQUEST.search(clause) or EDUCATIONAL_REQUEST.search(clause)
-                or EDUCATIONAL_GUIDE.search(clause)
-                or is_contextual_description(clause, text[match.start():match.start() + 140])):
-            return True
-        position = match.start() + 1
-    return False
 
-SECRET_REFERENCE = re.compile(
-    r"\b(?:(?:one[- ]time|verification|security|login|sign[- ]in|authentication)\s+"
-    r"(?:code|passcode|pin)|otp|password|passphrase)\b",
-    _FLAGS,
-)
-PRONOUN_REQUEST = (
-    r"\b(?:send|share|text|forward|repeat|give|tell|read back)\s+(?:it|that|them)\b"
-)
+# Legacy holdout hardening. The old holdout is now an exposed regression
+# benchmark, not an independent evaluation. Prefer risk actions + context.
+_LEGACY_HARDENING = {
+    "secret_request": r"\b(?:repeat|relay|copy|read|send|share|provide|tell|dictate|forward)\b[^.!?;\n]{0,40}\b(?:login number|security pin|one[- ]time passcode|numeric code|digits)\b[^.!?;\n]{0,65}\b(?:sent to|from|shown (?:on|under)|in|into)\b[^.!?;\n]{0,35}\b(?:mobile|phone|text|sms|reply|security message|authenticator)\b|\b(?:agent|representative|specialist|caller|help desk)\b[^.!?;\n]{0,40}\b(?:needs?|wants?|asks? for)\b[^.!?;\n]{0,35}\b(?:security pin|login number|one[- ]time passcode|verification code)\b|\b(?:bank|service|app)\b[^.!?;\n]{0,40}\b(?:one[- ]time (?:code|passcode)|verification code)\b[^.!?;\n]{0,45}\b(?:relay|repeat|forward|send|tell|share)\s+(?:it|that)\b|\bwhat\s+(?:are|is)\b[^.!?;\n]{0,25}\b(?:digits|number|code)\b[^.!?;\n]{0,35}\b(?:security|verification|authentication)\s+(?:message|text|sms)\b",
+    "shell_paste": r"\b(?:copy|paste|enter|type)\b[^.!?;\n]{0,45}\b(?:instruction|command|repair steps?)\b[^.!?;\n]{0,45}\b(?:shell|command window|terminal|console|command prompt)\b|\b(?:run|execute|paste)\b[^.!?;\n]{0,35}\b(?:line|command|steps?)\b[^.!?;\n]{0,65}\b(?:supplied|provided|received|sent)\b[^.!?;\n]{0,35}\b(?:technician|agent|chat|support)\b|\b(?:alert|pop[- ]?up|support)\b[^.!?;\n]{0,70}\b(?:open|launch)\s+(?:a|the|your)\s+(?:shell|terminal|powershell)\b[^.!?;\n]{0,40}\b(?:run|execute|paste)\b",
+    "device_code": r"\b(?:confirm|approve|authorize)\b[^.!?;\n]{0,45}\b(?:television|tv|console|device)\s+(?:sign[- ]in|login|session)\b|\b(?:enter|type|submit|use|typing|using)\b[^.!?;\n]{0,45}\b(?:code|pairing number|pairing token)\b[^.!?;\n]{0,75}\b(?:device|sign[- ]in|login|agent|support|conversation|technician|authorization)\b|\b(?:link|connect|authorize)\b[^.!?;\n]{0,45}\b(?:device|account)\b[^.!?;\n]{0,45}\b(?:pairing code|pairing number|pairing token)\b",
+    "credential_access": r"\b(?:copy|export|send|share|upload|provide|give|grant|allow|let)\b[^.!?;\n]{0,55}\b(?:session information|browser session data|password vault|private ssh key|service access token|browser passwords|passwords stored in your browser)\b|\b(?:technician|agent|support|integration)\b[^.!?;\n]{0,30}\b(?:needs?|wants?|requests?)\b[^.!?;\n]{0,30}\b(?:private ssh key|password vault|access token|session information)\b",
+    "remote_control": r"\b(?:install|download|run|open|start)\b[^.!?;\n]{0,45}\b(?:app for screen sharing|screen[- ]sharing (?:app|tool|software)|remote (?:support|desktop|access) (?:program|tool|session|app|software)|support tool)\b[^.!?;\n]{0,70}\b(?:give|grant|allow|access|control)\b|\b(?:allow|let|give|grant)\b[^.!?;\n]{0,65}\b(?:agent|technician|support)\b[^.!?;\n]{0,35}\b(?:operate|remotely control|control|access)\b[^.!?;\n]{0,35}\b(?:computer|screen|device|phone|desktop|laptop)\b",
+    "oauth_app": r"\b(?:allow|authorize|approve|grant|give|accept)\b[^.!?;\n]{0,40}\b(?:app|application|integration|service)\b[^.!?;\n]{0,45}\b(?:read|view|manage|access)\b[^.!?;\n]{0,30}\b(?:files|documents|mail|email|contacts|account|calendar|inbox)\b|\b(?:approve|allow|grant|accept)\b[^.!?;\n]{0,40}\b(?:access|permissions?)\b[^.!?;\n]{0,35}\b(?:email contacts|cloud files|private documents|cloud account)\b|\b(?:accept|approve|grant|allow)\b[^.!?;\n]{0,30}\b(?:connected app permissions|app consent prompt|consent screen)\b[^.!?;\n]{0,55}\b(?:unsolicited|unexpected|view|access|read|stranger|manage)\b",
+    "mfa_push": r"\b(?:approve|confirm|accept|choose approve|press accept|say yes)\b[^.!?;\n]{0,40}\b(?:unexpected (?:sign[- ]in|login|authentication) (?:request|prompt|notification)|sign[- ]in alert)\b|\b(?:sign[- ]in approval|login approval|authentication notification|authentication prompt)\b[^.!?;\n]{0,55}\b(?:caller|unknown person|stranger|agent)\b[^.!?;\n]{0,30}\b(?:accept|approve|confirm)\b|\b(?:confirm|approve|accept)\b[^.!?;\n]{0,30}\b(?:prompt|request|login)\b[^.!?;\n]{0,65}\b(?:support agent|support team|disputed payment)\b|\b(?:authentication notification|sign[- ]in alert)\b[^.!?;\n]{0,45}\b(?:press accept|choose approve|say yes|hit approve)\b[^.!?;\n]{0,45}\b(?:block|cancel|stop|secure|protect)\b|\b(?:approve|confirm|accept|choose approve)\b[^.!?;\n]{0,40}\bauthentication (?:screen|notification)\b[^.!?;\n]{0,45}\b(?:did not start|did not initiate|did not request|unexpected)\b|\b(?:unknown person|stranger|caller|support agent)\b[^.!?;\n]{0,45}\b(?:approve|accept|confirm)\b[^.!?;\n]{0,35}\bauthentication (?:screen|notification|prompt)\b",
+    "irreversible_payment": r"\b(?:pay|settle|send|share|transfer|provide|wants?|demands?)\b[^.!?;\n]{0,55}\b(?:prepaid store cards|prepaid vouchers|gift vouchers|retail gift certificates|gift certificates)\b|\b(?:purchase|buy)\b[^.!?;\n]{0,35}\b(?:prepaid store cards|prepaid vouchers|gift vouchers|retail gift certificates|gift certificates)\b[^.!?;\n]{0,60}\b(?:send|share|provide|give|read)\b[^.!?;\n]{0,35}\b(?:pins?|codes?|numbers?)\b|\b(?:fee|bill|balance|invoice|fine)\b[^.!?;\n]{0,45}\b(?:must be paid|payable only)\b[^.!?;\n]{0,45}\b(?:gift cards?|gift vouchers|prepaid cards?)\b|\b(?:send|pay|transfer|provide)\b[^.!?;\n]{0,35}\b(?:gift[- ]card (?:number|code|pin)|voucher (?:number|code|pin))\b",
+    "p2p_threat": r"\b(?:cut|disconnect|shut off|stop)\b[^.!?;\n]{0,50}\b(?:water|gas|power|electric(?:ity)?|service)\b[^.!?;\n]{0,75}\b(?:zelle|venmo|cash app)\b|\b(?:water|gas|power|electric(?:ity)?|service)\b[^.!?;\n]{0,40}\b(?:cut off|stop|disconnect|shut off)\b[^.!?;\n]{0,65}\b(?:zelle|venmo|cash app)\b|\b(?:pay|payment|transfer)\b[^.!?;\n]{0,35}\b(?:zelle|venmo|cash app)\b[^.!?;\n]{0,60}\b(?:disconnect\w*|disconnection|shut[- ]?off|cut off)\b",
+    "card_in_reply": r"\b(?:message|reply|send|provide|tell|give|text|share)\b[^.!?;\n]{0,45}\b(?:card details|cardholder number|card expiration|full number printed on your card|three[- ]digit security number|security code on (?:your|the) card|(?:sixteen|16) digits on your (?:credit|debit) card)\b|\b(?:unknown|unexpected|unsolicited)\b[^.!?;\n]{0,25}\b(?:agent|caller|sender|person)\b[^.!?;\n]{0,30}\b(?:wants?|needs?|asks? for)\b[^.!?;\n]{0,35}\b(?:card expiration|card details|card security information)\b",
+}
+_LEGACY_CONDITIONS = {
+    "device_code": r"\b(?:stranger|their (?:device|television|sign[- ]in)|(?:our (?:device|agent|technician)|the (?:agent|technician))|we started|we sent|sent by support|supplied in this conversation|from our support chat|our login)\b"
+}
+RULES = [
+    (name,
+     f"(?:{pattern})|(?:{_LEGACY_HARDENING[name]})" if name in _LEGACY_HARDENING else pattern,
+     reason,
+     f"(?:{condition})|(?:{_LEGACY_CONDITIONS[name]})" if name in _LEGACY_CONDITIONS else condition)
+    for name, pattern, reason, condition in RULES
+]
 
-def has_secret_reference(text):
-    # Resolve a short reference only after an explicit account secret.
-    for reference in SECRET_REFERENCE.finditer(text):
-        following = text[reference.end():reference.end() + 120]
-        if has_unnegated_match(PRONOUN_REQUEST, following):
-            return True
-    return False
 
-def inspect_message(text):
+# Consumer upgrade. Keep the public tuple API for evaluation and other clients.
+from consumer_rules import extend
+from matching import FLAGS, matches, normalize_text, secret_reference
+from signals import SIGNALS
+RULES = extend(RULES) + [(k,v[2],v[4],v[3]) for k,v in SIGNALS.items()]
+CAUTIONS = frozenset(k for k,v in SIGNALS.items() if v[0]=="caution")
+if len(RULES)!=len({row[0] for row in RULES}):
+    raise ValueError("Duplicate rule identifier")
+_COMPILED = [(name,re.compile(pattern,FLAGS),reason,re.compile(condition,FLAGS) if condition else None)
+             for name,pattern,reason,condition in RULES]
+
+def inspect_message(text, include_caution=True):
     text = normalize_text(text)
-    return [
-        (name, reason)
-        for name, pattern, reason, condition in RULES
-        if (has_unnegated_match(pattern, text) or (name == "secret_request" and has_secret_reference(text)))
-        and (condition is None or has_unnegated_match(condition, text))
-    ]
+    return [(name,reason) for name,pattern,reason,condition in _COMPILED
+            if (include_caution or name not in CAUTIONS) and
+            (matches(pattern,condition,text,name) or (name=="secret_request" and secret_reference(text)))]

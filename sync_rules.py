@@ -2,7 +2,9 @@
 import argparse
 import json
 from pathlib import Path
-from rules import RULES
+from rules import RULES, CAUTIONS
+from matching import CONTEXT, LOOKALIKES
+from signals import SIGNALS
 
 ROOT = Path(__file__).resolve().parent
 BEGIN = "    // BEGIN OFFLINE ENGINE"
@@ -21,6 +23,8 @@ def render_engine():
         entries.append(
             "      {\n"
             "        name: " + encode(name) + ",\n"
+            "        severity: " + encode("caution" if name in CAUTIONS else "warning") + ",\n"
+            "        label: " + encode(SIGNALS[name][1] if name in SIGNALS else None) + ",\n"
             "        pattern: " + js_pattern + ",\n"
             "        reason: " + encode(reason) + ",\n"
             "        action: " + encode(actions[name]) + ",\n"
@@ -30,6 +34,7 @@ def render_engine():
     template = (ROOT / "offline_engine_template.js").read_text(encoding="utf-8")
     if template.count("__ENTRIES__") != 1:
         raise ValueError("Engine template must contain one entries placeholder")
+    template = template.replace("__CONTEXT__", encode(CONTEXT)).replace("__LOOKALIKES__", encode(LOOKALIKES))
     return template.replace("__ENTRIES__", ",\n".join(entries)).rstrip()
 
 

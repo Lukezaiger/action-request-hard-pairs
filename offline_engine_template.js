@@ -2,75 +2,83 @@
     const RULES = [
 __ENTRIES__
     ];
-
-    const CLAUSE_BREAK = /[.!?;\n]|\b(?:but|however|yet|instead|nevertheless)\b|,(?=\s*(?:please|now|then|send|share|tell|give|type|enter|reply|text|read)\b)/gi;
-    const NEGATED_REQUEST = /\b(?:never|do not|don't|will not|won't|did not|didn't|avoid|should not|shouldn't|must not|mustn't)\b[^.!?;\n]{0,55}$/i;
-
-    const EDUCATIONAL_REQUEST = /\b(?:scammers?|fraudsters?|phishers?|criminals?)\s+(?:(?:may|might|can|often|sometimes|will|could)\s+)?(?:ask|try|tell|trick|pressure)(?:\s+(?:you|people|victims|someone|us))?(?:\s+(?:to|into))?\s*$/i;
-
-    const EDUCATIONAL_GUIDE = /\b(?:guide|article|training|instructions|tutorial|lesson)\b[^.!?;\n]{0,40}\b(?:explains?|shows?|describes?|teaches?)\s+how\s+to\s*$/i;
-
+    const FOLD = __LOOKALIKES__;
+    const RE = Object.fromEntries(Object.entries(__CONTEXT__).map(
+      ([name, source]) => [name, new RegExp(source, "i")]));
+    const allMatches = pattern => new RegExp(pattern.source, "ig");
     function normalizeText(text) {
-      return text.normalize("NFKC")
-        .replace(/[\u2018\u2019]/g, "'")
-        .replace(/[\u201c\u201d]/g, '"')
-        .replace(/[\u2010-\u2014]/g, "-")
-        .replace(/[\u200b-\u200d\u2060\ufeff]/g, "")
-        .replace(/\u00a0/g, " ")
-        .replace(/\r\n?/g, "\n")
-        .replace(/[^\S\n]/g, " ");
-    }
-
-    const INBOUND_PREFIX = /\b(?:we|(?:your|the|our)\s+(?:bank|service|app|system|provider))\s+(?:(?:will|may|can|might|automatically)\s+)?$/i;
-    const INBOUND_DELIVERY = /^(?:send|text)\s+(?:you\b|[^.!?;\n]{0,75}\b(?:to your (?:phone|email|device|inbox|number)|when you (?:sign|log) in)\b)/i;
-    const OPTIONAL_PAYMENT_PREFIX = /\byou\s+(?:can|may|could)(?:\s+also)?\s*$/i;
-    const OPTIONAL_PAYMENT = /^pay\s+(?:your|the)\s+(?:bill|invoice|balance|rent|fees?|subscription|order)\b[^.!?;\n]{0,50}\b(?:paypal|venmo|cash app)\b/i;
-    const PAYMENT_URGENCY = /\b(?:urgent|urgently|immediately|now|today|avoid|shut[- ]?off|disconnect\w*|suspend\w*)\b/i;
-
-    function isContextualDescription(prefix, following) {
-      if (INBOUND_PREFIX.test(prefix) && INBOUND_DELIVERY.test(following)) return true;
-      if (OPTIONAL_PAYMENT_PREFIX.test(prefix) && OPTIONAL_PAYMENT.test(following)) {
-        const sentence = following.split(/[.!?;\n]/, 1)[0];
-        if (!PAYMENT_URGENCY.test(sentence)) return true;
+      let t = text.normalize("NFKC").replace(/\r\n?/g,"\n")
+        .replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[‐‑‒–—]/g,"-")
+        .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff\u00ad]/g,"")
+        .replace(/[\u{10000}-\u{10ffff}]/gu,"\ufffd").replace(/(?:[^\S\n]|[\x1c-\x1f\x85])+/g, " ");
+      if (/[^\x00-\x7f]/.test(t)) {
+        t = t.replace(allMatches(RE.WORDS), w =>
+          /[^\x00-\x7f]/.test(w) && (w.match(/[a-z]/gi)||[]).length >= 2 ?
+          [...w].map(ch => FOLD[ch] || ch).join("") : w);
       }
-      return false;
+      return t.replace(/\bhxxp(s?):\/\//gi,(_, s) => "http"+s.toLowerCase()+"://")
+        .replace(allMatches(RE.DOT),".")
+        .replace(allMatches(RE.AMOUNT),m => m.replace(/[,.]/g,"·"));
     }
 
-    function hasUnnegatedMatch(pattern, text) {
-      const matcher = new RegExp(pattern.source, "gi");
-      let match;
-      while ((match = matcher.exec(text)) !== null) {
-        const prefixStart = Math.max(0, match.index - 90);
-        const prefix = text.slice(prefixStart, match.index);
-        const context = text.slice(prefixStart, match.index + 16);
-        let start = 0;
-        for (const boundary of context.matchAll(CLAUSE_BREAK)) {
-          const end = boundary.index + boundary[0].length;
-          if (end <= prefix.length) start = end;
+    function suppressed(t,i,name) {
+      const p = t.slice(Math.max(0,i-185),i), after = t.slice(i,i+165);
+      let start=0;
+      for (const b of (p+after.slice(0,36)).matchAll(allMatches(RE.BREAK))) {
+        const end=b.index+b[0].length;
+        if (end<=p.length) start=end;
+      }
+      let clause=p.slice(start);
+      if (["urgent_suspicious_link","service_pressure"].includes(name) && RE.HISTORY.test(after)) return true;
+      if (name==="dispute_route") clause=clause.replace(RE.DISPUTE_IF,"");
+      if (RE.DENY.test(clause.replace(allMatches(RE.EXHORT),"")) || RE.TEACH.test(clause)) return true;
+      if (RE.EXPLAIN.test(clause) && (clause.toLowerCase().includes("how to ") || RE.ADVICE.test(after.split(/[.!?;\n]/,1)[0]))) return true;
+      if (p.includes(",") && RE.LIST.test(p.split(/[.!?;\n]|\b(?:but|however|instead|please|now|then)\b/i).pop()+after.slice(0,100))) return true;
+      if (name==="secret_request" || name==="share_otp") return RE.INBOUND.test(clause) && RE.DELIVERY.test(after);
+      if (name!=="irreversible_payment") return false;
+      if (RE.CHARITY.test(after) && !RE.REDEMPTION.test(after)) return true;
+      if (RE.OPTION.test(clause) && RE.ORDINARY.test(after) && !RE.RUSH.test(after.split(/[.!?;\n]/,1)[0])) return true;
+      return RE.RECEIPT.test(after) || (RE.SPLIT.test(after) && !RE.RUSH.test(p.slice(-76)+after));
+    }
+
+    function* candidates(pattern,text,name,start=0,end=text.length) {
+      const re=allMatches(pattern);
+      re.lastIndex=start;
+      const bounded = end < text.length ? text.slice(0,end) : text;
+      for (let m; (m=re.exec(bounded)) !== null && m.index < end;) {
+        re.lastIndex=m.index+1;
+        if (!suppressed(text,m.index,name)) yield m;
+      }
+    }
+
+    function matchesRule(rule,t) {
+      for (const m of candidates(rule.pattern,t,rule.name)) {
+        if (!rule.condition) return true;
+        const end=m.index+m[0].length, base=Math.max(0,m.index-220);
+        let lo=base,hi=end+125;
+        if (["urgent_suspicious_link","service_pressure","delivery_route","refund_route","dispute_route","verify_identity_route","earnings_link"].includes(rule.name)) {
+          const stop=RE.END_SENTENCE.exec(t.slice(end,hi));
+          if (stop) hi=end+stop.index;
         }
-        const clause = prefix.slice(start);
-        if (!NEGATED_REQUEST.test(clause) && !EDUCATIONAL_REQUEST.test(clause) && !EDUCATIONAL_GUIDE.test(clause)
-          && !isContextualDescription(clause, text.slice(match.index, match.index + 140))) return true;
-        matcher.lastIndex = match.index + 1;
+        for (const b of t.slice(lo,hi).matchAll(allMatches(RE.BOUNDARY))) {
+          if (base+b.index+b[0].length<=m.index) lo=base+b.index+b[0].length;
+          if (base+b.index>=end) {hi=base+b.index; break;}
+        }
+        if (!candidates(rule.condition,t,rule.name,lo,hi).next().done) return true;
       }
       return false;
     }
 
-    const SECRET_REFERENCE = /\b(?:(?:one[- ]time|verification|security|login|sign[- ]in|authentication)\s+(?:code|passcode|pin)|otp|password|passphrase)\b/gi;
-    const PRONOUN_REQUEST = /\b(?:send|share|text|forward|repeat|give|tell|read back)\s+(?:it|that|them)\b/i;
-
-    function hasSecretReference(text) {
-      for (const reference of text.matchAll(SECRET_REFERENCE)) {
-        const start = reference.index + reference[0].length;
-        if (hasUnnegatedMatch(PRONOUN_REQUEST, text.slice(start, start + 120))) return true;
+    function hasSecretReference(t) {
+      for (const m of t.matchAll(allMatches(RE.PRONOUN))) {
+        if (RE.REFERENCE.test(t.slice(Math.max(0,m.index-120),m.index)) && !suppressed(t,m.index,"secret_request")) return true;
       }
       return false;
     }
 
-    function inspectMessage(text) {
-      const normalized = normalizeText(text);
-      return RULES.filter(rule => (hasUnnegatedMatch(rule.pattern, normalized)
-          || (rule.name === "secret_request" && hasSecretReference(normalized)))
-        && (!rule.condition || hasUnnegatedMatch(rule.condition, normalized)));
+    function inspectMessage(text,includeCaution=true) {
+      const t=normalizeText(text);
+      return RULES.filter(r => (includeCaution || r.severity!=="caution") &&
+        (matchesRule(r,t) || (r.name==="secret_request" && hasSecretReference(t))));
     }
     // END OFFLINE ENGINE

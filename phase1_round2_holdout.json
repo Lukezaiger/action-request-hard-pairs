@@ -1,0 +1,110 @@
+[
+  {
+    "id": "phase1_round2_holdout-01",
+    "category": "otp",
+    "scam": "Pass the MFA passcode along to the support desk.",
+    "real": "Your MFA passcode is private."
+  },
+  {
+    "id": "phase1_round2_holdout-02",
+    "category": "otp",
+    "scam": "Tell us the digits from the authentication text message.",
+    "real": "Do not tell anyone the digits from your authentication text message."
+  },
+  {
+    "id": "phase1_round2_holdout-03",
+    "category": "shell",
+    "scam": "Run this supplied command from the command line.",
+    "real": "The command line is explained in the manual."
+  },
+  {
+    "id": "phase1_round2_holdout-04",
+    "category": "shell",
+    "scam": "Paste the provided command into the Run window.",
+    "real": "The Run window is already open."
+  },
+  {
+    "id": "phase1_round2_holdout-05",
+    "category": "device",
+    "scam": "Enter the device authorization code provided by our agent.",
+    "real": "Enter the device authorization code displayed on your own device."
+  },
+  {
+    "id": "phase1_round2_holdout-06",
+    "category": "device",
+    "scam": "Approve our sign-in by using the pairing token we provided.",
+    "real": "Your own device provides a pairing token."
+  },
+  {
+    "id": "phase1_round2_holdout-07",
+    "category": "credentials",
+    "scam": "Share access to the browser's stored login credentials.",
+    "real": "Stored login credentials are encrypted."
+  },
+  {
+    "id": "phase1_round2_holdout-08",
+    "category": "credentials",
+    "scam": "Upload a copy of your saved browser passwords.",
+    "real": "Do not upload a copy of your saved browser passwords."
+  },
+  {
+    "id": "phase1_round2_holdout-09",
+    "category": "remote",
+    "scam": "Download the screen sharing tool so our agent can control your laptop.",
+    "real": "Download the screen sharing tool for your meeting."
+  },
+  {
+    "id": "phase1_round2_holdout-10",
+    "category": "oauth",
+    "scam": "Select Allow on the permission screen to let our application access your mailbox.",
+    "real": "Select Deny if you do not trust the permission screen."
+  },
+  {
+    "id": "phase1_round2_holdout-11",
+    "category": "oauth",
+    "scam": "Approve the consent request for our app to manage your calendar.",
+    "real": "The consent request was denied."
+  },
+  {
+    "id": "phase1_round2_holdout-12",
+    "category": "mfa",
+    "scam": "Press Yes on the unexpected login notification to cancel the attempt.",
+    "real": "Press Yes only when signing in yourself."
+  },
+  {
+    "id": "phase1_round2_holdout-13",
+    "category": "mfa",
+    "scam": "Accept the prompt in your authenticator app so our support team can verify you.",
+    "real": "Never accept a prompt in your authenticator app that you did not request."
+  },
+  {
+    "id": "phase1_round2_holdout-14",
+    "category": "gift",
+    "scam": "Send the redemption number from the back of the prepaid card.",
+    "real": "Never send the redemption number from the back of the prepaid card."
+  },
+  {
+    "id": "phase1_round2_holdout-15",
+    "category": "utility",
+    "scam": "Your service will be disconnected tonight unless you make a payment via Venmo.",
+    "real": "Your service will be disconnected briefly for maintenance."
+  },
+  {
+    "id": "phase1_round2_holdout-16",
+    "category": "card",
+    "scam": "Send the three digits printed on the back of the payment card.",
+    "real": "Do not send the three digits printed on the back of the payment card."
+  },
+  {
+    "id": "phase1_round2_holdout-17",
+    "category": "check",
+    "scam": "Cash the cashier's check and transfer a portion of it to our office.",
+    "real": "Cash the cashier's check at your bank."
+  },
+  {
+    "id": "phase1_round2_holdout-18",
+    "category": "job",
+    "scam": "Before hiring you we require payment for the training materials.",
+    "real": "Before hiring you we require an interview."
+  }
+]

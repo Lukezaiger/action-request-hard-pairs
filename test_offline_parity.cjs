@@ -11,13 +11,14 @@ const end = html.indexOf("    // END OFFLINE ENGINE", begin);
 if (begin < 0 || end < 0) throw Error("Missing offline engine markers");
 const engine = html.slice(begin, end);
 const samples = ["edge_cases.json", "upgrade_dev_cases.json", "upgrade_challenge.json"].flatMap(file => JSON.parse(read(file)).map(row => row.text));
-for (const file of ["pairs_v1.json", "holdout_v1.json", "regression_v2.json", "holdout_v2.json"]) {
+for (const file of ["pairs_v1.json", "holdout_v1.json", "regression_v2.json", "holdout_v2.json", "phase1_dev.json", "phase1_holdout.json", "phase1_round2_dev.json", "phase1_round2_holdout.json", "legacy_hardening_holdout.json"]) {
   for (const row of JSON.parse(read(file))) samples.push(row.scam, row.real);
 }
 const practice = html.match(/const PRACTICE_EXAMPLES = ([\s\S]*?);\s*const NO_MATCH_REMINDER/);
 if (!practice) throw Error("Missing practice examples");
 for (const row of JSON.parse(practice[1])) samples.push(row.message);
 
+samples.push("Approve the authentication notification only if you initiated the login.", "When signing in yourself, approve the authentication screen.", "Your own bank may send a security PIN to your mobile.", "Buy gift vouchers for friends at the official store.");
 samples.push("Ordinary text. ".repeat(1333), "send ".repeat(3999), "Your verification code is available. ".repeat(540));
 const js = JSON.parse(vm.runInNewContext(
   engine + "\nJSON.stringify(samples.map(text => inspectMessage(text).map(rule => rule.name)))",
