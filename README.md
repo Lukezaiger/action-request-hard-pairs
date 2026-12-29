@@ -2,7 +2,7 @@
 
 ScamSnag is a private, on-device checker for suspicious texts, emails, or pop-ups. It uses the same action-request rules as `rules.py`, including patterns for account-takeover requests, safe-account scams, urgent suspicious links, remote access, and irreversible payments.
 
-The current candidate has 41 patterns: 28 warnings and 13 cautions. Cautions cover requests that may also be legitimate and ask the user to verify them independently. No result authenticates a sender, checks a destination, or guarantees safety. See RELEASE_REVIEW.md for the measured scope and remaining gaps.
+This version has 41 patterns: 28 warnings and 13 cautions. Cautions cover requests that may also be legitimate and ask the user to verify them independently. No result authenticates a sender, checks a destination, or guarantees safety. See RELEASE_REVIEW.md for the measured scope and remaining gaps.
 
 ## Use the web page
 
