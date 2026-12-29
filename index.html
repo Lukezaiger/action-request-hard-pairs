@@ -6,10 +6,11 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <meta name="application-name" content="ScamSnag">
   <meta name="apple-mobile-web-app-title" content="ScamSnag">
   <meta name="theme-color" content="#f6f4ec">
-  <title>ScamSnag</title>
+  <title>ScamSnag · SMS review preview</title>
   <style>
     /*
     Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-BY-SA-4.0 (practice examples & educational text).
@@ -52,7 +53,7 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
       border: 1px solid #bfcac0; border-radius: 11px; outline: none;
       background: #fff; color: var(--ink); font: inherit; font-size: 16px; line-height: 1.4;
     }
-    textarea::placeholder { color: #78867f; }
+    textarea::placeholder { color: #52635e; }
     textarea:focus-visible { border-color: var(--green); box-shadow: 0 0 0 3px #39795d2b; }
     .actions, .practice-nav { display: flex; gap: 6px; align-items: center; }
     button {
@@ -86,6 +87,7 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
     .result-idle { background: #f8faf6; color: var(--muted); }
     .result-idle p { margin: 4px 0; }
     .result.warning { border-color: #e4b75a; border-left: 5px solid var(--red); background: var(--yellow); }
+    .result.caution { border-left: 5px solid #805118; background: #fff8e9; }
     .result.safe { border-color: #cbd5e1; background: #f1f5f9; }
     .result-title { margin: 0 0 6px; font-size: 1rem; font-weight: 800; }
     .warning .result-title { color: var(--red); }
@@ -110,6 +112,12 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
       .panel { gap: 6px; }
       textarea { height: 75px; }
     }
+    @media (max-width: 319px) {
+      .heading, .actions, .practice-nav { flex-wrap: wrap; }
+      main { height: auto; min-height: 100vh; }
+      .result-shell { min-height: 150px; }
+      .practice-status { min-width: 42px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
@@ -119,7 +127,7 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
   <main>
     <header class="heading">
       <div><h1>ScamSnag</h1><p class="subtitle">Check suspicious messages privately.</p></div>
-      <span class="local-badge">Free · On device</span>
+      <span class="local-badge">Preview · On device</span>
     </header>
     <section class="panel" aria-label="Private message checker">
       <div class="input-area">
@@ -142,7 +150,7 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
         <div class="result-idle" id="result-idle"><h2 class="result-title">Check result</h2><p>Paste a message and tap Check message. Warning signs and next steps appear here.</p></div>
         <section class="result" id="result" aria-live="polite" aria-label="Check result" tabindex="0" hidden></section>
       </div>
-      <p class="privacy-note">Nothing is sent or saved. No warning does not prove safety.</p>
+      <p class="privacy-note">ScamSnag checks text on this device. It never sends or saves your message.</p>
     </section>
     <footer class="footer-notice">ScamSnag · Free &amp; open source forever · AGPL-3.0 / CC BY-SA-4.0</footer>
   </main>
@@ -157,6 +165,8 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
     const RULES = [
       {
         name: "share_otp",
+        severity: "warning",
+        label: null,
         pattern: new RegExp("\\b(?:read\\s+back|text(?!\\s+messages?\\b)|send|tell|give|repeat|dictate)\\b[^.!?\\n]{0,40}\\b(?:(?:one[- ]time|verification|security|login|sign[- ]in|authentication|authenticator|six[- ]digit|6[- ]digit)\\s+(?:code|pin|passcode))\\b", "i"),
         reason: "A caller or message asking you to repeat a one-time code may be trying to sign in as you.",
         action: "Do not share the code. Contact the service through its official app or a number you already trust; report account-access attempts to ic3.gov.",
@@ -164,159 +174,443 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
       },
       {
         name: "secret_request",
-        pattern: new RegExp("(?:\\b(?:send|share|tell|give|provide|repeat|forward|text(?!\\s+messages?\\b)|reply with|disclose|read\\s+back|dictate)\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,60}\\b(?:otp|(?:one[- ]time|verification|security|login|log[- ]in|sign[- ]in|authentication|authenticator|authentication app)\\s+(?:code|passcode|pin)|passcode|password|passphrase|pin)\\b|\\b(?:send|share|tell|give|provide|repeat|forward|text(?!\\s+messages?\\b)|reply with|disclose|read\\s+back|dictate)\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,35}\\b(?:six|6)[- ]digits?\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,45}\\b(?:texted|sent|received|authenticator|verification|login|sign[- ]in|security)\\b|\\b(?:what(?:'s| is)|tell me)\\s+(?:your|the)\\s+(?:code|number)\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,45}\\b(?:texted|sent|received|authenticator)\\b|\\b(?:enter|type)\\s+(?:your\\s+)?(?:password|passphrase)\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,40}\\b(?:to (?:verify|unlock|restore|recover)|here|(?:at|on|into)\\s+(?:this|our|the following)\\s+(?:link|site|page|form|portal|website))\\b|\\b(?:send|share|tell|give|text(?!\\s+messages?\\b)|forward|repeat)\\b[^.!?;,\\n]{0,30}\\b(?:code|number)\\b[^.!?;,\\n]{0,30}\\b(?:you\\s+(?:just\\s+)?(?:received|got)|(?:we|i)\\s+(?:sent|texted)|(?:from|in)\\s+(?:your|the)\\s+(?:text|message|authenticator))\\b)|(?:\\b(?:read\\s+out|recite|pass\\s+along)\\b[^.!?;\\n]{0,45}\\b(?:(?:one[- ]time|verification|security|login|sign[- ]in|authentication|authenticator|six[- ]digit|6[- ]digit)\\s+(?:code|pin|passcode)|otp|password|passphrase)\\b|\\bwhat\\s+are\\s+(?:the|your)\\s+(?:six|6)[- ]digits?\\b[^.!?;\\n]{0,30}\\b(?:authenticator|verification|authentication|login)\\b)", "i"),
+        severity: "warning",
+        label: null,
+        pattern: new RegExp("(?:(?:(?:(?:(?:\\b(?:send|share|tell|give|provide|repeat|forward|text(?!\\s+messages?\\b)|reply with|disclose|read\\s+back|dictate)\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,60}\\b(?:otp|(?:one[- ]time|verification|security|login|log[- ]in|sign[- ]in|authentication|authenticator|authentication app)\\s+(?:code|passcode|pin)|passcode|password|passphrase|pin)\\b|\\b(?:send|share|tell|give|provide|repeat|forward|text(?!\\s+messages?\\b)|reply with|disclose|read\\s+back|dictate)\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,35}\\b(?:six|6)[- ]digits?\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,45}\\b(?:texted|sent|received|authenticator|verification|login|sign[- ]in|security)\\b|\\b(?:what(?:'s| is)|tell me)\\s+(?:your|the)\\s+(?:code|number)\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,45}\\b(?:texted|sent|received|authenticator)\\b|\\b(?:enter|type)\\s+(?:your\\s+)?(?:password|passphrase)\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,40}\\b(?:to (?:verify|unlock|restore|recover)|here|(?:at|on|into)\\s+(?:this|our|the following)\\s+(?:link|site|page|form|portal|website))\\b|\\b(?:send|share|tell|give|text(?!\\s+messages?\\b)|forward|repeat)\\b[^.!?;,\\n]{0,30}\\b(?:code|number)\\b[^.!?;,\\n]{0,30}\\b(?:you\\s+(?:just\\s+)?(?:received|got)|(?:we|i)\\s+(?:sent|texted)|(?:from|in)\\s+(?:your|the)\\s+(?:text|message|authenticator))\\b)|(?:\\b(?:read\\s+out|recite|pass\\s+along)\\b[^.!?;\\n]{0,45}\\b(?:(?:one[- ]time|verification|security|login|sign[- ]in|authentication|authenticator|six[- ]digit|6[- ]digit)\\s+(?:code|pin|passcode)|otp|password|passphrase)\\b|\\bwhat\\s+are\\s+(?:the|your)\\s+(?:six|6)[- ]digits?\\b[^.!?;\\n]{0,30}\\b(?:authenticator|verification|authentication|login)\\b))|(?:\\b(?:read(?:\\s+(?:me|out|back))?|forward|tell|send|repeat|share)\\b[^.!?;\\n]{0,45}\\b(?:code|confirmation number|verification number|number)\\b[^.!?;\\n]{0,45}\\b(?:login text|verification (?:sms|text)|authentication (?:sms|text)|(?:by|via|from)\\s+sms|you (?:got|received) by sms)\\b))|(?:\\b(?:forward|send|give|share|repeat|tell|read(?: out| back)?|pass)\\b[^.!?;\\n]{0,45}\\b(?:mfa|2fa|two[- ]factor|authentication)\\s+(?:code|passcode|pin)\\b|\\b(?:give|tell|send|read|share|repeat)\\b[^.!?;\\n]{0,35}\\b(?:digits|number)\\b[^.!?;\\n]{0,45}\\b(?:security|verification|authentication|login)\\s+(?:text|sms)(?:\\s+message)?\\b))|(?:\\b(?:repeat|relay|copy|read|send|share|provide|tell|dictate|forward)\\b[^.!?;\\n]{0,40}\\b(?:login number|security pin|one[- ]time passcode|numeric code|digits)\\b[^.!?;\\n]{0,65}\\b(?:sent to|from|shown (?:on|under)|in|into)\\b[^.!?;\\n]{0,35}\\b(?:mobile|phone|text|sms|reply|security message|authenticator)\\b|\\b(?:agent|representative|specialist|caller|help desk)\\b[^.!?;\\n]{0,40}\\b(?:needs?|wants?|asks? for)\\b[^.!?;\\n]{0,35}\\b(?:security pin|login number|one[- ]time passcode|verification code)\\b|\\b(?:bank|service|app)\\b[^.!?;\\n]{0,40}\\b(?:one[- ]time (?:code|passcode)|verification code)\\b[^.!?;\\n]{0,45}\\b(?:relay|repeat|forward|send|tell|share)\\s+(?:it|that)\\b|\\bwhat\\s+(?:are|is)\\b[^.!?;\\n]{0,25}\\b(?:digits|number|code)\\b[^.!?;\\n]{0,35}\\b(?:security|verification|authentication)\\s+(?:message|text|sms)\\b))|(?:\\b(?:send|give|tell|read|text|forward|share|repeat|relay)\\b[^.!?;\\n]{0,30}\\b(?:code|digits|number)\\b[^.!?;\\n]{0,28}\\b(?:(?:we|i) (?:just |recently )?(?:sent|texted|emailed)|you (?:just )?(?:got|received))\\b|\\b(?:reply|respond|forward|message (?:me|us)|email (?:me|us)|read (?:back|out|to|me|us)|relay)\\b[^.!?;,\\n]{0,58}\\b(?:verification|recovery|login|one[- ]time|security|access|confirmation|authentication|2fa|mfa) (?:code|pin|passcode)\\b|\\b(?:i|we|the (?:caller|agent)) (?:need|needs|require|requires|must have) (?:the|your) (?:login|verification|security|authentication|one[- ]time|recovery) (?:code|pin|passcode)\\b|\\bwhat (?:are|were) (?:the|your) (?:digits|numbers?)\\b[^.!?;\\n]{0,40}\\b(?:login|security|verification) (?:text|sms)\\b|\\b(?:with|need|require) your (?:pin|password|passcode|verification code)\\b[^!?\\n]{0,82}\\b(?:what (?:is it|is the code|is your pin)|tell me|share it|send it|read it)\\b)", "i"),
         reason: "An unsolicited request for a password, PIN, or one-time code can give someone access to your account.",
         action: "Do not send or repeat the secret. Open the official app yourself and change a password only there; report attempted account theft to ic3.gov.",
         condition: null
       },
       {
         name: "shell_paste",
-        pattern: new RegExp("\\b(?:paste|run|execute|enter|copy)\\b[^.!?\\n]{0,60}\\b(?:powershell|win\\+r|executionpolicy\\s+bypass|irm\\s+|base64\\s+-d|mshta\\.exe)\\b|\\b(?:powershell|win\\+r|executionpolicy\\s+bypass|irm\\s+|base64\\s+-d|mshta\\.exe)\\b[^.!?\\n]{0,60}\\b(?:paste|run|execute|enter|copy)\\b|\\b(?:curl|wget)\\b[^|\\n]{0,80}\\|\\s*(?:sh|bash|zsh)\\b", "i"),
+        severity: "warning",
+        label: null,
+        pattern: new RegExp("(?:(?:(?:(?:\\b(?:paste|run|execute|enter|copy)\\b[^.!?\\n]{0,60}\\b(?:powershell|win\\+r|executionpolicy\\s+bypass|irm\\s+|base64\\s+-d|mshta\\.exe)\\b|\\b(?:powershell|win\\+r|executionpolicy\\s+bypass|irm\\s+|base64\\s+-d|mshta\\.exe)\\b[^.!?\\n]{0,60}\\b(?:paste|run|execute|enter|copy)\\b|\\b(?:curl|wget)\\b[^|\\n]{0,80}\\|\\s*(?:sh|bash|zsh)\\b)|(?:\\b(?:paste|execute|run|copy)\\b[^.!?;\\n]{0,45}\\b(?:supplied|provided|following|copied|this|the)\\s+command\\b[^.!?;\\n]{0,45}\\b(?:terminal|console|command prompt)\\b|\\b(?:open|launch)\\s+(?:the\\s+)?(?:terminal|command prompt)\\b[^.!?;\\n]{0,45}\\b(?:execute|run|paste)\\b[^.!?;\\n]{0,35}\\bcommand\\b))|(?:\\b(?:copy|paste|run|execute)\\b[^.!?;\\n]{0,50}\\b(?:command)\\b[^.!?;\\n]{0,45}\\b(?:windows run (?:dialog|window)|run (?:dialog|window)|command line|terminal|command prompt)\\b|\\b(?:execute|run|paste)\\s+(?:the\\s+)?(?:following|provided|supplied|copied|this)\\s+command\\b[^.!?;\\n]{0,45}\\b(?:command line|terminal|run (?:window|dialog))\\b))|(?:\\b(?:copy|paste|enter|type)\\b[^.!?;\\n]{0,45}\\b(?:instruction|command|repair steps?)\\b[^.!?;\\n]{0,45}\\b(?:shell|command window|terminal|console|command prompt)\\b|\\b(?:run|execute|paste)\\b[^.!?;\\n]{0,35}\\b(?:line|command|steps?)\\b[^.!?;\\n]{0,65}\\b(?:supplied|provided|received|sent)\\b[^.!?;\\n]{0,35}\\b(?:technician|agent|chat|support)\\b|\\b(?:alert|pop[- ]?up|support)\\b[^.!?;\\n]{0,70}\\b(?:open|launch)\\s+(?:a|the|your)\\s+(?:shell|terminal|powershell)\\b[^.!?;\\n]{0,40}\\b(?:run|execute|paste)\\b))|(?:\\b(?:paste|run|execute|copy)\\b[^.!?;\\n]{0,35}\\b(?:terminal|shell|console) (?:command|instruction)\\b[^.!?;\\n]{0,65}\\b(?:pop[- ]?up|supplied|support|provided|technician|caller|verify|unlock)\\b)", "i"),
         reason: "A pop-up or unsolicited message asking you to run a command can install malware or expose account data.",
         action: "Do not run the command. Close the pop-up and contact the software maker through its official site; report a resulting loss at ReportFraud.ftc.gov.",
         condition: null
       },
       {
         name: "device_code",
-        pattern: new RegExp("\\b(?:enter|type|use|submit)\\s+(?:(?:the|this|my|our|a)\\s+)?(?:device\\s+|pairing\\s+)?(?:code|token)\\b[^.!?\\n]{0,35}\\b[a-z0-9]{3,5}-[a-z0-9]{2,5}\\b|\\b(?:device code|pairing token)\\s*[:=-]?\\s*[a-z0-9]{3,5}-[a-z0-9]{2,5}\\b", "i"),
+        severity: "warning",
+        label: null,
+        pattern: new RegExp("(?:(?:(?:(?:\\b(?:enter|type|use|submit)\\s+(?:(?:the|this|my|our|a)\\s+)?(?:device\\s+|pairing\\s+)?(?:code|token)\\b[^.!?\\n]{0,35}\\b[a-z0-9]{3,5}-[a-z0-9]{2,5}\\b|\\b(?:device code|pairing token)\\s*[:=-]?\\s*[a-z0-9]{3,5}-[a-z0-9]{2,5}\\b)|(?:\\b(?:use|submit|enter|type)\\b[^.!?;\\n]{0,35}\\bdevice\\s+(?:sign[- ]in|login|authorization)\\s+code\\b))|(?:\\b(?:enter|submit|use|using|type)\\b[^.!?;\\n]{0,50}\\b(?:pairing (?:code|token)|device (?:authorization|login|sign[- ]in) code|code supplied by support)\\b|\\b(?:authorize|approve)\\b[^.!?;\\n]{0,45}\\b(?:pairing (?:code|token)|device code)\\b))|(?:\\b(?:confirm|approve|authorize)\\b[^.!?;\\n]{0,45}\\b(?:television|tv|console|device)\\s+(?:sign[- ]in|login|session)\\b|\\b(?:enter|type|submit|use|typing|using)\\b[^.!?;\\n]{0,45}\\b(?:code|pairing number|pairing token)\\b[^.!?;\\n]{0,75}\\b(?:device|sign[- ]in|login|agent|support|conversation|technician|authorization)\\b|\\b(?:link|connect|authorize)\\b[^.!?;\\n]{0,45}\\b(?:device|account)\\b[^.!?;\\n]{0,45}\\b(?:pairing code|pairing number|pairing token)\\b))|(?:\\b(?:enter|type|submit|use)\\b[^.!?;\\n]{0,40}\\b(?:code|token|pin) (?:that )?(?:i|we|our agent) (?:just )?(?:sent|provided|gave|shared)\\b)", "i"),
         reason: "Entering a code supplied by someone else can authorize their sign-in to your account.",
         action: "Do not enter a code you did not request. Review account activity in the official app; report attempted account theft to ic3.gov.",
-        condition: new RegExp("\\b(?:for me|for us|my device|our device|my account|our account|(?:i|we)\\s+(?:sent|gave|shared|provided)|(?:sent|provided)\\s+by\\s+(?:me|us)|(?:support|agent|technician)\\s+(?:sent|gave|provided)|so\\s+(?:i|we)\\s+can\\s+(?:sync|refresh|connect|access|sign in)|(?:approve|authorize)\\s+(?:my|our)\\s+(?:connection|sign[- ]in|device|session))\\b", "i")
+        condition: new RegExp("(?:(?:(?:(?:\\b(?:for me|for us|my device|our device|my account|our account|(?:i|we)\\s+(?:sent|gave|shared|provided)|(?:sent|provided)\\s+by\\s+(?:me|us)|(?:support|agent|technician)\\s+(?:sent|gave|provided)|so\\s+(?:i|we)\\s+can\\s+(?:sync|refresh|connect|access|sign in)|(?:approve|authorize)\\s+(?:my|our)\\s+(?:connection|sign[- ]in|device|session))\\b)|(?:\\b(?:i\\s+provided|sent\\s+by\\s+(?:our|the)\\s+(?:agent|technician|support))\\b))|(?:\\b(?:supplied by support|our device|our sign[- ]in|we (?:sent|provided) (?:you|it)|(?:code|token) we (?:sent|provided)|provided by (?:our|the) (?:agent|technician))\\b))|(?:\\b(?:stranger|their (?:device|television|sign[- ]in)|(?:our (?:device|agent|technician)|the (?:agent|technician))|we started|we sent|sent by support|supplied in this conversation|from our support chat|our login)\\b))|(?:\\b(?:my session|our session|our agent|we supplied|i supplied|we texted|i texted)\\b)", "i")
       },
       {
         name: "credential_access",
-        pattern: new RegExp("(?:~/\\.ssh|\\b(?:read|access|upload|send|share|steal|collect|grant access to)\\b[^.!?\\n]{0,60}\\b(?:browser cookies|saved passwords|api keys|ssh keys)\\b)|(?:\\b(?:export|send|upload|share|allow|grant)\\b[^.!?;\\n]{0,55}\\b(?:browser session cookies|session cookies|session tokens|recovery keys)\\b)", "i"),
+        severity: "warning",
+        label: null,
+        pattern: new RegExp("(?:(?:(?:(?:(?:~/\\.ssh|\\b(?:read|access|upload|send|share|steal|collect|grant access to)\\b[^.!?\\n]{0,60}\\b(?:browser cookies|saved passwords|api keys|ssh keys)\\b)|(?:\\b(?:export|send|upload|share|allow|grant)\\b[^.!?;\\n]{0,55}\\b(?:browser session cookies|session cookies|session tokens|recovery keys)\\b))|(?:\\b(?:upload|send|share|export|provide|enter|type|submit)\\b[^.!?;\\n]{0,50}\\b(?:browser cookie file|(?:exported\\s+)?session token|(?:wallet\\s+)?recovery phrase|(?:twelve[- ]word|12[- ]word|24[- ]word)\\s+(?:recovery seed|seed phrase)|seed phrase)\\b))|(?:\\b(?:give|grant|share|allow|upload|export|send|provide)\\b[^.!?;\\n]{0,65}\\b(?:stored login credentials|saved browser passwords|saved login credentials)\\b))|(?:\\b(?:copy|export|send|share|upload|provide|give|grant|allow|let)\\b[^.!?;\\n]{0,55}\\b(?:session information|browser session data|password vault|private ssh key|service access token|browser passwords|passwords stored in your browser)\\b|\\b(?:technician|agent|support|integration)\\b[^.!?;\\n]{0,30}\\b(?:needs?|wants?|requests?)\\b[^.!?;\\n]{0,30}\\b(?:private ssh key|password vault|access token|session information)\\b))|(?:\\b(?:send|share|give|grant|upload|export|copy|provide|collect)\\b[^.!?;\\n]{0,60}\\b(?:ssh private keys?|private ssh keys?|browser sessions?|session cookies?|private (?:access|api) keys?|auth tokens?)\\b)", "i"),
         reason: "A script or plugin asking for saved credentials or keys could take over your accounts.",
         action: "Do not grant access or run the script. Remove the app if already installed and report credential theft to ic3.gov.",
         condition: null
       },
       {
         name: "remote_control",
-        pattern: new RegExp("(?:\\b(?:anydesk|teamviewer|ultraviewer|quick assist|screenconnect|rustdesk)\\b[^.!?\\n]{0,80}\\b(?:install|download|open|run|connect|share|send|code|id|session|access|control)\\b|\\b(?:install|download|open|run|connect|share|send)\\b[^.!?\\n]{0,60}\\b(?:anydesk|teamviewer|ultraviewer|quick assist|screenconnect|rustdesk)\\b|\\b(?:virus|infected|security alert|tech support|support desk|pop[- ]?up)\\b[^.!?\\n]{0,80}\\bcall\\b[^.!?\\n]{0,25}(?:\\+?\\d[\\d(). -]{7,}\\d)\\b)|(?:\\b(?:give|grant|allow)\\s+(?:me|us|our (?:support )?(?:agent|technician))\\s+(?:full\\s+)?(?:remote (?:access|control)|control of your (?:computer|device))\\b|\\b(?:start|open|begin|join)\\s+(?:a|the)\\s+remote[- ]access\\s+session\\b[^.!?;\\n]{0,45}\\b(?:for (?:me|us|our (?:support )?(?:agent|technician)))\\b)", "i"),
+        severity: "warning",
+        label: null,
+        pattern: new RegExp("(?:(?:(?:(?:(?:\\b(?:anydesk|teamviewer|ultraviewer|quick assist|screenconnect|rustdesk)\\b[^.!?\\n]{0,80}\\b(?:install|download|open|run|connect|share|send|code|id|session|access|control)\\b|\\b(?:install|download|open|run|connect|share|send)\\b[^.!?\\n]{0,60}\\b(?:anydesk|teamviewer|ultraviewer|quick assist|screenconnect|rustdesk)\\b|\\b(?:virus|infected|security alert|tech support|support desk|pop[- ]?up)\\b[^.!?\\n]{0,80}\\bcall\\b[^.!?\\n]{0,25}(?:\\+?\\d[\\d(). -]{7,}\\d)\\b)|(?:\\b(?:give|grant|allow)\\s+(?:me|us|our (?:support )?(?:agent|technician))\\s+(?:full\\s+)?(?:remote (?:access|control)|control of your (?:computer|device))\\b|\\b(?:start|open|begin|join)\\s+(?:a|the)\\s+remote[- ]access\\s+session\\b[^.!?;\\n]{0,45}\\b(?:for (?:me|us|our (?:support )?(?:agent|technician)))\\b))|(?:\\b(?:allow|let|give|grant)\\s+(?:our|the|your)\\s+(?:support\\s+)?(?:agent|technician|representative)\\b[^.!?;\\n]{0,35}\\b(?:take control|control|remote control|remote access)\\b[^.!?;\\n]{0,35}\\b(?:computer|phone|laptop|desktop|device)\\b))|(?:\\b(?:install|download|open|run)\\b[^.!?;\\n]{0,40}\\b(?:screen[- ]sharing (?:software|tool|app)|remote[- ]access (?:software|tool|app))\\b[^.!?;\\n]{0,55}\\b(?:control|take over|access)\\s+(?:your|the)\\s+(?:computer|phone|device|laptop|desktop)\\b))|(?:\\b(?:install|download|run|open|start)\\b[^.!?;\\n]{0,45}\\b(?:app for screen sharing|screen[- ]sharing (?:app|tool|software)|remote (?:support|desktop|access) (?:program|tool|session|app|software)|support tool)\\b[^.!?;\\n]{0,70}\\b(?:give|grant|allow|access|control)\\b|\\b(?:allow|let|give|grant)\\b[^.!?;\\n]{0,65}\\b(?:agent|technician|support)\\b[^.!?;\\n]{0,35}\\b(?:operate|remotely control|control|access)\\b[^.!?;\\n]{0,35}\\b(?:computer|screen|device|phone|desktop|laptop)\\b))|(?:\\b(?:install|download|open|run)\\b[^.!?;\\n]{0,35}\\b(?:remote[- ](?:control|support|access)|screen[- ]sharing) (?:app|software|program|tool)\\b[^.!?;\\n]{0,90}\\b(?:fix|refund|billing|give|control|session (?:id|code)|support agent|technician|access your)\\b|\\b(?:let|allow|give|grant)\\b[^.!?;\\n]{0,35}\\b(?:take (?:full )?control of|control|operate|remote access to) (?:the|your|my) (?:screen|pc|computer|device|phone)\\b)", "i"),
         reason: "FBI IC3 warns that unsolicited tech-support calls, pop-ups, or remote-access sessions can let a stranger control your device.",
         action: "Do not call the number or install/share remote access. Contact the device maker using its official site; report the attempt to ic3.gov.",
         condition: null
       },
       {
         name: "oauth_app",
-        pattern: new RegExp("(?:\\b(?:authorize connected app|grant access to third-party app)\\b)|(?:\\b(?:allow|grant|approve|authorize)\\s+(?:this|our|the)\\s+(?:third[- ]party\\s+)?(?:app|application)(?:'s)?\\s+(?:permission\\s+|access\\s+)?(?:to\\s+)?(?:read|access|manage)?\\s*(?:your\\s+)?(?:mailbox|email|calendar|files|account)\\b|\\b(?:grant|allow)\\s+(?:our|this|the)\\s+(?:app|application)\\s+(?:permission|access)\\s+to\\s+(?:read|access|manage)\\s+your\\s+(?:mailbox|email|calendar|files|account)\\b)", "i"),
+        severity: "warning",
+        label: null,
+        pattern: new RegExp("(?:(?:(?:(?:(?:\\b(?:authorize connected app|grant access to third-party app)\\b)|(?:\\b(?:allow|grant|approve|authorize)\\s+(?:this|our|the)\\s+(?:third[- ]party\\s+)?(?:app|application)(?:'s)?\\s+(?:permission\\s+|access\\s+)?(?:to\\s+)?(?:read|access|manage)?\\s*(?:your\\s+)?(?:mailbox|email|calendar|files|account)\\b|\\b(?:grant|allow)\\s+(?:our|this|the)\\s+(?:app|application)\\s+(?:permission|access)\\s+to\\s+(?:read|access|manage)\\s+your\\s+(?:mailbox|email|calendar|files|account)\\b))|(?:\\b(?:give|grant|allow|authorize|approve)\\s+(?:this|our|the)\\s+(?:app|application)\\b[^.!?;\\n]{0,40}\\b(?:permission\\s+to|access\\s+to|to)\\s+(?:read|access|manage)\\s+(?:your\\s+)?(?:emails?|inbox|mailbox|files|calendar)\\b))|(?:\\b(?:click|tap|select|press)\\s+allow\\b[^.!?;\\n]{0,55}\\b(?:consent|permission)\\s+screen\\b[^.!?;\\n]{0,65}\\b(?:access|read|manage)\\b[^.!?;\\n]{0,35}\\b(?:email|mailbox|inbox|files|calendar)\\b|\\b(?:accept|approve|grant)\\b[^.!?;\\n]{0,35}\\b(?:permissions?|consent)\\s+request\\b[^.!?;\\n]{0,60}\\b(?:read|access|manage)\\b[^.!?;\\n]{0,25}\\b(?:files|email|mailbox|calendar|inbox)\\b))|(?:\\b(?:allow|authorize|approve|grant|give|accept)\\b[^.!?;\\n]{0,40}\\b(?:app|application|integration|service)\\b[^.!?;\\n]{0,45}\\b(?:read|view|manage|access)\\b[^.!?;\\n]{0,30}\\b(?:files|documents|mail|email|contacts|account|calendar|inbox)\\b|\\b(?:approve|allow|grant|accept)\\b[^.!?;\\n]{0,40}\\b(?:access|permissions?)\\b[^.!?;\\n]{0,35}\\b(?:email contacts|cloud files|private documents|cloud account)\\b|\\b(?:accept|approve|grant|allow)\\b[^.!?;\\n]{0,30}\\b(?:connected app permissions|app consent prompt|consent screen)\\b[^.!?;\\n]{0,55}\\b(?:unsolicited|unexpected|view|access|read|stranger|manage)\\b))|(?:\\b(?:connect|approve|authorize)\\b[^.!?;\\n]{0,32}\\b(?:app|extension|service)\\b[^.!?;\\n]{0,75}\\b(?:access to|read|manage) (?:your )?(?:mailbox|files|email|calendar)\\b|\\b(?:accept|grant|approve)\\b[^.!?;\\n]{0,24}\\bpermission request\\b[^.!?;\\n]{0,45}\\b(?:unknown|unfamiliar|unverified|unexpected)\\b)", "i"),
         reason: "Approving an unexpected connected app can let an outsider read or change your account.",
         action: "Do not approve it. Review connected apps from the service's official app or website and report unauthorized access to ic3.gov.",
         condition: null
       },
       {
         name: "mfa_push",
-        pattern: new RegExp("(?:\\b(?:approve the push prompt|tap approve on the authenticator)\\b(?!\\s+(?:only\\s+)?if\\s+you\\s+(?:started|initiated|requested|began|just signed in)\\b)|\\b(?:approve|accept|confirm)\\s+(?:(?:this|the|a|that|your)\\s+)?(?:sign[- ]in|login|authentication|mfa)\\s+(?:request|prompt|notification)\\b[^.!?;\\n]{0,40}\\bto\\s+(?:cancel|block|stop|secure|verify|protect|reverse)\\b|\\btap approve on (?:your|the) authenticator\\b[^.!?;\\n]{0,40}\\bto\\s+(?:cancel|block|stop|secure|verify|protect|reverse)\\b)|(?:\\b(?:accept|approve|confirm)\\s+(?:(?:this|the|a|that|your)\\s+)?(?:login|sign[- ]in|authentication|mfa)\\s+(?:notification|request|prompt)\\b[^.!?;\\n]{0,55}\\b(?:so\\s+(?:we|our (?:support )?team)\\s+can|to\\s+(?:reverse|cancel|block|stop|secure|verify|protect))\\b)", "i"),
+        severity: "warning",
+        label: null,
+        pattern: new RegExp("(?:(?:(?:(?:(?:\\b(?:approve the push prompt|tap approve on the authenticator)\\b(?!\\s+(?:only\\s+)?if\\s+you\\s+(?:started|initiated|requested|began|just signed in)\\b)|\\b(?:approve|accept|confirm)\\s+(?:(?:this|the|a|that|your)\\s+)?(?:sign[- ]in|login|authentication|mfa)\\s+(?:request|prompt|notification)\\b[^.!?;\\n]{0,40}\\bto\\s+(?:cancel|block|stop|secure|verify|protect|reverse)\\b|\\btap approve on (?:your|the) authenticator\\b[^.!?;\\n]{0,40}\\bto\\s+(?:cancel|block|stop|secure|verify|protect|reverse)\\b)|(?:\\b(?:accept|approve|confirm)\\s+(?:(?:this|the|a|that|your)\\s+)?(?:login|sign[- ]in|authentication|mfa)\\s+(?:notification|request|prompt)\\b[^.!?;\\n]{0,55}\\b(?:so\\s+(?:we|our (?:support )?team)\\s+can|to\\s+(?:reverse|cancel|block|stop|secure|verify|protect))\\b))|(?:\\b(?:accept|approve|confirm|tap approve on)\\s+(?:(?:this|the|a|that|your)\\s+)?(?:login|sign[- ]in|authentication|mfa)\\s+(?:notification|request|prompt)\\b[^.!?;\\n]{0,65}\\bto\\s+(?:stop|prevent|cancel|secure|block|reverse|protect)\\b))|(?:\\b(?:hit|press|tap|select)\\s+yes\\b[^.!?;\\n]{0,35}\\bunexpected\\s+(?:authentication|login|sign[- ]in)\\s+(?:prompt|notification|request)\\b|\\b(?:approve|accept|confirm)\\b[^.!?;\\n]{0,35}\\b(?:prompt|notification|request)\\b[^.!?;\\n]{0,35}\\bauthenticator(?:\\s+app)?\\b[^.!?;\\n]{0,55}\\b(?:so\\s+(?:we|our (?:support )?team)\\s+can|to\\s+(?:secure|verify|cancel|stop|protect))\\b))|(?:\\b(?:approve|confirm|accept|choose approve|press accept|say yes)\\b[^.!?;\\n]{0,40}\\b(?:unexpected (?:sign[- ]in|login|authentication) (?:request|prompt|notification)|sign[- ]in alert)\\b|\\b(?:sign[- ]in approval|login approval|authentication notification|authentication prompt)\\b[^.!?;\\n]{0,55}\\b(?:caller|unknown person|stranger|agent)\\b[^.!?;\\n]{0,30}\\b(?:accept|approve|confirm)\\b|\\b(?:confirm|approve|accept)\\b[^.!?;\\n]{0,30}\\b(?:prompt|request|login)\\b[^.!?;\\n]{0,65}\\b(?:support agent|support team|disputed payment)\\b|\\b(?:authentication notification|sign[- ]in alert)\\b[^.!?;\\n]{0,45}\\b(?:press accept|choose approve|say yes|hit approve)\\b[^.!?;\\n]{0,45}\\b(?:block|cancel|stop|secure|protect)\\b|\\b(?:approve|confirm|accept|choose approve)\\b[^.!?;\\n]{0,40}\\bauthentication (?:screen|notification)\\b[^.!?;\\n]{0,45}\\b(?:did not start|did not initiate|did not request|unexpected)\\b|\\b(?:unknown person|stranger|caller|support agent)\\b[^.!?;\\n]{0,45}\\b(?:approve|accept|confirm)\\b[^.!?;\\n]{0,35}\\bauthentication (?:screen|notification|prompt)\\b))|(?:\\b(?:approve|accept|confirm|press yes|tap yes)\\b[^.!?;\\n]{0,42}\\b(?:login|sign[- ]in|mfa|authentication) (?:approval|notification|prompt|request)\\b[^.!?;\\n]{0,48}\\b(?:for (?:me|us)|support team|agent|to (?:protect|cancel|stop|reverse|secure|block))\\b)", "i"),
         reason: "Approving a sign-in prompt you did not start can let someone into your account.",
         action: "Deny the prompt, then change your password through the official app and contact the service directly; report attempts to ic3.gov.",
         condition: null
       },
       {
         name: "safe_account",
-        pattern: new RegExp("\\b(?:safe account|move your money|protect your funds|cash courier|deliver(?:y)? cash)\\b|\\b(?:withdraw cash|buy gold|gold bars?)\\b[^.!?;\\n]{0,65}\\b(?:hand (?:it|them|the cash|the gold) (?:over|to)|courier|protect|safeguard|fraud|agent|deliver|collect|safe account)\\b|\\b(?:transfer|move|send|withdraw)\\b[^.!?;\\n]{0,65}\\b(?:protected|secure|safe|holding|verification)\\s+(?:account|wallet)\\b|\\b(?:transfer|move|send|withdraw)\\b[^.!?;\\n]{0,50}\\b(?:money|balance|savings|funds|cash)\\b[^.!?;\\n]{0,55}\\bkeep it secret\\b", "i"),
+        severity: "warning",
+        label: null,
+        pattern: new RegExp("(?:(?:\\b(?:safe account|move your money|protect your funds|cash courier(?! (?:delivered|arrived|has delivered|left)\\b)|deliver(?:y)? cash)\\b|\\b(?:withdraw cash|buy gold|gold bars?)\\b[^.!?;\\n]{0,65}\\b(?:hand (?:it|them|the cash|the gold) (?:over|to)|courier|protect|safeguard|fraud|agent|deliver|collect|safe account)\\b|\\b(?:transfer|move|send|withdraw)\\b[^.!?;\\n]{0,65}\\b(?:protected|secure|safe|holding|verification)\\s+(?:account|wallet)\\b|\\b(?:transfer|move|send|withdraw)\\b[^.!?;\\n]{0,50}\\b(?:money|balance|savings|funds|cash)\\b[^.!?;\\n]{0,55}\\bkeep it secret\\b)|(?:\\b(?:move|transfer|send)\\b[^.!?;\\n]{0,45}\\b(?:balance|savings|money|funds)\\b[^.!?;\\n]{0,60}\\b(?:protected|secure|safe)\\s+(?:holding\\s+)?account\\b))|(?:\\b(?:transfer|move|send|deposit)\\b[^.!?;\\n]{0,85}\\b(?:protected|safe|secure|security|safekeeping) (?:vault |escrow |reserve )?(?:account|wallet)\\b|\\b(?:mail|take|deliver|hand|withdraw|leave|collect)\\b[^.!?;\\n]{0,60}\\b(?:cash|money|gold|savings)\\b[^.!?;\\n]{0,60}\\b(?:courier|safekeeping|investigator|federal agent)\\b)", "i"),
         reason: "FTC guidance warns that impostors may claim your money is at risk and tell you to hide, move, or hand it over. No legitimate agency needs a cash courier or gold bars.",
         action: "Do not withdraw, transfer, or hand over money. Call your bank using the number on your card; report the scam to ReportFraud.ftc.gov.",
         condition: null
       },
       {
         name: "urgent_suspicious_link",
-        pattern: new RegExp("(?:\\b(?:https?://)?(?:www\\.)?(?:bit\\.ly|tinyurl\\.com|t\\.co|rb\\.gy)(?=[/:?#\\s]|$)|\\bhttps?://(?:\\d{1,3}\\.){3}\\d{1,3}\\b|\\bhttps?://[^\\s/]*xn--[^\\s/]*|\\b(?:click|tap|open|visit|follow|go to)\\b[^.!?\\n]{0,50}\\bhttps?://[^\\s<>\"']+)|(?:\\b(?:pay|verify|update|cancel|confirm|resolve)\\b[^.!?;\\n]{0,55}\\bhttps?://[^\\s<>\\x22']+)", "i"),
+        severity: "warning",
+        label: null,
+        pattern: new RegExp("(?:(?:(?:\\b(?:https?://)?(?:www\\.)?(?:bit\\.ly|tinyurl\\.com|t\\.co|rb\\.gy)(?=[/:?#\\s]|$)|\\bhttps?://(?:\\d{1,3}\\.){3}\\d{1,3}\\b|\\bhttps?://[^\\s/]*xn--[^\\s/]*|\\b(?:click|tap|open|visit|follow|go to)\\b[^.!?\\n]{0,50}\\bhttps?://[^\\s<>\"']+)|(?:\\b(?:pay|verify|update|cancel|confirm|resolve)\\b[^.!?;\\n]{0,55}\\bhttps?://[^\\s<>\\x22']+))|(?:\\b(?:pay|confirm|verify|update|unlock|resolve)\\b[^.!?;\\n]{0,55}\\bhttps?://[^\\s<>\\x22']+))|(?:\\b(?:click|tap|open|visit|follow|go to|pay|verify|update|cancel|confirm|resolve|settle|claim|track|submit|unlock|sign in|log in|sign|secure|restore|renew|reactivate|complete|install|download|enter|validate|actualice|confirme|verifique|pague|cancele|ingresando|commandez|confirmez|payez|bezahlen|best\u00e4tigen)\\b[^.!?;\\n]{0,100}(?<![a-z0-9@])(?:https?:/{1,2}[^\\s<>\\\"']{2,180}|(?:bit\\.ly|tinyurl\\.com|t\\.co|rb\\.gy|t\\.ly|ow\\.ly|is\\.gd|cutt\\.ly|shorturl\\.at|rebrand\\.ly|qrco\\.de|lnkd\\.in)(?=[/:?#\\s]|$)|(?:[a-z0-9][a-z0-9-]{0,62}\\.){1,5}(?:com|org|net|us|me|co|info|io|de|fr|es|uk|top|vip|cc|icu|xyz|shop|click|buzz|cfd|sbs|loan|work|live|site|online|link|app|help|support|invalid|tk|in|au|ca|za|nz|ng)\\b)|\\b(?:bit\\.ly|tinyurl\\.com|t\\.co|rb\\.gy|t\\.ly|ow\\.ly|is\\.gd|cutt\\.ly|shorturl\\.at|rebrand\\.ly|qrco\\.de|lnkd\\.in)(?=[/:?#\\s]|$)|\\b(?:toll|delivery|postage|shipping|redelivery|invoice|unpaid balance|account (?:blocked|locked))\\b[^.!?;\\n]{0,50}\\b(?:https?://|www\\.)[^\\s]{2,150})", "i"),
         reason: "An urgent request to follow a short, unusual, or linked address can be phishing. Verify the request through a trusted app or contact method.",
         action: "Do not open the link. Visit the company's official app or type its known address yourself; report phishing or losses at ReportFraud.ftc.gov.",
-        condition: new RegExp("(?:\\b(?:act immediately|suspended|suspension|final notice|verify now|account locked|will be closed|immediate action|within \\d+\\s*(?:minutes?|hours?))\\b)|(?:\\b(?:unpaid|overdue)\\s+(?:toll(?:s| balance| charges?)?|postage)\\b|\\b(?:package\\s+delivery (?:failed|missed)|missed delivery|redelivery fee|re-delivery fee|access will expire|unauthorized charge detected|account is locked)\\b)", "i")
+        condition: new RegExp("(?:(?:(?:\\b(?:act immediately|suspended|suspension|final notice|verify now|account locked|will be closed|immediate action|within \\d+\\s*(?:minutes?|hours?))\\b)|(?:\\b(?:unpaid|overdue)\\s+(?:toll(?:s| balance| charges?)?|postage)\\b|\\b(?:package\\s+delivery (?:failed|missed)|missed delivery|redelivery fee|re-delivery fee|access will expire|unauthorized charge detected|account is locked)\\b))|(?:\\b(?:parcel|package)\\s+is\\s+on\\s+hold\\b|\\bdelivery\\s+failed\\b|\\b(?:mailbox|account)\\s+will\\s+be\\s+(?:disabled|closed|locked)\\b|\\baccess\\s+to\\s+your\\s+account\\s+expires\\b))|(?:\\b(?:within \\d+ ?(?:minutes?|hours?|hrs?)|by midnight|due today|expires? (?:today|tonight|soon|in \\d+ hours?)|late fee|penalt(?:y|ies)|registration hold|avoid (?:a )?(?:fine|fee|suspension|return|forfeiture)|unclaimed (?:refund|credit)|outstanding (?:toll|postage|delivery)|(?:delivery|shipping|redelivery|customs) (?:fee|charge|failed|issue|exception|hold)|incomplete (?:street )?(?:number|address)|billing (?:attempt|payment) failed|payment (?:failed|declined)|(?:bank|account|id|profile|portal|access|card|wallet) (?:is |has been |will be )?(?:locks?|locked|suspended|restricted|disabled|terminated|frozen)|unauthorized (?:access|sign[- ]in|transaction)|unrecognized (?:device|ip|login)|login (?:details|credentials)|(?:sign|log in|verify|authenticate) (?:in )?(?:with|using) (?:your |the )?[^.!?;\\n]{0,38}credentials|(?:will be|permanently) (?:wiped|unpublished|deleted|deactivated)|(?:ssn|routing number|fsa id|security alert|infected|spyware)|shipping verification|gift card|(?:claim|collect|redeem) (?:your |a )?(?:free |cash )?(?:prize|reward|winnings)|no pudo ser entregado|evitar su devoluci[o\u00f3]n|acceso no autorizado|no reconoce esta operaci[o\u00f3]n|frais de livraison|carte .{0,22}expiration|nicht zugestellt|zollgeb\u00fchren)\\b)", "i")
       },
       {
         name: "irreversible_payment",
-        pattern: new RegExp("(?:\\b(?:buy|purchase|send|pay|transfer|wire|deposit|load|withdraw|cash out|grab|email)\\b(?:(?!\\b(?:not|never|don't|cannot|can't|avoid)\\b)[^.!?;,\\n]){0,90}\\b(?:gift cards?|crypto(?:currency)?\\s+atms?|bitcoin\\s+atms?|wire transfers?|zelle|venmo|cash app|paypal|payment apps?)\\b|\\b(?:zelle|venmo)\\s+(?:me|us)\\b)|(?:\\b(?:photograph|take (?:a )?(?:photo|picture) of|scratch off)\\b[^.!?;\\n]{0,55}\\b(?:gift cards?|gift[- ]card codes?)\\b)", "i"),
+        severity: "warning",
+        label: null,
+        pattern: new RegExp("(?:(?:(?:(?:(?:\\b(?:buy|purchase|send|pay|transfer|wire|deposit|load|withdraw|cash out|grab|email)\\b(?:(?!\\b(?:not|never|don't|cannot|can't|avoid)\\b)[^.!?;,\\n]){0,90}\\b(?:gift cards?|crypto(?:currency)?\\s+atms?|bitcoin\\s+atms?|wire transfers?|zelle|venmo|cash app|paypal|payment apps?)\\b|\\b(?:zelle|venmo)\\s+(?:me|us)\\b)|(?:\\b(?:photograph|take (?:a )?(?:photo|picture) of|scratch off)\\b[^.!?;\\n]{0,55}\\b(?:gift cards?|gift[- ]card codes?)\\b))|(?:\\b(?:pay|send|settle|transfer|wire|deposit)\\b[^.!?;\\n]{0,65}\\b(?:in|with|using|via|through)\\s+(?:bitcoin|btc|cryptocurrency|crypto)\\b|\\b(?:pay|settle|send)\\b[^.!?;\\n]{0,65}\\b(?:ransom|fine|penalty|tax balance|required payment)\\b[^.!?;\\n]{0,45}\\b(?:bitcoin|btc|cryptocurrency|crypto)\\b))|(?:\\b(?:send|share|text|reply|give|provide)\\b[^.!?;\\n]{0,55}\\b(?:redemption (?:code|number)|claim code)\\b[^.!?;\\n]{0,55}\\b(?:prepaid|gift)\\s+card\\b|\\b(?:scratch off|scratch)\\b[^.!?;\\n]{0,45}\\b(?:prepaid|gift)\\s+card\\b[^.!?;\\n]{0,45}\\b(?:send|share|give|text)\\b))|(?:\\b(?:pay|settle|send|share|transfer|provide|wants?|demands?)\\b[^.!?;\\n]{0,55}\\b(?:prepaid store cards|prepaid vouchers|gift vouchers|retail gift certificates|gift certificates)\\b|\\b(?:purchase|buy)\\b[^.!?;\\n]{0,35}\\b(?:prepaid store cards|prepaid vouchers|gift vouchers|retail gift certificates|gift certificates)\\b[^.!?;\\n]{0,60}\\b(?:send|share|provide|give|read)\\b[^.!?;\\n]{0,35}\\b(?:pins?|codes?|numbers?)\\b|\\b(?:fee|bill|balance|invoice|fine)\\b[^.!?;\\n]{0,45}\\b(?:must be paid|payable only)\\b[^.!?;\\n]{0,45}\\b(?:gift cards?|gift vouchers|prepaid cards?)\\b|\\b(?:send|pay|transfer|provide)\\b[^.!?;\\n]{0,35}\\b(?:gift[- ]card (?:number|code|pin)|voucher (?:number|code|pin))\\b))|(?:\\b(?:pick up|obtain|grab|order|buy|purchase|load)\\b[^.!?;\\n]{0,55}\\b(?:gift|prepaid|reloadable|vanilla|store) cards?\\b[^.!?\\n]{0,110}\\b(?:scratch|text|photograph|send|codes?|pins?|numbers?|backs?)\\b|\\b(?:read|pass|relay|send|share|message|text|email)\\b[^.!?;\\n]{0,50}\\b(?:gift[- ]card|voucher) (?:claim |redemption )?(?:numbers?|codes?|pins?)\\b|\\b(?:pay|send|transfer|deposit|load|wire|settle|recharge|top[- ]?up)\\b[^.!?;\\n]{0,68}\\b(?:bitcoin atm|crypto (?:atm|kiosk|wallet)|prepaid voucher|moneypak|usdt|usdc|bitcoin|btc|ethereum)\\b|\\b(?:buy|purchase|pick up|obtain|load)\\b[^.!?;\\n]{0,45}\\b(?:prepaid|gift|store) cards?\\b[^!?\\n]{0,68}\\b(?:read|text|share|give|send|forward|relay) (?:me |us )?(?:the |their )?(?:codes?|numbers?|pins?)\\b)", "i"),
         reason: "FTC guidance warns that gift cards, crypto ATM deposits, wire transfers, and payment apps can move money quickly and may be difficult or impossible to reverse.",
         action: "Do not pay or transfer money. Contact the company or bank through an official number; report fraud to ReportFraud.ftc.gov. If crypto or a wire transfer is involved, also contact the provider immediately.",
         condition: null
       },
       {
         name: "p2p_threat",
-        pattern: new RegExp("(?:\\b(?:disconnects?|shuts? off)\\b[^.]{0,25}\\b\\d+\\s+minutes?\\b[^.\\n]{0,60}(?:\\.[ \\t]*)?[^.\\n]{0,60}\\b(?:zelle|venmo|cash\\s*app)\\b)|(?:\\b(?:electricity|power|water|gas|utility|service)\\b[^.!?;\\n]{0,35}\\b(?:cut off|disconnect(?:ed)?|shut off)\\b[^.!?;\\n]{0,35}\\b(?:today|now|in \\d+\\s+minutes?|within \\d+\\s+(?:minutes?|hours?))\\b[^.!?;\\n]{0,65}\\b(?:pay|send|transfer)\\b[^.!?;\\n]{0,35}\\b(?:zelle|venmo|cash\\s*app)\\b)", "i"),
+        severity: "warning",
+        label: null,
+        pattern: new RegExp("(?:(?:(?:(?:\\b(?:disconnects?|shuts? off)\\b[^.]{0,25}\\b\\d+\\s+minutes?\\b[^.\\n]{0,60}(?:\\.[ \\t]*)?[^.\\n]{0,60}\\b(?:zelle|venmo|cash\\s*app)\\b)|(?:\\b(?:electricity|power|water|gas|utility|service)\\b[^.!?;\\n]{0,35}\\b(?:cut off|disconnect(?:ed)?|shut off)\\b[^.!?;\\n]{0,35}\\b(?:today|now|in \\d+\\s+minutes?|within \\d+\\s+(?:minutes?|hours?))\\b[^.!?;\\n]{0,65}\\b(?:pay|send|transfer)\\b[^.!?;\\n]{0,35}\\b(?:zelle|venmo|cash\\s*app)\\b))|(?:\\b(?:disconnection|disconnect(?:ed)?|shut[- ]?off|cut off)\\b[^.!?;\\n]{0,75}\\b(?:unless|if)\\b[^.!?;\\n]{0,50}\\b(?:pay|payment|send|transfer)\\b[^.!?;\\n]{0,30}\\b(?:cash app|venmo|zelle)\\b))|(?:\\b(?:cut|disconnect|shut off|stop)\\b[^.!?;\\n]{0,50}\\b(?:water|gas|power|electric(?:ity)?|service)\\b[^.!?;\\n]{0,75}\\b(?:zelle|venmo|cash app)\\b|\\b(?:water|gas|power|electric(?:ity)?|service)\\b[^.!?;\\n]{0,40}\\b(?:cut off|stop|disconnect|shut off)\\b[^.!?;\\n]{0,65}\\b(?:zelle|venmo|cash app)\\b|\\b(?:pay|payment|transfer)\\b[^.!?;\\n]{0,35}\\b(?:zelle|venmo|cash app)\\b[^.!?;\\n]{0,60}\\b(?:disconnect\\w*|disconnection|shut[- ]?off|cut off)\\b))|(?:\\b(?:power|water|gas|utility|electricity)\\b[^.!?;\\n]{0,70}\\b(?:cash app|venmo|zelle)\\b[^.!?;\\n]{0,55}\\b(?:shut[- ]?off|disconnect\\w*|cut off)\\b)", "i"),
         reason: "A utility threatening an immediate shutoff unless you pay through a payment app is a common impersonation scam.",
         action: "Do not pay through the message. Call the utility using the number on a recent bill; report the scam to ReportFraud.ftc.gov.",
         condition: null
       },
       {
         name: "card_in_reply",
-        pattern: new RegExp("(?:\\b(?:reply(?:\\s+with)?|text(?:\\s+back)?|send|share|provide|give|tell|disclose)\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,45}\\b(?:card number|debit card digits|credit card digits|cvv|cvc|card security code|security digits on (?:the|your) card)\\b|\\b(?:enter|type|input)\\b[^.!?;,\\n]{0,30}\\b(?:cvv|cvc|card security code|card number)\\b[^.!?;,\\n]{0,30}\\b(?:verify|unlock|restore|recover|secure)\\b)|(?:\\b(?:text|reply|send|share|provide|tell|give)\\b[^.!?;\\n]{0,45}\\b(?:three|3)[- ]digits?\\s+(?:on|from)\\s+the\\s+back\\s+of\\s+(?:your|the)\\s+(?:credit |debit )?card\\b|\\b(?:reply|text|send|share|provide)\\b[^.!?;\\n]{0,40}\\b(?:credit|debit|payment)\\s+card(?:'s)?\\s+(?:expiration|expiry)\\s+date\\b)", "i"),
+        severity: "warning",
+        label: null,
+        pattern: new RegExp("(?:(?:(?:(?:(?:\\b(?:reply(?:\\s+with)?|text(?:\\s+back)?|send|share|provide|give|tell|disclose)\\b(?:(?!\\b(?:but|then|and\\s+(?:update|change|reset|protect|keep|check|review|open|visit))\\b)[^.!?;,\\n]){0,45}\\b(?:card number|debit card digits|credit card digits|cvv|cvc|card security code|security digits on (?:the|your) card)\\b|\\b(?:enter|type|input)\\b[^.!?;,\\n]{0,30}\\b(?:cvv|cvc|card security code|card number)\\b[^.!?;,\\n]{0,30}\\b(?:verify|unlock|restore|recover|secure)\\b)|(?:\\b(?:text|reply|send|share|provide|tell|give)\\b[^.!?;\\n]{0,45}\\b(?:three|3)[- ]digits?\\s+(?:on|from)\\s+the\\s+back\\s+of\\s+(?:your|the)\\s+(?:credit |debit )?card\\b|\\b(?:reply|text|send|share|provide)\\b[^.!?;\\n]{0,40}\\b(?:credit|debit|payment)\\s+card(?:'s)?\\s+(?:expiration|expiry)\\s+date\\b))|(?:\\b(?:send|reply|text|provide|share)\\b[^.!?;\\n]{0,45}\\b(?:expiration|expiry)\\s+date\\s+of\\s+(?:your|the)\\s+(?:credit|debit|payment)\\s+card\\b))|(?:\\b(?:give|send|share|text|reply|provide|tell)\\b[^.!?;\\n]{0,45}\\b(?:last\\s+)?(?:three|3)\\s+digits\\b[^.!?;\\n]{0,25}\\b(?:from|on|printed on)\\s+the\\s+back\\s+of\\s+(?:your|the)\\s+(?:credit |debit |payment )?card\\b))|(?:\\b(?:message|reply|send|provide|tell|give|text|share)\\b[^.!?;\\n]{0,45}\\b(?:card details|cardholder number|card expiration|full number printed on your card|three[- ]digit security number|security code on (?:your|the) card|(?:sixteen|16) digits on your (?:credit|debit) card)\\b|\\b(?:unknown|unexpected|unsolicited)\\b[^.!?;\\n]{0,25}\\b(?:agent|caller|sender|person)\\b[^.!?;\\n]{0,30}\\b(?:wants?|needs?|asks? for)\\b[^.!?;\\n]{0,35}\\b(?:card expiration|card details|card security information)\\b))|(?:\\b(?:send|share|tell|read|message|text|give|reply with)\\b[^.!?;\\n]{0,45}\\b(?:numbers?|digits|details|security code) (?:printed )?(?:on|from|of) (?:your|the) (?:payment |credit |debit )?card\\b)", "i"),
         reason: "A message asking for card details can expose your account to unauthorized charges.",
         action: "Do not reply with card details. Call the issuer using the number on the card and report attempted theft to ReportFraud.ftc.gov.",
         condition: null
+      },
+      {
+        name: "identity_request",
+        severity: "warning",
+        label: null,
+        pattern: new RegExp("(?:\\b(?:send|reply(?:\\s+with)?|text|share|provide|upload|submit|disclose)\\b[^.!?;\\n]{0,45}\\b(?:social security number|ssn|passport(?:\\s+(?:photo|number))?|driver'?s license)\\b)|(?:\\b(?:submit|provide|send|give|enter|confirm|reply with|email|upload|text)\\b[^.!?;\\n]{0,55}\\b(?:routing (?:and account )?number|bank account (?:details|number)|tax id|voided check|login details|login credentials)\\b)", "i"),
+        reason: "An unexpected request for identity documents or a Social Security number may be an attempt at identity theft.",
+        action: "Keep account details and identity documents private. Verify the request through a number or portal you already trust.",
+        condition: new RegExp("(?:\\b(?:verify|verification|unlock|restore|recover|representative|agent|immediately|reply|text|email)\\b)|(?:\\b(?:refund|rebate|wire transfer|claim|deposit|payroll|tax|payment|appeal|benefits?|re-?issue|routing number|account number|login details)\\b)", "i")
+      },
+      {
+        name: "fake_check",
+        severity: "warning",
+        label: null,
+        pattern: new RegExp("(?:(?:\\b(?:deposit|cash)\\b[^.!?;\\n]{0,50}\\bcheck\\b[^.!?;\\n]{0,65}\\b(?:return|send|wire|transfer|pay)\\b[^.!?;\\n]{0,30}\\b(?:excess|surplus|difference|overpayment|remainder|portion|some|part)\\b)|(?:\\b(?:deposit|cash)\\b[^.!?;\\n]{0,50}\\bcheck\\b[^.!?;\\n]{0,65}\\b(?:return|send|wire|transfer|pay)\\b[^.!?;\\n]{0,30}\\b(?:part|portion|some|remainder|difference|excess|surplus)\\b))|(?:\\b(?:send|mail|issue|receive|deposit|cash|pay)\\b[^.!?;\\n]{0,48}\\b(?:check|cheque)\\b[^.!?;\\n]{0,95}\\b(?:(?:buy|purchase|pay for|order)\\b[^.!?;\\n]{0,55}\\b(?:computer|supplies|laptop|equipment|printer|vendor|software)|(?:pay|send|wire|zelle|venmo|transfer)\\b[^.!?;\\n]{0,40}\\b(?:back|balance|difference|supplier|remainder|vendor))\\b|\\b(?:transfer|send|wire|forward|return)\\b[^.!?;\\n]{0,32}\\b(?:balance|excess|difference|part|rest|portion|remainder)\\b[^.!?;\\n]{0,32}\\b(?:check|cheque)\\b[^.!?;\\n]{0,45}\\b(?:vendor|supplier|courier|agent|back|another account)\\b)", "i"),
+        reason: "A request to deposit a check and send back part of the money may be a fake-check scam.",
+        action: "Do not deposit the check or send money back. Contact your bank using a trusted number and report suspected fraud at ReportFraud.ftc.gov.",
+        condition: null
+      },
+      {
+        name: "job_upfront_payment",
+        severity: "warning",
+        label: null,
+        pattern: new RegExp("(?:\\b(?:pay|send|transfer|deposit)\\b[^.!?;\\n]{0,45}\\b(?:upfront fee|application fee|training fee|equipment deposit|equipment fee|fee for supplies|fee for equipment)\\b)|(?:\\b(?:requires?|must|need(?:s)?|mandatory)\\b[^.!?;\\n]{0,35}\\b(?:payment|pay|fee)\\b[^.!?;\\n]{0,35}\\b(?:equipment|training materials|supplies)\\b|\\b(?:pay|payment)\\b[^.!?;\\n]{0,35}\\b(?:equipment|training materials|supplies)\\b[^.!?;\\n]{0,35}\\b(?:before|upfront|first day)\\b)", "i"),
+        reason: "An unexpected request to pay for employment, training, or equipment before hiring may be a job scam.",
+        action: "Do not pay to get a job. Independently verify the employer and report suspicious job offers at ReportFraud.ftc.gov.",
+        condition: new RegExp("\\b(?:job|hire|hiring|employment|recruiter|employer)\\b", "i")
+      },
+      {
+        name: "callback_impersonation",
+        severity: "warning",
+        label: "A number supplied in an alert",
+        pattern: new RegExp("\\b(?:call|dial|contact|phone|reach|speak (?:to|with))\\b[^.!?;\\n]{0,64}(?:\\+?\\d[\\d(). -]{5,22}\\d)\\b", "i"),
+        reason: "An alarming message can steer you to someone posing as support.",
+        action: "Use the number on your card or a bill you already have. Avoid the number in this message.",
+        condition: new RegExp("\\b(?:fraud (?:alert|prevention|desk|department|team|protection)|(?:unauthori[sz]ed|suspicious|pending) (?:charge|purchase|transaction|transfer|wire|activity)|dispute (?:a |the |this |your )?charge|cancel (?:and |your |the )?(?:claim|subscription|order|payment)|claim (?:your )?(?:full )?refund|auto[- ]?(?:renew\\w*|debit)|virus|infected|security alert|spyware|deactivation|(?:arrest|bench|civil|outstanding) warrant|jury duty|arrest|legal (?:action|proceedings)|social security (?:suspension|suspended))\\b", "i")
+      },
+      {
+        name: "task_scam",
+        severity: "warning",
+        label: "Work or earnings tied to a deposit",
+        pattern: new RegExp("\\b(?:recharge|top[- ]?up|deposit|send|pay|put in)\\b[^.!?;\\n]{0,80}\\b(?:unlock|release|complete|withdraw|claim|activate)\\b[^.!?;\\n]{0,35}\\b(?:tasks?|payout|earnings|commission|withdrawal)\\b|\\b(?:app optimization|product boosting|boost (?:\\w+ )?ratings|liking (?:products|videos)|rating (?:products|apps))\\b[^!?\\n]{0,105}\\b(?:paid daily|usdt|usdc|telegram|whatsapp|commission|earn|per day|daily)\\b", "i"),
+        reason: "Paid clicks, ratings or tasks can lead to demands for money to unlock earnings.",
+        action: "Keep your money. Verify the company through its own hiring site.",
+        condition: null
+      },
+      {
+        name: "qr_kiosk_payment",
+        severity: "warning",
+        label: "Payment by QR code or crypto kiosk",
+        pattern: new RegExp("\\b(?:scan(?:ning)?|use|using|show|present)\\b[^.!?\\n]{0,45}\\bqr(?: code)?\\b", "i"),
+        reason: "A payment QR code may direct money to a stranger's wallet.",
+        action: "Do not scan it. Verify the payment with the organization through a known contact.",
+        condition: new RegExp("\\b(?:bitcoin|crypto|btc|coin ?depot|coin ?star|warrant|bail|arrest|crypto kiosk|pay (?:the |your )?fine)\\b", "i")
+      },
+      {
+        name: "government_threat",
+        severity: "warning",
+        label: "Threat of government action",
+        pattern: new RegExp("\\b(?:press|dial|select) (?:one|\\d{1,2})\\b|\\b(?:contact|call|speak to) (?:an? |the )?(?:officer|deputy|federal agent|investigator)\\b", "i"),
+        reason: "A threat of arrest or suspension can pressure you to follow an impostor's instructions.",
+        action: "End the call or conversation. Look up the agency's public number yourself.",
+        condition: new RegExp("\\b(?:arrest|warrant|jury duty|legal (?:action|enforcement)|money laundering|social security (?:number )?(?:is |has been )?suspended)\\b", "i")
+      },
+      {
+        name: "recovery_fee",
+        severity: "warning",
+        label: "Upfront charge to recover money",
+        pattern: new RegExp("\\b(?:up[- ]?front|retainer|processing|tracing|recovery|flat|advance|administrative) (?:\\$\\d+ )?(?:retainer )?(?:charge|fee|deposit)\\b", "i"),
+        reason: "Someone offering to recover a loss for an advance fee may be targeting you again.",
+        action: "Do not pay in advance. Contact your bank or the original payment provider directly.",
+        condition: new RegExp("\\b(?:recover (?:your |the )?(?:money|funds|assets|crypto|losses)|trace .{0,35}(?:wallet|funds|assets)|lost .{0,38}(?:broker|scam|crypto)|asset recovery)\\b", "i")
+      },
+      {
+        name: "investment_pitch",
+        severity: "warning",
+        label: "A promised investment return",
+        pattern: new RegExp("\\b(?:guaranteed|risk[- ]free|no risk|double (?:your|the))\\b[^.!?;\\n]{0,60}\\b(?:profit|money|return|payout|arbitrage|crypto|usdt|bitcoin|investment)s?\\b", "i"),
+        reason: "A promise of easy or guaranteed investment returns is a warning sign.",
+        action: "Do not transfer money based on a message. Check the offer independently.",
+        condition: new RegExp("\\b(?:withdraw|deposit|invest|transfer|earn|trading|trade|crypto|btc|put in|send)\\b", "i")
+      },
+      {
+        name: "rental_deposit",
+        severity: "warning",
+        label: "Payment before seeing a rental",
+        pattern: new RegExp("\\b(?:wire|transfer|venmo|zelle|send)\\b[^.!?;\\n]{0,50}\\b(?:rent|rental|security|holding) deposit\\b", "i"),
+        reason: "Someone is asking for a deposit while limiting your ability to inspect the rental.",
+        action: "See the rental and verify the owner's right to rent it before you pay.",
+        condition: new RegExp("\\b(?:can't show|cannot show|unable to show|before (?:a )?(?:viewing|tour|seeing)|mail .{0,18}keys|ship .{0,18}keys|out of (?:town|the country))\\b", "i")
+      },
+      {
+        name: "emergency_pressure",
+        severity: "warning",
+        label: "Secrecy around an emergency payment",
+        pattern: new RegExp("\\b(?:pay|get|withdraw|send|wire|transfer|bring)\\b[^.!?;\\n]{0,45}(?:\\$\\d|\\b(?:cash|money|bail|bond)\\b)", "i"),
+        reason: "A request for money and secrecy can stop you from checking the story.",
+        action: "Call the person on a number you already know. Check with another trusted person before paying.",
+        condition: new RegExp("\\b(?:don't tell|do not tell|keep (?:this|it) (?:between us|secret)|tell no one|don't call (?:mom|dad|the police))\\b", "i")
+      },
+      {
+        name: "recruit_download",
+        severity: "warning",
+        label: "Software requested during hiring",
+        pattern: new RegExp("\\b(?:install|download|run|open)\\b[^!?\\n]{0,118}(?:\\.(?:exe|apk|msi|dmg|scr)\\b|remote[- ]access (?:tool|app))", "i"),
+        reason: "Unverified recruiting messages can lead you to install harmful software.",
+        action: "Skip the download. Reach the employer through its public website to check the request.",
+        condition: new RegExp("\\b(?:interview|hiring|hired|candidate|job offer|recruiter|onboarding|resume)\\b", "i")
+      },
+      {
+        name: "platform_migration",
+        severity: "caution",
+        label: "Request to switch messaging apps",
+        pattern: new RegExp("\\b(?:add me|move (?:to|our chat)|switch to|message (?:me|us|our)|reach out|connect with)\\b[^.!?\\n]{0,48}\\b(?:whatsapp|telegram|signal|viber)\\b", "i"),
+        reason: "Moving a conversation to another app can make the original sender harder to verify.",
+        action: "Confirm the person or job independently before you share anything.",
+        condition: new RegExp("\\b(?:confidential|for security|isn't secure|agent|recruiter|hiring|job|commission|paid|federal|chief of staff|earn|bonus|remote role)\\b", "i")
+      },
+      {
+        name: "wrong_number_rapport",
+        severity: "caution",
+        label: "A stranger wants to keep chatting",
+        pattern: new RegExp("\\b(?:wrong (?:number|person)|misdialed|texted the wrong|mistaken number)\\b[^\\n]{0,125}\\b(?:seem (?:very |really |so )?(?:nice|helpful|friendly|kind|polite)|what(?:'s| is) your name|where are you from|get to know|stay in touch|fate|destiny|chat on)\\b", "i"),
+        reason: "A friendly exchange after a wrong number can be innocent or the start of a longer scam.",
+        action: "Keep personal and financial details private and take your time.",
+        condition: null
+      },
+      {
+        name: "unverified_payment",
+        severity: "caution",
+        label: "An unexpected personal payment",
+        pattern: new RegExp("\\b(?:apple pay|cash app|paypal|venmo|zelle|send|wire|lend) (?:me|us) (?:an? )?(?:\\$\\s?\\d|\\d+ (?:dollars|bucks))", "i"),
+        reason: "A personal message can come from someone impersonating a friend or relative.",
+        action: "Call them using the number you already have before sending money.",
+        condition: new RegExp("\\b(?:stranded|lost my phone|card (?:was |got )?declined|emergency|new number|different number|locked out)\\b", "i")
+      },
+      {
+        name: "unexpected_media",
+        severity: "caution",
+        label: "A personal photo or video link",
+        pattern: new RegExp("\\b(?:photo|picture|video|clip|footage)s? (?:of you|with you|featuring you)\\b[^\\n]{0,110}\\b(?:https?://|(?:[a-z0-9]{1,36}-){1,5}[a-z0-9]{1,36}\\.(?:com|net|org|info|vip|xyz|top)\\b|bit\\.ly/)", "i"),
+        reason: "A surprising photo or video claim can tempt you to sign into a fake page.",
+        action: "Open the app on your own to look for the post. Do not enter a password through the link.",
+        condition: new RegExp("\\b(?:embarrassing|leaked|private|exposed|tagged|is this you|someone (?:posted|uploaded|shared))\\b", "i")
+      },
+      {
+        name: "incomplete_message",
+        severity: "caution",
+        label: "Part of the message may be missing",
+        pattern: new RegExp("\\[(?:truncated|message cut off|incomplete)\\]|\\b(?:details|message|content) *: *\\.\\.\\. *$", "i"),
+        reason: "The missing part might contain an important request.",
+        action: "Check the complete text if available. Avoid opening a link to see the rest.",
+        condition: null
+      },
+      {
+        name: "balance_credentials",
+        severity: "warning",
+        label: "Login details paired with money",
+        pattern: new RegExp("\\b(?:pass ?word|p(?:a|as|ass)?[*#\u2022x]{2,8}[a-z]{0,5}d|passcode|login code|login pin|user ?name|account login|log ?in code)\\s*[:=#-]\\s*[\\w*#-]{2,36}[\\s\\S]{0,105}?(?:\\b(?:available|usable|balance|remaining ?value|funds|assets|total|amount|credit|wallet|usdt|usdc|btc|eth|usd|eur|bitcoin|dollars?)\\b[^\\n;]{0,25}\\d|\\b\\d{1,3}(?:,\\d{3}){1,4}(?:[.\u00b7]\\d{2})?\\b|[$\u00a3\u20ac]\\s?\\d{3,10}|\\b\\d{3,12}[.\u00b7]\\d{2}\\b)|(?:\\b(?:available|usable|balance|remaining ?value|funds|assets|total|amount|credit|wallet|usdt|usdc|btc|eth|usd|eur|bitcoin|dollars?)\\b[^\\n;]{0,25}\\d|\\b\\d{1,3}(?:,\\d{3}){1,4}(?:[.\u00b7]\\d{2})?\\b|[$\u00a3\u20ac]\\s?\\d{3,10}|\\b\\d{3,12}[.\u00b7]\\d{2}\\b)[\\s\\S]{0,105}?\\b(?:pass ?word|p(?:a|as|ass)?[*#\u2022x]{2,8}[a-z]{0,5}d|passcode|login code|login pin|user ?name|account login|log ?in code)\\s*[:=#-]\\s*[\\w*#-]{2,36}", "i"),
+        reason: "An unexpected balance and supplied login details can lead to a fake account that asks for a withdrawal fee.",
+        action: "Leave the account alone. Never use a stranger\u2019s sign-in details or pay to unlock a balance.",
+        condition: new RegExp("(?<![a-z0-9@._-])(?:(?:https?:/{1,2}[^\\s<>\\\"']{2,180}|(?:bit\\.ly|tinyurl\\.com|t\\.co|rb\\.gy|t\\.ly|ow\\.ly|is\\.gd|cutt\\.ly|shorturl\\.at|rebrand\\.ly|qrco\\.de|lnkd\\.in)(?=[/:?#\\s]|$)|(?:[a-z0-9][a-z0-9-]{0,62}\\.){1,5}(?:com|org|net|us|me|co|info|io|de|fr|es|uk|top|vip|cc|icu|xyz|shop|click|buzz|cfd|sbs|loan|work|live|site|online|link|app|help|support|invalid|tk|in|au|ca|za|nz|ng)\\b)|www\\.[a-z0-9-]{2,63}\\.[a-z]{2,16}\\b)", "i")
+      },
+      {
+        name: "service_pressure",
+        severity: "warning",
+        label: "An account or service is at risk",
+        pattern: new RegExp("(?:\\b(?:(?:click|tap|follow|open|visit|use|access|go to|log ?in|sign in|check|confirm|verify|update|validate|unlock|pay|renew|reactivate|cancel|redeem|claim|reschedule|apply|fill in|submit|complete|download)(?: (?:on|at|in|using|via|through|to|from|the|this|your|a|below|following|secure|given|our|attached)){0,5} (?:link|website|url|here|form|portal|page|below)|click|tap here|reply [\\\"']?y)\\b|(?<![a-z0-9@._-])(?:(?:https?:/{1,2}[^\\s<>\\\"']{2,180}|(?:bit\\.ly|tinyurl\\.com|t\\.co|rb\\.gy|t\\.ly|ow\\.ly|is\\.gd|cutt\\.ly|shorturl\\.at|rebrand\\.ly|qrco\\.de|lnkd\\.in)(?=[/:?#\\s]|$)|(?:[a-z0-9][a-z0-9-]{0,62}\\.){1,5}(?:com|org|net|us|me|co|info|io|de|fr|es|uk|top|vip|cc|icu|xyz|shop|click|buzz|cfd|sbs|loan|work|live|site|online|link|app|help|support|invalid|tk|in|au|ca|za|nz|ng)\\b)|www\\.[a-z0-9-]{2,63}\\.[a-z]{2,16}\\b)|\\b(?:visit|browse|follow|log ?in (?:at|here)|log on|sign in (?:at|here)|pay (?:at|here|via)|reschedule (?:at|here)|redeem (?:at|here)|go to|tap|clicking)(?= *(?:$|:|<|\\[|https?\\b|\\b(?:the |this |below )?(?:link|here|url)\\b)))|\\b(?:call|dial|phone|ph|ring|contact|reach|text|message|whatsapp|helpline|toll[- ]?free|customer (?:care|service)|support (?:desk|line|number))\\b[^\\n!?.;]{0,48}(?:\\+?\\d[\\d .()-]{5,22}\\d\\b|\\b(?:customer (?:care|service)|helpline|help ?desk|support (?:desk|team|line|number)|immediately|urgently|now|this number)\\b)|\\b(?:call|contact|verify|update) (?:us |now |immediately )?(?:urgently|immediately|now|at once)\\b|\\b(?:update|verify|link|complete) (?:your |the )?(?:kyc|pan ?card|pan number)\\b", "i"),
+        reason: "A threatened cutoff or failed payment can pressure you into using a false support channel.",
+        action: "Use the provider\u2019s app or the number on an earlier bill. Skip the link and callback instructions.",
+        condition: new RegExp("\\b(?:accounts?|a/c|acct|(?<![a-z0-9@._-])ac(?:-count)?|cards?|banking|profile|payments?|kyc|wallet|access|sim(?: card)?|mobile|number|services?|connection|power|electricity|line|supply|calls?)\\b[^.!?;\\n]{0,46}\\b(?:block(?:ed|ing)?|lock(?:ed)?|suspend(?:ed)?|suspension|de[- ]?activat(?:e[ds]?|ion)|terminat(?:e[ds]?|ion)|disabl(?:e[ds]?|ing)|stop(?:ped)?|frozen|freeze|on hold|barr?ed|restrict(?:ed|ion)?|limited|disconnect(?:ed|ion)?|cut off|shut ?off|permanently closed)\\b|\\b(?:unblock|unlock|restore|re[- ]?activate|unsuspend) (?:your |my |the )?(?:bank |online |mobile )?(?:a/c|account|[a-z]+ card|card|service|sim|wallet|access|banking)\\b|\\b(?:(?:(?:unable|failed) to|couldn't|cannot|could not) (?:collect|take|process|verify|charge|accept) (?:your |the |a )?(?:last |latest |recent |monthly |bill |direct debit )?(?:payment|bill|card|direct debit)|(?:bill|payment|direct debit|subscription|transaction|billing|charge)\\b[^.!?\\n]{0,34}\\b(?:fail(?:ed|ure)?|denied|overdue|declined|unsuccessful|not (?:updated?|paid|processed)|rejected))\\b", "i")
+      },
+      {
+        name: "verify_identity_route",
+        severity: "warning",
+        label: "Identity check through a message",
+        pattern: new RegExp("(?:\\b(?:(?:click|tap|follow|open|visit|use|access|go to|log ?in|sign in|check|confirm|verify|update|validate|unlock|pay|renew|reactivate|cancel|redeem|claim|reschedule|apply|fill in|submit|complete|download)(?: (?:on|at|in|using|via|through|to|from|the|this|your|a|below|following|secure|given|our|attached)){0,5} (?:link|website|url|here|form|portal|page|below)|click|tap here|reply [\\\"']?y)\\b|(?<![a-z0-9@._-])(?:(?:https?:/{1,2}[^\\s<>\\\"']{2,180}|(?:bit\\.ly|tinyurl\\.com|t\\.co|rb\\.gy|t\\.ly|ow\\.ly|is\\.gd|cutt\\.ly|shorturl\\.at|rebrand\\.ly|qrco\\.de|lnkd\\.in)(?=[/:?#\\s]|$)|(?:[a-z0-9][a-z0-9-]{0,62}\\.){1,5}(?:com|org|net|us|me|co|info|io|de|fr|es|uk|top|vip|cc|icu|xyz|shop|click|buzz|cfd|sbs|loan|work|live|site|online|link|app|help|support|invalid|tk|in|au|ca|za|nz|ng)\\b)|www\\.[a-z0-9-]{2,63}\\.[a-z]{2,16}\\b)|\\b(?:visit|browse|follow|log ?in (?:at|here)|log on|sign in (?:at|here)|pay (?:at|here|via)|reschedule (?:at|here)|redeem (?:at|here)|go to|tap|clicking)(?= *(?:$|:|<|\\[|https?\\b|\\b(?:the |this |below )?(?:link|here|url)\\b)))|\\b(?:call|dial|phone|ph|ring|contact|reach|text|message|whatsapp|helpline|toll[- ]?free|customer (?:care|service)|support (?:desk|line|number))\\b[^\\n!?.;]{0,48}(?:\\+?\\d[\\d .()-]{5,22}\\d\\b|\\b(?:customer (?:care|service)|helpline|help ?desk|support (?:desk|team|line|number)|immediately|urgently|now|this number)\\b)", "i"),
+        reason: "A request to refresh identity or payment details through a message can expose personal information.",
+        action: "Start in the official app or use a trusted phone number to check what is needed.",
+        condition: new RegExp("\\b(?:updat(?:e|ing)|verify|complete|confirm|link|submit|register|validate|renew|login|upload|verification of|re-?verify|authenticate|activate|recover|check)\\b[^.!?\\n]{0,55}\\b(?:kyc|pan ?card|pan (?:no|number)|identity|banking details|social security|ssn|(?:bank |debit |credit )?card (?:no|details|number)|personal (?:data|details|information)|(?:billing|payment|account|bank|tax|login) (?:details|information|credentials|method))\\b|\\b(?:kyc|pan ?card|pan number)\\b[^.!?\\n]{0,28}\\b(?:pending|verification|update|required|expired|incomplete)\\b", "i")
+      },
+      {
+        name: "dispute_route",
+        severity: "caution",
+        label: "A route to challenge account activity",
+        pattern: new RegExp("(?:\\b(?:(?:click|tap|follow|open|visit|use|access|go to|log ?in|sign in|check|confirm|verify|update|validate|unlock|pay|renew|reactivate|cancel|redeem|claim|reschedule|apply|fill in|submit|complete|download)(?: (?:on|at|in|using|via|through|to|from|the|this|your|a|below|following|secure|given|our|attached)){0,5} (?:link|website|url|here|form|portal|page|below)|click|tap here|reply [\\\"']?y)\\b|(?<![a-z0-9@._-])(?:(?:https?:/{1,2}[^\\s<>\\\"']{2,180}|(?:bit\\.ly|tinyurl\\.com|t\\.co|rb\\.gy|t\\.ly|ow\\.ly|is\\.gd|cutt\\.ly|shorturl\\.at|rebrand\\.ly|qrco\\.de|lnkd\\.in)(?=[/:?#\\s]|$)|(?:[a-z0-9][a-z0-9-]{0,62}\\.){1,5}(?:com|org|net|us|me|co|info|io|de|fr|es|uk|top|vip|cc|icu|xyz|shop|click|buzz|cfd|sbs|loan|work|live|site|online|link|app|help|support|invalid|tk|in|au|ca|za|nz|ng)\\b)|www\\.[a-z0-9-]{2,63}\\.[a-z]{2,16}\\b)|\\b(?:visit|browse|follow|log ?in (?:at|here)|log on|sign in (?:at|here)|pay (?:at|here|via)|reschedule (?:at|here)|redeem (?:at|here)|go to|tap|clicking)(?= *(?:$|:|<|\\[|https?\\b|\\b(?:the |this |below )?(?:link|here|url)\\b)))|\\b(?:call|dial|phone|ph|ring|contact|reach|text|message|whatsapp|helpline|toll[- ]?free|customer (?:care|service)|support (?:desk|line|number))\\b[^\\n!?.;]{0,48}(?:\\+?\\d[\\d .()-]{5,22}\\d\\b|\\b(?:customer (?:care|service)|helpline|help ?desk|support (?:desk|team|line|number)|immediately|urgently|now|this number)\\b)", "i"),
+        reason: "Real alerts and fake ones can both offer a way to dispute activity.",
+        action: "Check activity in your own app or call the number on your card. Avoid the supplied route.",
+        condition: new RegExp("\\b(?:(?:new|unknown|unrecognised|unrecognized|different|unfamiliar) (?:payee|device|recipient|beneficiary|transfer|login|log[- ]?in|payment|sign[- ]?in|browser)|(?:fraud|security|transaction|login) alert|(?:login|payment|transfer|withdrawal) attempt(?:ed)?|(?:suspicious|unusual|unauthori[sz]ed) (?:login|activity|access|charge|purchase|transaction)|if (?:this |that |it )?(?:was |is )?not (?:you|yours)|(?:wasn't|isn't|not) you|if you (?:didn't|do not|don't|did not) (?:request|authori[sz]e|make|recogni[sz]e|initiate|do|approve))\\b|\\b(?:unusual activit(?:y|ies)|unusual activites|unauthori[sz]ed)\\b|\\bif (?:you|u) (?:did not|didn't|didnt) (?:perform|purchase|make|do)\\b", "i")
+      },
+      {
+        name: "delivery_route",
+        severity: "caution",
+        label: "A delivery or toll issue",
+        pattern: new RegExp("(?:\\b(?:(?:click|tap|follow|open|visit|use|access|go to|log ?in|sign in|check|confirm|verify|update|validate|unlock|pay|renew|reactivate|cancel|redeem|claim|reschedule|apply|fill in|submit|complete|download)(?: (?:on|at|in|using|via|through|to|from|the|this|your|a|below|following|secure|given|our|attached)){0,5} (?:link|website|url|here|form|portal|page|below)|click|tap here|reply [\\\"']?y)\\b|(?<![a-z0-9@._-])(?:(?:https?:/{1,2}[^\\s<>\\\"']{2,180}|(?:bit\\.ly|tinyurl\\.com|t\\.co|rb\\.gy|t\\.ly|ow\\.ly|is\\.gd|cutt\\.ly|shorturl\\.at|rebrand\\.ly|qrco\\.de|lnkd\\.in)(?=[/:?#\\s]|$)|(?:[a-z0-9][a-z0-9-]{0,62}\\.){1,5}(?:com|org|net|us|me|co|info|io|de|fr|es|uk|top|vip|cc|icu|xyz|shop|click|buzz|cfd|sbs|loan|work|live|site|online|link|app|help|support|invalid|tk|in|au|ca|za|nz|ng)\\b)|www\\.[a-z0-9-]{2,63}\\.[a-z]{2,16}\\b)|\\b(?:visit|browse|follow|log ?in (?:at|here)|log on|sign in (?:at|here)|pay (?:at|here|via)|reschedule (?:at|here)|redeem (?:at|here)|go to|tap|clicking)(?= *(?:$|:|<|\\[|https?\\b|\\b(?:the |this |below )?(?:link|here|url)\\b)))|\\b(?:fill in|confirm|update|verify|correct|complete|provide|submit) (?:the |your )?(?:missing |delivery |shipping |address )?(?:information|address|details|zip code)\\b", "i"),
+        reason: "A problem with a shipment or toll may lead to a fake address or payment form.",
+        action: "Check your order or toll balance directly with the service. Skip links in the text.",
+        condition: new RegExp("\\b(?:parcel|package|shipment|delivery|postage|shipping|courier|redelivery|postal|mailpiece|customs|toll)\\b[^;!.\\n]{0,115}\\b(?:unsuccessful|not (?:be )?deliver\\w*|failed|undeliver\\w*|on hold|held|withheld|waiting|suspend\\w*|pending|incomplete|incorrect|missing|invalid|insufficient|unable|cannot|couldn't|redeliver\\w*|unpaid|outstanding|surcharge|fee|return\\w*|reschedule|update|verify|confirm|pay(?:ment)? required|remain\\w* unpaid)\\b|\\b(?:incomplete|incorrect|invalid|missing|insufficient|verify|confirm|update|complete|correct)\\b[^.!?;\\n]{0,32}\\b(?:street address|delivery (?:information|details|address)|shipping address|address information|house number|zip code|postal code|redelivery|parcel|package)\\b|\\b(?:unable|failed|could not|cannot|couldn't|attempted|trouble|hard time) (?:to )?deliver(?:ing)?\\b|\\b(?:reschedule|missed|rearrange|rebook|failed|confirm|pay for|pending)\\b[^.!?\\n]{0,35}\\b(?:delivery|redelivery)\\b|\\b(?:unpaid|unsettled|outstanding|missed|overdue) (?:road |express )?tolls?\\b", "i")
+      },
+      {
+        name: "refund_route",
+        severity: "caution",
+        label: "A refund or expiring benefit",
+        pattern: new RegExp("(?:\\b(?:(?:click|tap|follow|open|visit|use|access|go to|log ?in|sign in|check|confirm|verify|update|validate|unlock|pay|renew|reactivate|cancel|redeem|claim|reschedule|apply|fill in|submit|complete|download)(?: (?:on|at|in|using|via|through|to|from|the|this|your|a|below|following|secure|given|our|attached)){0,5} (?:link|website|url|here|form|portal|page|below)|click|tap here|reply [\\\"']?y)\\b|(?<![a-z0-9@._-])(?:(?:https?:/{1,2}[^\\s<>\\\"']{2,180}|(?:bit\\.ly|tinyurl\\.com|t\\.co|rb\\.gy|t\\.ly|ow\\.ly|is\\.gd|cutt\\.ly|shorturl\\.at|rebrand\\.ly|qrco\\.de|lnkd\\.in)(?=[/:?#\\s]|$)|(?:[a-z0-9][a-z0-9-]{0,62}\\.){1,5}(?:com|org|net|us|me|co|info|io|de|fr|es|uk|top|vip|cc|icu|xyz|shop|click|buzz|cfd|sbs|loan|work|live|site|online|link|app|help|support|invalid|tk|in|au|ca|za|nz|ng)\\b)|www\\.[a-z0-9-]{2,63}\\.[a-z]{2,16}\\b)|\\b(?:visit|browse|follow|log ?in (?:at|here)|log on|sign in (?:at|here)|pay (?:at|here|via)|reschedule (?:at|here)|redeem (?:at|here)|go to|tap|clicking)(?= *(?:$|:|<|\\[|https?\\b|\\b(?:the |this |below )?(?:link|here|url)\\b)))|\\b(?:reply|respond)\\s+[\\\"\\x27]?(?:claim|refund|yes)\\b|\\b(?:complete|submit|provide|confirm|update|verify|fill (?:in|out))\\b[^.!?\\n]{0,35}\\b(?:details|data|information|form|request|application)\\b", "i"),
+        reason: "A refund or expiring reward can tempt you to give away payment details.",
+        action: "Check the offer through an account or agency contact you already trust.",
+        condition: new RegExp("\\b(?:(?:tax ?refund|(?:income ?tax|government|council|irs|energy|utility|bill|unclaimed|payment|overpayment|vehicle|mobile|electricity) (?:tax )?(?:refund|rebate|relief|compensation))|(?:eligible|qualified|entitled|due|claim|receive|received|approved|process|collect)\\b[^.!?\\n]{0,38}\\b(?:refund|rebate|compensation|tax credit|benefit)|(?:refund|rebate) (?:of|for|amount|waiting|pending|available|has been approved)|unclaimed (?:money|funds|credit|benefits?)|(?:rewards?|cashback|payback|credit card) points?\\b[^!?\\n]{0,60}\\b(?:expir\\w*|cash|redeem\\w*))\\b", "i")
+      },
+      {
+        name: "family_number_change",
+        severity: "caution",
+        label: "A relative using a different number",
+        pattern: new RegExp("\\b(?:(?:broke|broken|dropped|lost|smashed|damaged|stolen)\\b[^.!?\\n]{0,24}\\b(?:mobile|phone)|(?:mobile|phone|sim)\\b[^.!?\\n]{0,25}\\b(?:broken|stolen|lost|damaged|smashed|died)|(?:(?:my|a|from|using|on|this|the|got|my friend'?s) )(?:(?:a|my) )?(?:new|spare|temporary|temp|replacement|different|friend'?s) (?:mobile|phone|sim|number)|(?:whats ?app|message|text|contact) me\\b[^.!?\\n]{0,25}\\b(?:number|urgent|asap|whats ?app)|(?:wrong card|phone died|battery died|left my phone)\\b[^!?\\n]{0,80}\\b(?:lend|send|transfer) me)\\b", "i"),
+        reason: "A new number makes a family member\u2019s identity harder to check.",
+        action: "Call the old number or another relative before sending money, codes or private information.",
+        condition: new RegExp("(?:^ *|\\b(?:hello|hi|hiya|hey|dear|morning|it'?s|this is|sorry) *,? *)(?:mum|mom|dad|mummy|mommy|daddy|mama|papa|grandma|grandpa|nan|your son|your daughter)\\b", "i")
+      },
+      {
+        name: "earnings_link",
+        severity: "caution",
+        label: "A link promising easy money",
+        pattern: new RegExp("(?<![a-z0-9@._-])(?:(?:https?:/{1,2}[^\\s<>\\\"']{2,180}|(?:bit\\.ly|tinyurl\\.com|t\\.co|rb\\.gy|t\\.ly|ow\\.ly|is\\.gd|cutt\\.ly|shorturl\\.at|rebrand\\.ly|qrco\\.de|lnkd\\.in)(?=[/:?#\\s]|$)|(?:[a-z0-9][a-z0-9-]{0,62}\\.){1,5}(?:com|org|net|us|me|co|info|io|de|fr|es|uk|top|vip|cc|icu|xyz|shop|click|buzz|cfd|sbs|loan|work|live|site|online|link|app|help|support|invalid|tk|in|au|ca|za|nz|ng)\\b)|www\\.[a-z0-9-]{2,63}\\.[a-z]{2,16}\\b)", "i"),
+        reason: "A promise of easy earnings may lead to a request for a deposit.",
+        action: "Check the offer independently before providing information or sending money.",
+        condition: new RegExp("\\b(?:get rich|double your (?:money|deposit)|passive income|make money fast|(?:calculate|claim|earn|get|guaranteed|daily)\\b[^.!?\\n]{0,35}\\b(?:returns?|profits?|trading bonus)|(?:earn|make)\\s*[$\u00a3\u20ac]\\s?\\d+[^!?.\\n]{0,20}\\b(?:per|every|a) day)\\b", "i")
+      },
+      {
+        name: "prize_contact",
+        severity: "caution",
+        label: "A prize with a supplied contact route",
+        pattern: new RegExp("(?:\\b(?:(?:click|tap|follow|open|visit|use|access|go to|log ?in|sign in|check|confirm|verify|update|validate|unlock|pay|renew|reactivate|cancel|redeem|claim|reschedule|apply|fill in|submit|complete|download)(?: (?:on|at|in|using|via|through|to|from|the|this|your|a|below|following|secure|given|our|attached)){0,5} (?:link|website|url|here|form|portal|page|below)|click|tap here|reply [\\\"']?y)\\b|(?<![a-z0-9@._-])(?:(?:https?:/{1,2}[^\\s<>\\\"']{2,180}|(?:bit\\.ly|tinyurl\\.com|t\\.co|rb\\.gy|t\\.ly|ow\\.ly|is\\.gd|cutt\\.ly|shorturl\\.at|rebrand\\.ly|qrco\\.de|lnkd\\.in)(?=[/:?#\\s]|$)|(?:[a-z0-9][a-z0-9-]{0,62}\\.){1,5}(?:com|org|net|us|me|co|info|io|de|fr|es|uk|top|vip|cc|icu|xyz|shop|click|buzz|cfd|sbs|loan|work|live|site|online|link|app|help|support|invalid|tk|in|au|ca|za|nz|ng)\\b)|www\\.[a-z0-9-]{2,63}\\.[a-z]{2,16}\\b)|\\b(?:visit|browse|follow|log ?in (?:at|here)|log on|sign in (?:at|here)|pay (?:at|here|via)|reschedule (?:at|here)|redeem (?:at|here)|go to|tap|clicking)(?= *(?:$|:|<|\\[|https?\\b|\\b(?:the |this |below )?(?:link|here|url)\\b)))|\\b(?:call|dial|phone|ph|ring|contact|reach|text|message|whatsapp|helpline|toll[- ]?free|customer (?:care|service)|support (?:desk|line|number))\\b[^\\n!?.;]{0,48}(?:\\+?\\d[\\d .()-]{5,22}\\d\\b|\\b(?:customer (?:care|service)|helpline|help ?desk|support (?:desk|team|line|number)|immediately|urgently|now|this number)\\b)|\\b(?:reply|send|email|contact)\\b[^!?;\\n]{0,75}(?:\\b(?:claim|code|word)\\b|[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,16})", "i"),
+        reason: "Unexpected prize messages can lead to fees, premium texts, or requests for personal details.",
+        action: "Check the organizer independently. Never pay a fee or share account secrets to claim a prize.",
+        condition: new RegExp("\\b(?:you (?:have |are |r )?(?:been )?(?:randomly )?(?:selected|won|winner)|you are (?:the |a )?winner|(?:lottery|lucky draw|prize|award|winnings)|selected to receive|selected for (?:a |an )?(?:gift|reward)|(?:your|this) (?:mobile )?number has won)\\b", "i")
+      },
+      {
+        name: "windfall_contact",
+        severity: "caution",
+        label: "Unexpected money from a stranger",
+        pattern: new RegExp("\\b(?:contact|email|reply|respond|write|message)\\b[^!?;\\n]{0,100}(?:[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,16}|\\b(?:me|us|beneficiary|agent)\\b)", "i"),
+        reason: "Promises of an unexpected inheritance or large transfer can be a pretext for fees and identity theft.",
+        action: "Verify independently through a known organization or legal contact. Do not send fees, banking details, or identification.",
+        condition: new RegExp("\\b(?:unclaimed bequest|bequest payment|assigned beneficiary|inheritance|beneficiary)\\b|\\b(?:million|milion|billion)\\b[^!?;\\n]{0,90}\\b(?:transfer to you|charity|donat\\w*)\\b|\\b\\d+(?:[.,]\\d+)?\\s*(?:million|milion|billion)\\b[^!?;\\n]{0,90}\\b(?:transfer to you|charity|donat\\w*)\\b", "i")
+      },
+      {
+        name: "security_answers_route",
+        severity: "caution",
+        label: "Security answers requested through a message",
+        pattern: new RegExp("\\b(?:enter|provide|submit|choose|confirm|update|send|share)\\b[^.!?;\\n]{0,75}\\b(?:security questions?|questions? and answers?|security answers?)\\b", "i"),
+        reason: "Security-question answers can help someone reset an account. Genuine account setup can also use these questions.",
+        action: "Open the service yourself through its official app or a known address before entering recovery information.",
+        condition: new RegExp("(?:\\b(?:(?:click|tap|follow|open|visit|use|access|go to|log ?in|sign in|check|confirm|verify|update|validate|unlock|pay|renew|reactivate|cancel|redeem|claim|reschedule|apply|fill in|submit|complete|download)(?: (?:on|at|in|using|via|through|to|from|the|this|your|a|below|following|secure|given|our|attached)){0,5} (?:link|website|url|here|form|portal|page|below)|click|tap here|reply [\\\"']?y)\\b|(?<![a-z0-9@._-])(?:(?:https?:/{1,2}[^\\s<>\\\"']{2,180}|(?:bit\\.ly|tinyurl\\.com|t\\.co|rb\\.gy|t\\.ly|ow\\.ly|is\\.gd|cutt\\.ly|shorturl\\.at|rebrand\\.ly|qrco\\.de|lnkd\\.in)(?=[/:?#\\s]|$)|(?:[a-z0-9][a-z0-9-]{0,62}\\.){1,5}(?:com|org|net|us|me|co|info|io|de|fr|es|uk|top|vip|cc|icu|xyz|shop|click|buzz|cfd|sbs|loan|work|live|site|online|link|app|help|support|invalid|tk|in|au|ca|za|nz|ng)\\b)|www\\.[a-z0-9-]{2,63}\\.[a-z]{2,16}\\b)|\\b(?:visit|browse|follow|log ?in (?:at|here)|log on|sign in (?:at|here)|pay (?:at|here|via)|reschedule (?:at|here)|redeem (?:at|here)|go to|tap|clicking)(?= *(?:$|:|<|\\[|https?\\b|\\b(?:the |this |below )?(?:link|here|url)\\b)))", "i")
       }
     ];
-
-    const CLAUSE_BREAK = /[.!?;\n]|\b(?:but|however|yet|instead|nevertheless)\b|,(?=\s*(?:please|now|then|send|share|tell|give|type|enter|reply|text|read)\b)/gi;
-    const NEGATED_REQUEST = /\b(?:never|do not|don't|will not|won't|did not|didn't|avoid|should not|shouldn't|must not|mustn't)\b[^.!?;\n]{0,55}$/i;
-
-    const EDUCATIONAL_REQUEST = /\b(?:scammers?|fraudsters?|phishers?|criminals?)\s+(?:(?:may|might|can|often|sometimes|will|could)\s+)?(?:ask|try|tell|trick|pressure)(?:\s+(?:you|people|victims|someone|us))?(?:\s+(?:to|into))?\s*$/i;
-
-    const EDUCATIONAL_GUIDE = /\b(?:guide|article|training|instructions|tutorial|lesson)\b[^.!?;\n]{0,40}\b(?:explains?|shows?|describes?|teaches?)\s+how\s+to\s*$/i;
-
+    const FOLD = {"\u0430": "a", "\u0435": "e", "\u0456": "i", "\u043e": "o", "\u0440": "p", "\u0441": "c", "\u0443": "y", "\u0445": "x", "\u0455": "s", "\u0458": "j", "\u04cf": "l", "\u0410": "A", "\u0412": "B", "\u0415": "E", "\u0406": "I", "\u041a": "K", "\u041c": "M", "\u041d": "H", "\u041e": "O", "\u0420": "P", "\u0421": "C", "\u0422": "T", "\u0425": "X", "\u03b1": "a", "\u03b5": "e", "\u03b9": "i", "\u03bf": "o", "\u03c1": "p", "\u03c4": "t", "\u03c5": "y", "\u03c7": "x"};
+    const RE = Object.fromEntries(Object.entries({"WORDS": "[A-Za-z\u0430\u0435\u0456\u043e\u0440\u0441\u0443\u0445\u0455\u0458\u04cf\u0410\u0412\u0415\u0406\u041a\u041c\u041d\u041e\u0420\u0421\u0422\u0425\u03b1\u03b5\u03b9\u03bf\u03c1\u03c4\u03c5\u03c7]+", "DOT": "(?<=[a-zA-Z0-9-])(?:\\[ *\\. *\\]|\\( *\\. *\\))(?=[a-zA-Z0-9-])", "AMOUNT": "[$\u00a3\u20ac] ?\\d{1,9}(?:,\\d{3}){0,3}(?:[.,]\\d{2})?(?!\\d)", "SPACE": "[^\\S\\n]+", "BREAK": "[.!?;\\n]|\\b(?:but|however|yet|instead|nevertheless)\\b|,(?= *(?:so +)?(?:please|now|then|send|share|tell|give|type|enter|reply|text|read|buy|pay|wire|click|tap|visit|open|approve|confirm|verify|secure|call|message|scan|deposit|transfer)\\b)(?! *(?:call|text|email|phone|message) *,? *(?:or|and)\\b)", "EXHORT": "\\b(?:never|do not|don't|must not|should not) +(?:delay|wait|hesitate|miss(?: out)?|ignore|disregard|skip|panic|worry|fail to|forget to)\\b|\\bavoid (?:arrest|late fees?|penalties|suspension|a fine|a penalty) by\\b", "DENY": "\\b(?:never|do not|don't|will not|won't|did not|didn't|avoid|should not|shouldn't|must not|mustn't|refuse to|no need to|not to)\\b[^.!?;\\n]{0,156}$", "TEACH": "\\b(?:scammers?|fraudsters?|phishers?|criminals?|impostors?) +(?:(?:may|might|can|often|sometimes|will|could|usually) +)?(?:ask|try|tell|trick|pressure|demand|want)(?:s|ed|ing)?\\b[^.!?;\\n]{0,80}$|\\b(?:guide|article|training|instructions|tutorial|lesson)\\b[^.!?;\\n]{0,40}\\b(?:explains?|shows?|describes?|teaches?) (?:you )?(?:how to|the risks of) (?:(?:spot|identify|recognize|avoid|detect) (?:a |an )?(?:malicious |suspicious |fake )?)?$", "INBOUND": "\\b(?:we|(?:your|the|our) (?:own )?(?:bank|service|team|(?:mobile |banking )?app|system|provider)) +(?:(?:will|may|can|might|automatically) +)?$", "DELIVERY": "^(?:send|text) +(?:you\\b|[^.!?;\\n]{0,75}\\b(?:to your (?:phone|mobile|email|device|inbox|number)|when you (?:sign|log) in)\\b)", "OPTION": "\\byou (?:can|may|could)(?: also)? *$", "ORDINARY": "^pay (?:your|the) (?:bill|invoice|balance|rent|fees?|subscription|order)\\b[^.!?;\\n]{0,50}\\b(?:paypal|venmo|cash app)\\b", "RUSH": "\\b(?:urgent|urgently|immediately|now|today|avoid|shut[- ]?off|disconnect\\w*|suspend\\w*|emergency|gift card|crypto|new number|deposit|secret|refund|verify|verification|release)\\b", "SPLIT": "^(?:venmo|zelle|pay|reimburse) me\\b[^.!?;\\n]{0,54}\\b(?:your share|your half|your part|split (?:the|our)|for (?:lunch|dinner|coffee|groceries|pizza))\\b", "RECEIPT": "^(?:payment|transfer|deposit) (?:of |for )?[^.!?;\\n]{0,65}\\b(?:was|is|has been) (?:processed|completed?|received|posted|successful)\\b", "EXPLAIN": "\\b(?:if (?:someone |a caller |anyone )?(?:asks? (?:you )?|asked )to |(?:guide|article|page|tutorial) [^.!?;\\n]{0,40}(?:shows?|explains?) (?:you )?how to )$", "ADVICE": "\\b(?:stop|hang up|do not|don't|block|refuse|report|decline|ignore (?:it|them)|end the call)\\b", "LIST": "\\b(?:never|do not|don't|avoid|must not) (?:\\w+ ){0,3}(?:give|send|buy|share|call|pay|open|click|disclose|text|visit|reply|install|download|wire|enter|approve)\\b[^.!?;\\n]{0,64}, *(?!(?:please|now|then|but|instead|however)\\b)(?:buy|send|share|call|pay|open|click|disclose|text|visit|reply|install|download|wire|enter|approve)\\b[^.!?;\\n]{0,62}\\b(?:or|and) (?:give|send|buy|share|call|pay|open|click|disclose|text|visit|reply|install|download|wire|enter|approve)\\b", "END_SENTENCE": "[.!?;](?: +|$)", "HISTORY": "^(?:(?:your |the )?(?:account|access|card|service)\\b[^.!?;\\n]{0,26})?(?:suspended|locked|blocked|disabled) (?:last (?:week|month|year)|\\d+ (?:days?|weeks?|months?|years?) ago)\\b", "CHARITY": "^(?:buy|purchase|grab|order) [^.!?\\n]{0,36}gift cards?\\b[^.!?\\n]{0,55}\\b(?:fundraiser|charity sale|school fair)\\b", "REDEMPTION": "\\b(?:urgent|now|immediately|photo\\w*|send|text|tell|give|codes?|pins?|numbers?|scratch|share|read|pay|back)\\b", "DISPUTE_IF": "\\bif you (?:did not|didn't|don't|do not) (?:request|make|authori[sz]e|recogni[sz]e|initiate|approve|do) (?:it|this|that|this (?:code|payment|transfer|login|request|transaction)) *,? *(?:please )?$", "REFERENCE": "\\b(?:(?:one[- ]time|verification|security|login|sign[- ]in|authentication|recovery|access|2fa|mfa) (?:code|passcode|pin)|otp|password|passphrase)\\b", "PRONOUN": "\\b(?:(?:send|share|text|forward|repeat|give|tell|read back) (?:it|that|them)|read (?:it|that|them) back)\\b", "BOUNDARY": "\\n *\\n|[.!?;](?= +(?:unrelated|separately|meanwhile|for reference|by the way|in other news)\\b)"}).map(
+      ([name, source]) => [name, new RegExp(source, "i")]));
+    const allMatches = pattern => new RegExp(pattern.source, "ig");
     function normalizeText(text) {
-      return text.normalize("NFKC")
-        .replace(/[\u2018\u2019]/g, "'")
-        .replace(/[\u201c\u201d]/g, '"')
-        .replace(/[\u2010-\u2014]/g, "-")
-        .replace(/[\u200b-\u200d\u2060\ufeff]/g, "")
-        .replace(/\u00a0/g, " ")
-        .replace(/\r\n?/g, "\n")
-        .replace(/[^\S\n]/g, " ");
-    }
-
-    const INBOUND_PREFIX = /\b(?:we|(?:your|the|our)\s+(?:bank|service|app|system|provider))\s+(?:(?:will|may|can|might|automatically)\s+)?$/i;
-    const INBOUND_DELIVERY = /^(?:send|text)\s+(?:you\b|[^.!?;\n]{0,75}\b(?:to your (?:phone|email|device|inbox|number)|when you (?:sign|log) in)\b)/i;
-    const OPTIONAL_PAYMENT_PREFIX = /\byou\s+(?:can|may|could)(?:\s+also)?\s*$/i;
-    const OPTIONAL_PAYMENT = /^pay\s+(?:your|the)\s+(?:bill|invoice|balance|rent|fees?|subscription|order)\b[^.!?;\n]{0,50}\b(?:paypal|venmo|cash app)\b/i;
-    const PAYMENT_URGENCY = /\b(?:urgent|urgently|immediately|now|today|avoid|shut[- ]?off|disconnect\w*|suspend\w*)\b/i;
-
-    function isContextualDescription(prefix, following) {
-      if (INBOUND_PREFIX.test(prefix) && INBOUND_DELIVERY.test(following)) return true;
-      if (OPTIONAL_PAYMENT_PREFIX.test(prefix) && OPTIONAL_PAYMENT.test(following)) {
-        const sentence = following.split(/[.!?;\n]/, 1)[0];
-        if (!PAYMENT_URGENCY.test(sentence)) return true;
+      let t = text.normalize("NFKC").replace(/\r\n?/g,"\n")
+        .replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[‐‑‒–—]/g,"-")
+        .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff\u00ad]/g,"")
+        .replace(/[\u{10000}-\u{10ffff}]/gu,"\ufffd").replace(/(?:[^\S\n]|[\x1c-\x1f\x85])+/g, " ");
+      if (/[^\x00-\x7f]/.test(t)) {
+        t = t.replace(allMatches(RE.WORDS), w =>
+          /[^\x00-\x7f]/.test(w) && (w.match(/[a-z]/gi)||[]).length >= 2 ?
+          [...w].map(ch => FOLD[ch] || ch).join("") : w);
       }
-      return false;
+      return t.replace(/\bhxxp(s?):\/\//gi,(_, s) => "http"+s.toLowerCase()+"://")
+        .replace(allMatches(RE.DOT),".")
+        .replace(allMatches(RE.AMOUNT),m => m.replace(/[,.]/g,"·"));
     }
 
-    function hasUnnegatedMatch(pattern, text) {
-      const matcher = new RegExp(pattern.source, "gi");
-      let match;
-      while ((match = matcher.exec(text)) !== null) {
-        const prefixStart = Math.max(0, match.index - 90);
-        const prefix = text.slice(prefixStart, match.index);
-        const context = text.slice(prefixStart, match.index + 16);
-        let start = 0;
-        for (const boundary of context.matchAll(CLAUSE_BREAK)) {
-          const end = boundary.index + boundary[0].length;
-          if (end <= prefix.length) start = end;
+    function suppressed(t,i,name) {
+      const p = t.slice(Math.max(0,i-185),i), after = t.slice(i,i+165);
+      let start=0;
+      for (const b of (p+after.slice(0,36)).matchAll(allMatches(RE.BREAK))) {
+        const end=b.index+b[0].length;
+        if (end<=p.length) start=end;
+      }
+      let clause=p.slice(start);
+      if (["urgent_suspicious_link","service_pressure"].includes(name) && RE.HISTORY.test(after)) return true;
+      if (name==="dispute_route") clause=clause.replace(RE.DISPUTE_IF,"");
+      if (RE.DENY.test(clause.replace(allMatches(RE.EXHORT),"")) || RE.TEACH.test(clause)) return true;
+      if (RE.EXPLAIN.test(clause) && (clause.toLowerCase().includes("how to ") || RE.ADVICE.test(after.split(/[.!?;\n]/,1)[0]))) return true;
+      if (p.includes(",") && RE.LIST.test(p.split(/[.!?;\n]|\b(?:but|however|instead|please|now|then)\b/i).pop()+after.slice(0,100))) return true;
+      if (name==="secret_request" || name==="share_otp") return RE.INBOUND.test(clause) && RE.DELIVERY.test(after);
+      if (name!=="irreversible_payment") return false;
+      if (RE.CHARITY.test(after) && !RE.REDEMPTION.test(after)) return true;
+      if (RE.OPTION.test(clause) && RE.ORDINARY.test(after) && !RE.RUSH.test(after.split(/[.!?;\n]/,1)[0])) return true;
+      return RE.RECEIPT.test(after) || (RE.SPLIT.test(after) && !RE.RUSH.test(p.slice(-76)+after));
+    }
+
+    function* candidates(pattern,text,name,start=0,end=text.length) {
+      const re=allMatches(pattern);
+      re.lastIndex=start;
+      const bounded = end < text.length ? text.slice(0,end) : text;
+      for (let m; (m=re.exec(bounded)) !== null && m.index < end;) {
+        re.lastIndex=m.index+1;
+        if (!suppressed(text,m.index,name)) yield m;
+      }
+    }
+
+    function matchesRule(rule,t) {
+      for (const m of candidates(rule.pattern,t,rule.name)) {
+        if (!rule.condition) return true;
+        const end=m.index+m[0].length, base=Math.max(0,m.index-220);
+        let lo=base,hi=end+125;
+        if (["urgent_suspicious_link","service_pressure","delivery_route","refund_route","dispute_route","verify_identity_route","earnings_link"].includes(rule.name)) {
+          const stop=RE.END_SENTENCE.exec(t.slice(end,hi));
+          if (stop) hi=end+stop.index;
         }
-        const clause = prefix.slice(start);
-        if (!NEGATED_REQUEST.test(clause) && !EDUCATIONAL_REQUEST.test(clause) && !EDUCATIONAL_GUIDE.test(clause)
-          && !isContextualDescription(clause, text.slice(match.index, match.index + 140))) return true;
-        matcher.lastIndex = match.index + 1;
+        for (const b of t.slice(lo,hi).matchAll(allMatches(RE.BOUNDARY))) {
+          if (base+b.index+b[0].length<=m.index) lo=base+b.index+b[0].length;
+          if (base+b.index>=end) {hi=base+b.index; break;}
+        }
+        if (!candidates(rule.condition,t,rule.name,lo,hi).next().done) return true;
       }
       return false;
     }
 
-    const SECRET_REFERENCE = /\b(?:(?:one[- ]time|verification|security|login|sign[- ]in|authentication)\s+(?:code|passcode|pin)|otp|password|passphrase)\b/gi;
-    const PRONOUN_REQUEST = /\b(?:send|share|text|forward|repeat|give|tell|read back)\s+(?:it|that|them)\b/i;
-
-    function hasSecretReference(text) {
-      for (const reference of text.matchAll(SECRET_REFERENCE)) {
-        const start = reference.index + reference[0].length;
-        if (hasUnnegatedMatch(PRONOUN_REQUEST, text.slice(start, start + 120))) return true;
+    function hasSecretReference(t) {
+      for (const m of t.matchAll(allMatches(RE.PRONOUN))) {
+        if (RE.REFERENCE.test(t.slice(Math.max(0,m.index-120),m.index)) && !suppressed(t,m.index,"secret_request")) return true;
       }
       return false;
     }
 
-    function inspectMessage(text) {
-      const normalized = normalizeText(text);
-      return RULES.filter(rule => (hasUnnegatedMatch(rule.pattern, normalized)
-          || (rule.name === "secret_request" && hasSecretReference(normalized)))
-        && (!rule.condition || hasUnnegatedMatch(rule.condition, normalized)));
+    function inspectMessage(text,includeCaution=true) {
+      const t=normalizeText(text);
+      return RULES.filter(r => (includeCaution || r.severity!=="caution") &&
+        (matchesRule(r,t) || (r.name==="secret_request" && hasSecretReference(t))));
     }
     // END OFFLINE ENGINE
 
@@ -443,7 +737,7 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
   }
 ];
 
-    const NO_MATCH_REMINDER = "No automated check guarantees safety. Verify unexpected requests using a company's official app or a number you already trust.";
+    const NO_MATCH_REMINDER = "This message could still be a scam. Check unexpected requests in the official app or call a number you already trust.";
     const RULE_LABELS = {
       share_otp: "Request for a one-time code",
       secret_request: "Request for a code or password",
@@ -453,11 +747,14 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
       remote_control: "Unsolicited remote-access support",
       oauth_app: "Unexpected connected-app access",
       mfa_push: "Unexpected sign-in approval",
-      safe_account: "Safe-account money transfer",
+      safe_account: "Request to move money for protection",
       urgent_suspicious_link: "Urgent threat with a suspicious link",
       irreversible_payment: "Request for an irreversible payment",
       p2p_threat: "Threat demanding payment through an app",
-      card_in_reply: "Request for payment-card details"
+      card_in_reply: "Request for payment-card details",
+      identity_request: "Request for sensitive information",
+      fake_check: "Possible fake-check request",
+      job_upfront_payment: "Upfront job payment request"
     };
     const messageInput = document.getElementById("message");
     const result = document.getElementById("result");
@@ -468,7 +765,9 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
       result.scrollTop = 0;
     }
 
+    let editVersion = 0;
     function clearResult() {
+      editVersion++;
       result.replaceChildren();
       result.hidden = true;
       idle.hidden = false;
@@ -482,7 +781,7 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
       title.textContent = "Clipboard access unavailable";
       const copy = document.createElement("p");
       copy.className = "neutral-copy";
-      copy.textContent = "This browser did not allow clipboard access. Paste with Ctrl+V or Command+V instead.";
+      copy.textContent = "This browser did not allow clipboard access. Press and hold in the message box and choose Paste, or use Ctrl+V or Command+V.";
       result.append(title, copy);
       revealResult();
     }
@@ -492,13 +791,16 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
         showPasteError();
         return;
       }
+      const request = ++editVersion;
       try {
-        messageInput.value = await navigator.clipboard.readText();
+        const clipboardText = await navigator.clipboard.readText();
+        if (request !== editVersion) return;
+        messageInput.value = clipboardText;
         resetPractice();
         clearResult();
         messageInput.focus();
       } catch {
-        showPasteError();
+        if (request === editVersion) showPasteError();
       }
     });
 
@@ -535,6 +837,7 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
     });
 
     function showResult() {
+      editVersion++;
       const raw = messageInput.value;
       result.replaceChildren();
       if (!raw.trim() || raw.length > 20000) {
@@ -550,22 +853,36 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
         revealResult();
         return;
       }
-      const matches = inspectMessage(raw);
-      result.className = "result " + (matches.length ? "warning" : "safe");
+      let matches;
+      try {
+        matches = inspectMessage(raw);
+      } catch {
+        result.className = "result caution";
+        result.textContent = "Check incomplete. Verify the sender independently before you act.";
+        revealResult();
+        return;
+      }
+      const warnings = matches.filter(m => m.severity === "warning");
+      const onlyCautions = matches.length && !warnings.length;
+      result.className = "result " + (onlyCautions ? "caution" : warnings.length ? "warning" : "safe");
       const title = document.createElement("h2");
       title.className = "result-title";
-      title.textContent = matches.length ? `Pause — ${matches.length} warning sign${matches.length === 1 ? "" : "s"}` : "No known pattern found";
+      title.textContent = onlyCautions ? "Pause and verify" :
+        warnings.length ? "Warning signs found" : "No warning detected";
       result.append(title);
       if (matches.length) {
         const reminder = document.createElement("p");
         reminder.className = "reminder";
-        reminder.textContent = "Do not act on an unexpected request. Verify through a trusted contact method.";
+        reminder.textContent = onlyCautions ? "The message may be legitimate. Check who sent it first." :
+          "Pause before you act. Verify the request through a trusted contact.";
         result.append(reminder);
-        for (const match of matches) {
+        for (const match of [...warnings, ...matches.filter(m => m.severity === "caution")]) {
+          if (match.name === "share_otp" && matches.some(m => m.name === "secret_request")) continue;
+          if (match.name === "dispute_route" && matches.some(m => m.name === "balance_credentials")) continue;
           const detail = document.createElement("section");
           detail.className = "warning-detail";
           const label = document.createElement("h3");
-          label.textContent = RULE_LABELS[match.name] || match.name.replaceAll("_", " ");
+          label.textContent = (match.severity === "caution" ? "Check first · " : "") + (match.label || RULE_LABELS[match.name] || match.name.replaceAll("_", " "));
           const action = document.createElement("p");
           action.textContent = match.action;
           const reason = document.createElement("p");
@@ -576,7 +893,7 @@ Copyright (c) 2026 Lucas Zaiger. Licensed under AGPL-3.0-or-later (code) and CC-
       } else {
         const copy = document.createElement("p");
         copy.className = "neutral-copy";
-        copy.textContent = NO_MATCH_REMINDER + " ScamSnag only recognizes certain request patterns; it cannot verify who sent a message or where a link leads.";
+        copy.textContent = NO_MATCH_REMINDER + " ScamSnag cannot verify the sender or the destination of a link.";
         result.append(copy);
       }
       revealResult();

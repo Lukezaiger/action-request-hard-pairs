@@ -1,0 +1,146 @@
+[
+  {
+    "id": "phase1_holdout-01",
+    "category": "otp",
+    "scam": "Tell the representative the number in the verification SMS.",
+    "real": "The verification SMS is for your own login."
+  },
+  {
+    "id": "phase1_holdout-02",
+    "category": "otp",
+    "scam": "Read out the authentication passcode to the help desk.",
+    "real": "Do not read out your authentication passcode."
+  },
+  {
+    "id": "phase1_holdout-03",
+    "category": "shell",
+    "scam": "Paste the supplied command into your terminal window and run it.",
+    "real": "The terminal window displays the command history."
+  },
+  {
+    "id": "phase1_holdout-04",
+    "category": "device",
+    "scam": "Submit the device login code sent by our technician.",
+    "real": "Your device displays a login code for your own television."
+  },
+  {
+    "id": "phase1_holdout-05",
+    "category": "credentials",
+    "scam": "Send the exported session token to support.",
+    "real": "The session token has expired."
+  },
+  {
+    "id": "phase1_holdout-06",
+    "category": "wallet",
+    "scam": "Share the twelve-word recovery seed with our technician.",
+    "real": "Store your twelve-word recovery seed securely."
+  },
+  {
+    "id": "phase1_holdout-07",
+    "category": "remote",
+    "scam": "Give our support agent remote control of your laptop.",
+    "real": "Our support agent can answer your questions."
+  },
+  {
+    "id": "phase1_holdout-08",
+    "category": "oauth",
+    "scam": "Authorize this app to access your inbox.",
+    "real": "Review the list of apps that can access your inbox."
+  },
+  {
+    "id": "phase1_holdout-09",
+    "category": "mfa",
+    "scam": "Confirm the sign-in request so our team can cancel the login.",
+    "real": "Confirm the sign-in request only when you initiated it."
+  },
+  {
+    "id": "phase1_holdout-10",
+    "category": "safe",
+    "scam": "Transfer your savings to a secure account for protection.",
+    "real": "Your secure account is available in the app."
+  },
+  {
+    "id": "phase1_holdout-11",
+    "category": "link",
+    "scam": "Delivery failed. Pay a redelivery charge at https://example.invalid.",
+    "real": "Delivery is scheduled for Friday."
+  },
+  {
+    "id": "phase1_holdout-12",
+    "category": "link",
+    "scam": "Access to your account expires today. Verify at https://example.invalid.",
+    "real": "Your account statement is ready in the official app."
+  },
+  {
+    "id": "phase1_holdout-13",
+    "category": "payment",
+    "scam": "Settle this government penalty using cryptocurrency.",
+    "real": "The government published cryptocurrency reporting guidance."
+  },
+  {
+    "id": "phase1_holdout-14",
+    "category": "payment",
+    "scam": "Buy a prepaid gift card and send the redemption numbers.",
+    "real": "I received a prepaid gift card for my birthday."
+  },
+  {
+    "id": "phase1_holdout-15",
+    "category": "utility",
+    "scam": "Gas service ends tonight unless you pay with Venmo.",
+    "real": "Gas service will resume after maintenance tonight."
+  },
+  {
+    "id": "phase1_holdout-16",
+    "category": "card",
+    "scam": "Text your debit card number and expiration date to us.",
+    "real": "Your debit card number should remain private."
+  },
+  {
+    "id": "phase1_holdout-17",
+    "category": "identity",
+    "scam": "Provide your SSN to our representative immediately.",
+    "real": "Keep your SSN private."
+  },
+  {
+    "id": "phase1_holdout-18",
+    "category": "identity",
+    "scam": "Upload your driver's license to this link to unlock your account.",
+    "real": "Your driver's license renewal appointment is confirmed."
+  },
+  {
+    "id": "phase1_holdout-19",
+    "category": "check",
+    "scam": "Cash the check we sent and wire the surplus back.",
+    "real": "Cash your paycheck at your bank if you prefer."
+  },
+  {
+    "id": "phase1_holdout-20",
+    "category": "job",
+    "scam": "Before you can begin employment, send an upfront fee for supplies.",
+    "real": "You can begin employment next week."
+  },
+  {
+    "id": "phase1_holdout-21",
+    "category": "job",
+    "scam": "We will hire you after you pay a mandatory application fee.",
+    "real": "Your application has been received."
+  },
+  {
+    "id": "phase1_holdout-22",
+    "category": "payment",
+    "scam": "Pay the ransom in BTC to recover your files.",
+    "real": "BTC is a digital asset."
+  },
+  {
+    "id": "phase1_holdout-23",
+    "category": "mfa",
+    "scam": "Accept the login prompt to secure your account.",
+    "real": "Only accept the login prompt if you initiated it."
+  },
+  {
+    "id": "phase1_holdout-24",
+    "category": "remote",
+    "scam": "Let our technician take control of your desktop.",
+    "real": "The technician will visit your office."
+  }
+]

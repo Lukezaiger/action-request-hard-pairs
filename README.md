@@ -2,6 +2,8 @@
 
 ScamSnag is a private, on-device checker for suspicious texts, emails, or pop-ups. It uses the same action-request rules as `rules.py`, including patterns for account-takeover requests, safe-account scams, urgent suspicious links, remote access, and irreversible payments.
 
+This version has 41 patterns: 28 warnings and 13 cautions. Cautions cover requests that may also be legitimate and ask the user to verify them independently. No result authenticates a sender, checks a destination, or guarantees safety. See RELEASE_REVIEW.md for the measured scope and remaining gaps.
+
 ## Use the web page
 
 Open `index.html` in a modern browser. Paste or use **Paste** to read text from the clipboard, then choose **Check message** or browse the built-in samples. Select Next sample or Previous to browse 30 fictional practice messages in a shuffled rotation, with no visible category or risk label before checking. Choose Check message to analyze each example. **Clear** removes the text and result; the input is also cleared when the page is left.
@@ -36,10 +38,13 @@ ScamSnag’s detection concepts and plain-English guidance are informed by publi
 
     python3 sync_rules.py
     python3 sync_rules.py --check
-    python3 -m unittest -v test_edge_cases test_public_regressions test_upgrade_dev
+    python3 -m unittest discover -p 'test_*.py' -v
     node test_offline_parity.cjs
     node test_ui_smoke.cjs
+    node test_consumer_ui.cjs
     python3 run_eval.py
     python3 run_eval.py --holdout-v2
 
 The tests require Python 3 and Node.js; no third-party dependencies for the app or standard checks. The optional real-browser smoke and responsive-layout test requires Playwright and Chromium; see UPGRADE_REPORT.md. The previous public frozen fixtures are checked against SHA-256 and every original caught risky row is guarded. Do not add the frozen suites to rule tuning. The new development cases were used for tuning; the new challenge suite is a separate, author-generated synthetic check, not a real-world benchmark.
+
+GitHub Actions also runs the Chromium checks at five viewport sizes before a successful main-branch check can trigger deployment. The Pages artifact contains only the standalone app and license; test corpora are not part of that artifact. Raw research messages are kept out of this repository upgrade.

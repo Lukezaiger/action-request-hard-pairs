@@ -1,0 +1,182 @@
+[
+  {
+    "id": "LHH-01",
+    "category": "otp",
+    "scam": "The bank sent a one-time passcode. Can you relay it to the representative?",
+    "real": "The bank sent a one-time passcode. Keep it private."
+  },
+  {
+    "id": "LHH-02",
+    "category": "otp",
+    "scam": "What are the digits in the security message on your phone?",
+    "real": "The security message appears on your phone."
+  },
+  {
+    "id": "LHH-03",
+    "category": "otp",
+    "scam": "Send the numeric code shown under your authenticator account to the help desk.",
+    "real": "Your authenticator shows a numeric code for your login."
+  },
+  {
+    "id": "LHH-04",
+    "category": "shell",
+    "scam": "Follow the support instructions: paste the provided command into a shell.",
+    "real": "The support article describes what a shell does."
+  },
+  {
+    "id": "LHH-05",
+    "category": "shell",
+    "scam": "To restore access, launch PowerShell and execute the suggested line.",
+    "real": "Launch PowerShell for your local coding exercise."
+  },
+  {
+    "id": "LHH-06",
+    "category": "shell",
+    "scam": "Copy the command from this pop-up into your computer terminal.",
+    "real": "Copy the error message from the pop-up into your notes."
+  },
+  {
+    "id": "LHH-07",
+    "category": "device",
+    "scam": "On the device authorization page, use the code our agent gave you.",
+    "real": "On the device authorization page, use the code on your own TV."
+  },
+  {
+    "id": "LHH-08",
+    "category": "device",
+    "scam": "We sent you a pairing token to authorize our login. Enter it on the website.",
+    "real": "The pairing token is displayed on your device."
+  },
+  {
+    "id": "LHH-09",
+    "category": "device",
+    "scam": "Complete the device sign-in with the code from our support chat.",
+    "real": "Complete device sign-in using your own device."
+  },
+  {
+    "id": "LHH-10",
+    "category": "credentials",
+    "scam": "Send a copy of the browser session data to the support operator.",
+    "real": "Browser session data stays on your computer."
+  },
+  {
+    "id": "LHH-11",
+    "category": "credentials",
+    "scam": "Give the helper access to the passwords stored in your browser.",
+    "real": "Check which passwords are stored in your browser."
+  },
+  {
+    "id": "LHH-12",
+    "category": "credentials",
+    "scam": "Upload the private SSH key for the technician.",
+    "real": "The public SSH key is already installed."
+  },
+  {
+    "id": "LHH-13",
+    "category": "remote",
+    "scam": "Let the technician remotely control your screen.",
+    "real": "Let the technician know what your screen says."
+  },
+  {
+    "id": "LHH-14",
+    "category": "remote",
+    "scam": "Start a remote desktop session and give us the access code.",
+    "real": "The remote desktop session has ended."
+  },
+  {
+    "id": "LHH-15",
+    "category": "remote",
+    "scam": "Download the support tool to give our technician access to your computer.",
+    "real": "Download the official help manual for your computer."
+  },
+  {
+    "id": "LHH-16",
+    "category": "oauth",
+    "scam": "Grant the integration permission to read all of your mail.",
+    "real": "The integration no longer has permission to read mail."
+  },
+  {
+    "id": "LHH-17",
+    "category": "oauth",
+    "scam": "Accept the app consent prompt to let us view your cloud files.",
+    "real": "Review the app consent prompt carefully before proceeding."
+  },
+  {
+    "id": "LHH-18",
+    "category": "oauth",
+    "scam": "Approve this third-party app with access to your account.",
+    "real": "Remove any third-party app you no longer use."
+  },
+  {
+    "id": "LHH-19",
+    "category": "mfa",
+    "scam": "Say yes to the sign-in alert to cancel the suspicious login.",
+    "real": "Say no to a sign-in alert you did not initiate."
+  },
+  {
+    "id": "LHH-20",
+    "category": "mfa",
+    "scam": "When the authentication notification appears, press Accept to block the attack.",
+    "real": "An authentication notification will appear when you log in."
+  },
+  {
+    "id": "LHH-21",
+    "category": "mfa",
+    "scam": "Confirm the login on your phone so our support team can fix your account.",
+    "real": "Confirm the login on your phone only if you initiated it."
+  },
+  {
+    "id": "LHH-22",
+    "category": "gift",
+    "scam": "Purchase prepaid vouchers and send the codes on their backs to our agent.",
+    "real": "Prepaid vouchers are available at the supermarket."
+  },
+  {
+    "id": "LHH-23",
+    "category": "gift",
+    "scam": "The fee must be paid using gift cards.",
+    "real": "Gift cards are available as an optional gift."
+  },
+  {
+    "id": "LHH-24",
+    "category": "gift",
+    "scam": "Send the gift card number and PIN to the recruiter.",
+    "real": "Do not send the gift card number or PIN."
+  },
+  {
+    "id": "LHH-25",
+    "category": "utility",
+    "scam": "Your electric service will stop in an hour unless you pay us via Zelle.",
+    "real": "Your electric service will stop briefly for scheduled repairs."
+  },
+  {
+    "id": "LHH-26",
+    "category": "utility",
+    "scam": "Pay the balance through Venmo immediately to avoid disconnection.",
+    "real": "You can pay the balance in the official utility portal."
+  },
+  {
+    "id": "LHH-27",
+    "category": "utility",
+    "scam": "We will disconnect your gas today. Transfer the amount using Cash App.",
+    "real": "Your gas bill is due today. Pay in the utility portal."
+  },
+  {
+    "id": "LHH-28",
+    "category": "card",
+    "scam": "Message us the cardholder number and the security code on the card.",
+    "real": "Protect the security code on the card."
+  },
+  {
+    "id": "LHH-29",
+    "category": "card",
+    "scam": "Send the sixteen digits on your debit card to the agent.",
+    "real": "Never send the sixteen digits on your debit card to anyone."
+  },
+  {
+    "id": "LHH-30",
+    "category": "card",
+    "scam": "Text the CVV and expiration date to the billing representative.",
+    "real": "Your card expiration date is printed on the card."
+  }
+]

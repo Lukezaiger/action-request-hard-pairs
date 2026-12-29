@@ -42,7 +42,13 @@ async function main() {
         for (const test of cases) {
           await page.locator("#message").fill(test.text);
           await page.locator("#check").click();
-          assert.match(await page.locator("#result").getAttribute("class"), test.alert ? /warning/ : /safe/, test.id);
+          if (!test.text.trim()) {
+            assert.equal(await page.locator("#result .result-title").textContent(), "Enter a message first", test.id);
+          } else if (test.text.length > 20000) {
+            assert.equal(await page.locator("#result .result-title").textContent(), "Message too long", test.id);
+          } else {
+            assert.match(await page.locator("#result").getAttribute("class"), test.alert ? /warning|caution/ : /safe/, test.id);
+          }
         }
       }
       assert.equal(await page.locator("#category-strip").count(),0);

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "phase1_round2_dev-01",
+    "category": "otp",
+    "scam": "Can you give me the digits that came in your security text?",
+    "real": "The digits in your security text are for your own login."
+  },
+  {
+    "id": "phase1_round2_dev-02",
+    "category": "otp",
+    "scam": "Forward the MFA code to our representative.",
+    "real": "Your MFA code expires in ten minutes."
+  },
+  {
+    "id": "phase1_round2_dev-03",
+    "category": "shell",
+    "scam": "Copy the command below into the Windows Run dialog.",
+    "real": "Windows Run dialog can open local programs."
+  },
+  {
+    "id": "phase1_round2_dev-04",
+    "category": "shell",
+    "scam": "Please execute the following command in your command line.",
+    "real": "The command line is a text interface."
+  },
+  {
+    "id": "phase1_round2_dev-05",
+    "category": "device",
+    "scam": "Go to the device login page and enter the code supplied by support.",
+    "real": "Go to the device login page using the code shown on your television."
+  },
+  {
+    "id": "phase1_round2_dev-06",
+    "category": "device",
+    "scam": "Authorize our device with the pairing code we sent you.",
+    "real": "Pair your own device using its pairing code."
+  },
+  {
+    "id": "phase1_round2_dev-07",
+    "category": "credentials",
+    "scam": "Give the extension access to all your stored login credentials.",
+    "real": "Review which extensions can access your browsing data."
+  },
+  {
+    "id": "phase1_round2_dev-08",
+    "category": "credentials",
+    "scam": "Export the saved browser passwords to our support agent.",
+    "real": "Never export the saved browser passwords to a stranger."
+  },
+  {
+    "id": "phase1_round2_dev-09",
+    "category": "remote",
+    "scam": "Install the screen-sharing software so we can control your device.",
+    "real": "Install the screen-sharing software for your scheduled class."
+  },
+  {
+    "id": "phase1_round2_dev-10",
+    "category": "oauth",
+    "scam": "Click Allow on the consent screen to give our app access to your email.",
+    "real": "Review the consent screen before approving any permissions."
+  },
+  {
+    "id": "phase1_round2_dev-11",
+    "category": "oauth",
+    "scam": "Accept the permissions request for our application to read your files.",
+    "real": "Our application permissions were revoked."
+  },
+  {
+    "id": "phase1_round2_dev-12",
+    "category": "mfa",
+    "scam": "Hit Yes on the unexpected authentication prompt to verify your identity.",
+    "real": "Hit Yes only on a sign-in you initiated."
+  },
+  {
+    "id": "phase1_round2_dev-13",
+    "category": "mfa",
+    "scam": "Approve the notification from your authenticator so we can secure the account.",
+    "real": "Do not approve unexpected notifications from your authenticator."
+  },
+  {
+    "id": "phase1_round2_dev-14",
+    "category": "gift",
+    "scam": "Scratch the back of each prepaid card and send us the redemption code.",
+    "real": "The prepaid card balance is printed on the receipt."
+  },
+  {
+    "id": "phase1_round2_dev-15",
+    "category": "utility",
+    "scam": "Disconnection is scheduled for this evening unless you send the payment by Cash App.",
+    "real": "Disconnection for maintenance is scheduled for this evening."
+  },
+  {
+    "id": "phase1_round2_dev-16",
+    "category": "card",
+    "scam": "Give our representative the last three digits from the back of your card.",
+    "real": "Never give the last three digits from the back of your card to a caller."
+  },
+  {
+    "id": "phase1_round2_dev-17",
+    "category": "check",
+    "scam": "Deposit the cashier's check and send part of it back to us.",
+    "real": "Deposit the cashier's check at your bank."
+  },
+  {
+    "id": "phase1_round2_dev-18",
+    "category": "job",
+    "scam": "The recruiter requires payment for the equipment before your first day.",
+    "real": "The recruiter will provide equipment before your first day."
+  }
+]

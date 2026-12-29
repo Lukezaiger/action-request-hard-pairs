@@ -9,8 +9,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 sync_rules.py --check
-      - run: python3 -m unittest -v test_edge_cases test_public_regressions test_upgrade_dev
+      - run: python3 -m unittest discover -p 'test_*.py' -v
       - run: node test_offline_parity.cjs
       - run: node test_ui_smoke.cjs
+      - run: node test_consumer_ui.cjs
       - run: python3 run_eval.py
       - run: python3 run_eval.py --holdout-v2
+  browser:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node test_browser_smoke.cjs
